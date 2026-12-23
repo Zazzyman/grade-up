@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Grade Up for OT assistants</title>
-<meta name="description" content="Free on-the-job help for occupational therapy assistants: visit notes, goals, treatment ideas, transfers, joint angles, equipment, diagnoses and renewal dates.">
+<meta name="description" content="Free on-the-job help for occupational therapy assistants: visit notes, goals, treatment ideas, patient handouts, a visit timer with billing units, transfers, joint angles, equipment, diagnoses and renewal dates.">
 <meta name="apple-mobile-web-app-title" content="Grade Up">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F1F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17121C" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
@@ -80,7 +85,7 @@ a{color:var(--accent)}
 
 main.wrap{padding-top:26px;padding-bottom:60px}
 .lede{max-width:62ch;color:var(--muted);margin-bottom:22px}
-.view>h2{font-size:27px;font-weight:800;margin-bottom:6px}
+.view h2{font-size:27px;font-weight:800;margin-bottom:6px}
 
 /* controls */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -304,6 +309,105 @@ input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .filebtn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 @media (min-width:760px){.dx-in{grid-template-columns:1fr 1fr 1fr}.joint{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}}
+
+/* several tasks, phrases, messages */
+.goal-text{white-space:pre-line}
+.add-task{justify-self:start;margin-bottom:24px}
+.own summary{font-size:18px;color:var(--accent);min-height:46px;padding-top:11px;padding-bottom:11px}
+.own[open]{padding-bottom:18px}
+.panel .own{margin-top:20px;border-bottom:1.5px solid var(--line)}
+#own-idea{border-top:0;border-bottom:1.5px solid var(--line)}
+textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
+.nudge.info{background:var(--sunk);color:var(--ink)}
+.nudge.alert{background:var(--crit-soft);color:var(--crit);font-weight:700}
+
+/* saved ideas */
+.idea-top{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:start}
+.idea-top .badge{display:inline-block;margin:6px 0 2px}
+.star{border:0;background:none;width:44px;height:44px;border-radius:10px;padding:9px;margin-top:-8px}
+.star svg{display:block;width:26px;height:26px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linejoin:round}
+.star:hover svg{stroke:var(--accent)}
+.star[aria-pressed="true"] svg{fill:var(--stripe2);stroke:var(--stripe2)}
+
+/* handouts */
+.hand-grid{display:grid;gap:24px;margin-top:20px}
+.handout{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:22px 22px 18px;font-size:18px;line-height:1.5}
+.handout h3{font-size:28px;font-weight:800}
+.handout .h-intro{margin:6px 0 4px;color:var(--muted)}
+.handout section{margin-top:18px}
+.handout h4{margin:0 0 6px;font:600 21px/1.2 var(--display)}
+.handout ul,.handout ol{display:grid;gap:7px}
+.handout ol{counter-reset:s}
+.handout li{position:relative;padding-left:20px}
+.handout ul li::before{content:"";position:absolute;left:2px;top:.58em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.handout ol li{counter-increment:s;padding-left:32px}
+.handout ol li::before{content:counter(s);position:absolute;left:0;font:800 1.05em/1.4 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.handout .alert{background:var(--crit-soft);border-radius:10px;padding:12px 15px}
+.handout .alert li::before{background:var(--crit)}
+.handout .alert h4{color:var(--crit)}
+.handout .h-note p{white-space:pre-line;overflow-wrap:anywhere}
+.handout .h-note.empty{display:none}
+.handout .h-foot{margin-top:18px;padding-top:12px;border-top:1.5px solid var(--line);color:var(--muted)}
+.handout.large{font-size:23px}
+.handout.large h3{font-size:36px}
+.handout.large h4{font-size:27px}
+#print{display:none}
+@media print{
+  @page{margin:16mm}
+  :root,:root[data-theme="dark"]{color-scheme:light!important}
+  html,body.print-hand{background:#fff!important}
+  body.print-hand>*:not(#print){display:none!important}
+  body.print-hand #print{display:block}
+  #print{--ink:#000;--surface:#fff;--muted:#333;--line:#999;--accent:#7A1F45;--crit:#8A1510;--crit-soft:#fff;color:#000}
+  #print .handout{border:0;padding:0}
+  #print .handout .alert{border:2px solid #8A1510}
+  #print .handout section{break-inside:avoid}
+  #print .handout *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #print .handout .h-note.empty{display:block}
+  #print .handout .h-note.empty p{height:84px;background:repeating-linear-gradient(transparent 0 27px,#999 27px 28px)}
+}
+
+/* what to say, calculators */
+.say .quote{font-size:18px;line-height:1.4;padding:9px 13px;background:var(--accent-soft);border-radius:10px 10px 10px 2px;margin-bottom:8px}
+.tools{display:grid;gap:16px;margin-bottom:16px}
+.tool{margin:0;gap:12px}
+.tool h4{margin:0;font:600 20px/1.2 var(--display)}
+.bp{display:grid;grid-template-columns:minmax(0,1fr) 78px 8px 84px;gap:8px;align-items:center}
+.bp .lab,.tries .lab{margin:0}
+.tries{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+.tool input.num{padding-left:10px;padding-right:6px}
+
+/* today */
+.crow{grid-template-columns:minmax(0,1fr) 44px;border-top:1.5px solid var(--line);padding:12px 0 4px;margin:0 0 8px}
+.crow select{grid-column:1/2}
+.crow .x{grid-column:2;grid-row:1}
+.crow .set{grid-column:1/3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.crow .minbox{position:relative}
+.crow .minbox span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.crow .minbox input{padding-right:46px;-moz-appearance:textfield;appearance:textfield}
+.crow .minbox input::-webkit-inner-spin-button{display:none}
+.go{border:1.5px solid var(--good);background:none;color:var(--good);border-radius:10px;min-height:44px;font-weight:700}
+.crow.on .go{background:var(--good);color:var(--bg)}
+.timer{font:600 18px/1.4 var(--display);color:var(--good);margin:4px 0 12px}
+.rule{margin-top:20px}
+#tab-minutes.running::after{content:"";position:absolute;top:18px;right:calc(50% - 30px);width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--cotton)}
+.bul{display:grid;gap:8px;padding-bottom:6px}
+.bul li{position:relative;padding-left:17px}
+.bul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--line)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+
+/* phones with a home bar or a notch */
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:899px){
+  .belt{height:calc(70px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background-origin:content-box}
+  .peek{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+  main.wrap{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:420px){.mode button{padding:8px 13px}}
+@media (min-width:900px){.hand-grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.hand-side{position:sticky;top:90px}.tools{grid-template-columns:1fr 1fr;align-items:start}}
+.toast{width:max-content}
+@media (max-width:420px){#msg-kind button{padding:8px 11px}}
 </style>
 </head>
 <body>
@@ -322,17 +426,17 @@ input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
     <button type="button" id="tab-note">Note</button>
     <button type="button" id="tab-ideas">Ideas</button>
     <button type="button" id="tab-lookup">Look up</button>
-    <button type="button" id="tab-minutes">Minutes</button>
+    <button type="button" id="tab-minutes">Today</button>
     <button type="button" id="tab-checkin">My file</button>
   </div>
 </nav>
 
 <main class="wrap">
   <section class="view" id="view-note">
-    <div class="seg mode" role="group" aria-label="What to write"><button type="button" id="mode-note">Visit note</button><button type="button" id="mode-goal">Goal</button></div>
+    <div class="seg mode" role="group" aria-label="What to write"><button type="button" id="mode-note">Visit note</button><button type="button" id="mode-goal">Goal</button><button type="button" id="mode-msg">Message</button></div>
     <div id="pane-note">
       <h2>Write a visit note</h2>
-      <p class="lede">Tap what happened and the SOAP note writes itself. No names, room numbers or birth dates. The app catches some of those, not all, so check. Notes aren't saved here, so copy yours before you close.</p>
+      <p class="lede">Tap what happened and the SOAP note writes itself. No names, room numbers or birth dates. The app catches some of those, not all, so check. Your draft is gone once you close the app, so copy it first.</p>
       <div class="note-grid">
         <form id="note-form" autocomplete="off"></form>
         <aside class="side">
@@ -371,59 +475,122 @@ input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
         </aside>
       </div>
     </div>
+    <div id="pane-msg" hidden>
+      <h2>Write a quick message</h2>
+      <p class="lede" id="msg-lede"></p>
+      <div class="seg wrapseg" role="group" aria-label="Kind of message" id="msg-kind"></div>
+      <div class="note-grid" style="margin-top:20px">
+        <form id="msg-form" autocomplete="off"></form>
+        <aside class="side">
+          <div class="sheet" id="msg-sheet">
+            <div class="sheet-head"><h3>Your message</h3></div>
+            <p class="goal-text" id="msg-text" aria-live="polite"></p>
+            <div class="nudges" id="msg-nudges" aria-live="polite"></div>
+            <div class="row" id="msg-actions">
+              <button type="button" class="btn" id="copy-msg">Copy message</button>
+              <button type="button" class="btn quiet" id="msg-save">Save for my check-in</button>
+              <button type="button" class="btn quiet" id="clear-msg">Start over</button>
+            </div>
+            <p class="hint" id="msg-hint" style="margin-top:12px">Say who the patient is inside your secure system, not here.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
     <div class="peek" id="peek"><span id="peek-text"></span><button type="button" class="btn" id="peek-btn">See note</button></div>
   </section>
 
   <section class="view" id="view-ideas" hidden>
+    <div class="seg mode" role="group" aria-label="Ideas"><button type="button" id="mode-ideas">Treatment ideas</button><button type="button" id="mode-hand">Handouts</button></div>
+    <div id="pane-ideas">
     <h2>Treatment ideas by goal</h2>
     <p class="lede">Pick the goal you're working on. Each task has a way to make it easier and a way to make it harder. Stay inside the plan your OT set, and check diet and movement orders first.</p>
     <div class="filters">
       <div class="chips" id="idea-goals" role="group" aria-label="Goal"></div>
       <div class="chips">
         <button type="button" class="chip" id="idea-bed" aria-pressed="false">Works in a small space</button>
+        <button type="button" class="chip" id="idea-fav" aria-pressed="false">My saved ideas</button>
         <button type="button" class="chip" id="idea-pick" aria-pressed="false">Pick one for me</button>
       </div>
     </div>
     <div class="ideas" id="idea-list"></div>
+    <details class="dx own" id="own-idea"><summary>Add my own idea</summary>
+      <form id="form-i" class="credit-form" autocomplete="off">
+        <p class="hint">It's saved under the goal you have selected.</p>
+        <div><label class="lab" for="oi-t">What's the task?</label><input class="text" id="oi-t" maxlength="80" placeholder="Water the plants"></div>
+        <div><label class="lab" for="oi-need">What you need</label><input class="text" id="oi-need" maxlength="160" placeholder="Small watering can, two plants"></div>
+        <div class="two"><div><label class="lab" for="oi-down">Make it easier</label><input class="text" id="oi-down" maxlength="200"></div><div><label class="lab" for="oi-up">Make it harder</label><input class="text" id="oi-up" maxlength="200"></div></div>
+        <div><label class="lab" for="oi-watch">Watch for</label><input class="text" id="oi-watch" maxlength="200"></div>
+        <div class="nudge stop" id="err-i" role="alert" hidden></div>
+        <div><button type="submit" class="btn">Save idea</button></div>
+      </form>
+    </details>
+    </div>
+    <div id="pane-hand" hidden>
+      <h2>Handouts to leave behind</h2>
+      <p class="lede">Plain words for patients, families and teachers. Check with your OT that it fits this person before you hand it over.</p>
+      <div class="chips" id="hand-tabs" role="group" aria-label="Handout"></div>
+      <div class="hand-grid">
+        <article id="handout" class="handout"></article>
+        <div class="hand-side">
+          <label class="lab" for="hand-note">Add a line for this person</label>
+          <textarea class="text" id="hand-note" rows="3" maxlength="500" placeholder="2 hours on, 2 hours off, during the day"></textarea>
+          <p class="hint" style="margin:6px 0 12px">It prints at the bottom and isn't saved. If you leave it empty, blank lines print for you to write on. If Print does nothing on your phone, use Share.</p>
+          <label class="tickline" for="hand-large"><input type="checkbox" id="hand-large"><span>Large print</span></label>
+          <div class="row" style="margin-top:12px"><button type="button" class="btn" id="hand-print">Print</button><button type="button" class="btn quiet" id="hand-share">Share</button><button type="button" class="btn quiet" id="hand-copy">Copy text</button></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="view" id="view-lookup" hidden>
     <h2>Look it up between patients</h2>
-    <p class="lede">General reminders. The medical orders, your facility's policy and your state's rules always win.</p>
+    <p class="lede">General reminders, plus a search that covers the ideas and handouts too. The medical orders, your facility's policy and your state's rules always win.</p>
     <label class="lab" for="look-q">Search everything</label>
-    <input class="text" id="look-q" type="search" placeholder="Try stroke, sock, wrist or dizzy" style="max-width:460px">
+    <input class="text" id="look-q" type="search" placeholder="Try stroke, sock, grip or dizzy" style="max-width:460px">
     <div class="chips" id="look-tabs" role="group" aria-label="Topic" style="margin-top:14px"></div>
     <p id="look-none" class="hint" style="margin-top:14px" hidden></p>
     <div id="look-out"></div>
   </section>
 
   <section class="view" id="view-minutes" hidden>
-    <h2>Do the minutes math</h2>
-    <p class="lede">Example numbers are filled in. Type over them.</p>
+    <h2>Keep track of today</h2>
+    <p class="lede">Time your treatment, get the units, and see which notes you still owe. It stays on this device, with no names.</p>
     <div class="cols">
       <div class="panel">
-        <h3>Your productivity target</h3>
+        <h3>This visit</h3>
+        <div id="code-rows"></div>
+        <p class="timer num" id="timer-line" hidden></p>
+        <button type="button" class="btn quiet" id="add-code">Add a code</button>
+        <div class="rule"><span class="lab" id="rule-l">How this payer counts</span><div class="seg wrapseg" role="group" aria-labelledby="rule-l"><button type="button" id="rule-pool">Medicare</button><button type="button" id="rule-alone">Each code alone</button></div></div>
+        <div class="out" id="unit-out" aria-live="off"></div>
+        <button type="button" class="btn" id="add-visit" style="margin-top:14px">Add visit to today</button>
+        <details class="dx own"><summary>Billing reminders</summary>
+          <ul class="bul">
+            <li>“Medicare” is the 8-minute rule for outpatient (Part B) timed codes. It adds all the minutes together first.</li>
+            <li>“Each code alone” is the CPT method some insurers use. Ask your billing lead which one applies.</li>
+            <li>Part A nursing facility stays record actual minutes, not units.</li>
+            <li>Leave out untimed codes such as group, and the cognition codes 97129 and 97130.</li>
+            <li>On Medicare outpatient claims, units an OTA provides carry the CO modifier next to GO. If you and the OT split a session, ask which units need it.</li>
+          </ul></details>
+      </div>
+      <div class="panel">
+        <h3>Today's visits</h3>
+        <p class="hint" id="visit-sum" aria-live="polite"></p>
+        <ul class="list" id="visit-list"></ul>
+        <form class="add" id="form-visit" style="margin-top:14px"><input class="text num" id="visit-min" type="number" inputmode="numeric" min="1" max="480" placeholder="Minutes" aria-label="Minutes treated"><button class="btn quiet" type="submit">Add without codes</button></form>
+        <h3 style="margin-top:30px">Your productivity target</h3>
         <div class="fields">
           <div><label class="lab" for="m-hours">Hours on the clock</label><input class="text num" id="m-hours" type="number" inputmode="decimal" min="0" max="24" step="0.25"></div>
           <div><label class="lab" for="m-target">Target, %</label><input class="text num" id="m-target" type="number" inputmode="numeric" min="0" max="100"></div>
           <div><label class="lab" for="m-pts">People to see</label><input class="text num" id="m-pts" type="number" inputmode="numeric" min="0" max="40"></div>
-          <div><label class="lab" for="m-done">Minutes treated</label><input class="text num" id="m-done" type="number" inputmode="numeric" min="0" max="1440"></div>
         </div>
         <div id="day-out" aria-live="polite"></div>
-      </div>
-      <div class="panel">
-        <h3>Minutes to billing units</h3>
-        <div id="code-rows"></div>
-        <button type="button" class="btn quiet" id="add-code">Add a code</button>
-        <div class="out" id="unit-out" aria-live="polite"></div>
-        <p class="hint" style="margin-top:12px">This is Medicare's 8-minute rule for outpatient (Part B) timed codes. Some insurers count each code on its own. Part A nursing facility stays record actual minutes, not units. Leave out untimed codes such as group, and the cognition codes 97129 and 97130.</p>
-        <p class="hint" style="margin-top:8px">On Medicare outpatient claims, units an OTA provides carry the CO modifier next to GO. If you and the OT split a session, ask your billing lead which units need it.</p>
       </div>
     </div>
   </section>
 
   <section class="view" id="view-checkin" hidden>
-    <div class="seg mode" role="group" aria-label="My file"><button type="button" id="mode-checkin">OT check-in</button><button type="button" id="mode-renew">Renewals</button></div>
+    <div class="seg mode" role="group" aria-label="My file"><button type="button" id="mode-checkin">Check-in</button><button type="button" id="mode-log">Supervision</button><button type="button" id="mode-renew">Renewals</button></div>
     <div id="pane-checkin">
       <h2>Get ready for your OT check-in</h2>
       <p class="lede">You share the job of getting good supervision. Save questions as they come up, mark where you want backup, and bring the list.</p>
@@ -447,6 +614,28 @@ input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
           <h3>Where I want backup</h3>
           <p class="hint" style="margin-bottom:10px">You should only take on work you can do safely. Saying “show me” is part of the job.</p>
           <div id="skills"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pane-log" hidden>
+      <h2>Log your supervision</h2>
+      <p class="lede">Many states want a record of the time you spend with your supervising OT, and some check it. Look up your state's rule for how much, what kind, and how long to keep it.</p>
+      <div class="cols">
+        <div class="panel">
+          <h3>Add a contact</h3>
+          <form id="form-v" class="credit-form" autocomplete="off">
+            <div class="fields"><div><label class="lab" for="lg-date">Date</label><input class="text" id="lg-date" type="date"></div><div><label class="lab" for="lg-min">Minutes</label><input class="text num" id="lg-min" type="number" inputmode="numeric" min="1" max="600" placeholder="30"></div></div>
+            <div><span class="lab" id="lg-how-l">How</span><div class="chips" id="log-how" role="group" aria-labelledby="lg-how-l"></div></div>
+            <div><label class="lab" for="lg-text">What you covered</label><input class="text" id="lg-text" maxlength="300" placeholder="Watched a tub transfer, reviewed two goals"></div>
+            <div class="nudge stop" id="err-v" role="alert" hidden></div>
+            <div><button type="submit" class="btn">Log it</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Your log</h3>
+          <p class="hint" id="log-sum"></p>
+          <ul class="list" id="log-list"></ul>
+          <div class="row" style="margin-top:14px"><button type="button" class="btn quiet" id="copy-log">Copy my log</button><span class="status save-status" role="status"></span></div>
         </div>
       </div>
     </div>
@@ -481,13 +670,15 @@ input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
     </div>
     <div class="backup">
       <h3>Backup</h3>
-      <p class="hint">Saves your questions, wins, dates and credits in one file you can load again, here or on a new phone.</p>
+      <p class="hint">Saves your lists, logs, phrases, ideas, dates and credits in one file you can load again, here or on a new phone.</p>
       <div class="row"><button type="button" class="btn quiet" id="save-backup">Save a backup file</button><label class="btn quiet filebtn" for="load-backup">Load a backup<input type="file" id="load-backup" accept=".json,application/json"></label></div>
+      <p class="hint" id="offline-line" hidden></p>
     </div>
   </section>
 
   <footer id="foot">Grade Up is a work aid. It doesn't replace your supervising OT, your facility's policy, medical orders or state law. Read every note before it goes in a chart: you sign it.</footer>
 </main>
+<div id="print"></div>
 <div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-b" hidden>Undo</button></div>
 
 <script>
@@ -574,7 +765,7 @@ const PLAN = [
 const EXAMPLE = {who:"Pt",task:"lbd",own:"",pos:"eob",goal:"LB dressing with Mod I using adaptive equipment",last:"Mod",level:"Min",cues:["verbal"],amt:"q",
   limits:["decreased standing balance","movement precautions"],act:{equip:"a reacher and sock aid",grade:"cutting 6 steps to 3"},resp:{demo:"sock aid use on 2 of 3 trials",rest:"1 seated rest of 1 minute"},
   measure:"12 minutes to complete, down from 18",says:"“I did my own socks at home before this.”",plan:{fade:"to gestures only for threading pants"}};
-const blank = () => ({who:"Pt",task:"",own:"",pos:"",goal:"",last:"",level:"",cues:[],amt:"",limits:[],act:{},resp:{},measure:"",says:"",plan:{}});
+const blank = () => ({who:"Pt",task:"",own:"",pos:"",goal:"",last:"",level:"",cues:[],amt:"",limits:[],act:{},resp:{},measure:"",says:"",plan:{},more:[],extra:""});
 
 /* Ideas are sorted by the goal they serve. The first goal listed is the main one. */
 const GOALS = {
@@ -594,7 +785,7 @@ const IDEAS = [
   I("adult","wash move","Dry-run tub transfer","tub",0,"Tub bench or shower chair, grab bar, dry tub","Start with a chair of the same height beside the tub.","Match the setup at home and add carrying a towel.","Hand placement, precautions, and who will help at home."),
   I("adult","wash energy","Sponge bath, set up to clean up","bath",1,"Basin, two washcloths, towel, long-handled sponge","Face, arms and chest only, with everything laid out.","They gather the supplies, then add lower legs and feet.","Water temperature if they have numb skin. Breath holding, rests taken."),
   I("adult","move","Out of bed for a reason","bed",1,"Bed, grooming items on a tray table","Raise the head of the bed and allow the rail.","Flat bed and no rail, the way it is at home.","Dizziness on sitting up. Log roll if they have spinal precautions."),
-  I("adult","move stand","Chair to chair, both ways","ttr",1,"Two firm chairs with arms, gait belt","Raise the seat and move toward the stronger side.","Lower the seat and move toward the weaker side.","Scooting forward first, foot placement, dropping into the seat."),
+  I("adult","move stand","Chair to chair, both ways","xfer",1,"Two firm chairs with arms, gait belt","Raise the seat and move toward the stronger side.","Lower the seat and move toward the weaker side.","Scooting forward first, foot placement, dropping into the seat."),
   I("adult","stand","Cards at the counter","stand",0,"Deck of cards, counter, chair behind them","Two minutes, one hand on the counter.","Reach across the body and lengthen each stand.","Minutes standing, hand support, knees giving way."),
   I("adult","energy wash","Paced morning routine","stand",1,"Their usual morning list, pulse oximeter if ordered","Plan a sit after every task.","They plan the rests and rate their own effort from 0 to 10.","Oxygen and heart rate against ordered limits. Breath holding."),
   I("adult","energy home stand","Make the bed one side at a time","home",0,"Bed, pillow, chair nearby","Pull up the top cover only, then sit.","Change the pillowcases and choose when to rest without a reminder.","Effort rating, breathing, leaning too far across the bed."),
@@ -613,6 +804,13 @@ const IDEAS = [
   I("adult","think","Lunch for under $15","cog",1,"Take-out menu, pencil","Offer two choices and a calculator.","Order for two people and include tip.","Attention, losing the budget rule, checking the math."),
   I("adult","think hand","Take a message and call back","cog",1,"Phone, paper, pen, a made-up message","One phone number in large print.","Listen to a voicemail, write it down, then make the call.","Digits missed, order of steps, asking for a repeat."),
 
+  I("adult","toilet move","Night trip to the commode","ttr",0,"Bedside commode, night light, nonslip socks, gait belt","Commode right beside the bed, on their stronger side.","Walk to the bathroom with only the night light on.","Rushing, bare feet, dizziness on the first stand."),
+  I("adult","wash energy","Shower with planned rests","bath",0,"Shower chair, hand-held shower, towel within reach","Wash the top half only, and rest before drying off.","The full routine. They choose when to rest.","Effort rating, breath holding, standing up wet."),
+  I("adult","move","Practice the car transfer","car",0,"A parked car, gait belt, firm cushion if the seat is low","Seat all the way back and slightly reclined. Sit first, then legs.","Their own car, plus the seat belt and door.","Head clearance, hip precautions, pulling on the car door."),
+  I("adult","hand home","Keys, locks and switches","fm",1,"Their own keys, a padlock, a door","Add a wide key turner and work at the table.","Their own front door, standing, with a bag in the other hand.","Wrist and thumb pain, dropped keys, which hand does the work."),
+  I("adult","think","One reminder that works","cog",1,"Their own phone, or a large wall calendar","You set it up. They answer it when it goes off.","They set two reminders and carry out both tasks later.","Whether they act on it or just turn it off."),
+  I("adult","move arm","Set up the wheelchair","wcm",1,"Their wheelchair, gait belt nearby","Brakes only, with bright tape on the handles.","Brakes, footrests and armrest, then line it up for a transfer.","A brake missed on the weaker side. Leaning too far forward."),
+
   I("kids","write","Write on a slant","write",1,"Slant board or 3-inch binder, short pencil","Letters in boxes, or trace first.","Copy a sentence on regular class paper.","Letters formed correctly out of the total, spacing, pressure."),
   I("kids","write","Foam letters, then paper","write",1,"Tray, shaving foam or sand, lined paper","Copy one big letter.","Write it from memory, then three times on lined paper.","Starting point and stroke direction. Keep foam away from eyes and mouths."),
   I("kids","tools write","Tongs and pom-pom sort","kfm",1,"Tongs, pom-poms, muffin tin","Bigger pieces and wide tongs.","Tweezers and beads, then straight into writing.","Grasp, wrist position, switching hands."),
@@ -627,7 +825,10 @@ const IDEAS = [
   I("kids","focus","Clean up before the timer","trans",1,"Visual timer, bin, toys","One kind of toy, one minute.","Child plans the order and does two steps.","Prompts needed. How they handle the timer ending."),
   I("kids","body","Scooter board puzzle","core",0,"Scooter board, floor puzzle","Sit on the board, short distance.","Lie on the tummy and go farther for each piece.","Head up, fatigue, fingers near the wheels."),
   I("kids","body focus","Animal walks to the table","core",0,"Ten feet of clear floor","One animal, short distance.","Three animals with a beanbag on the back.","Wrists and elbows, fatigue, whether they arrive calmer or more wound up."),
-  I("kids","body write","Sit tall, reach wide","core",1,"Chair that fits, foot box, stickers, paper on the wall","Back support and feet on a box for three minutes.","No back support, reaching across the body to place stickers.","Slumping, head on hand, minutes before they need to move.")
+  I("kids","body write","Sit tall, reach wide","core",1,"Chair that fits, foot box, stickers, paper on the wall","Back support and feet on a box for three minutes.","No back support, reaching across the body to place stickers.","Slumping, head on hand, minutes before they need to move."),
+  I("kids","kdress body","Coat flip","kdr",1,"Their own coat, clear floor","Lay the coat out for them, hood at their toes.","They set it up and flip it in the hallway line.","Which arm gets stuck. Time compared with last week."),
+  I("kids","eat body","Pour and wipe up","kfeed",1,"Small pitcher, cup, sponge","Dry beans first, with a wide cup.","Water to a line on the cup, then wipe the table.","Spills, both hands working, wrist position. Allergies if it's food."),
+  I("kids","focus kdress","Pack up for home","trans",1,"Backpack, folder, picture list of what goes in","Three items with a picture for each.","They check their own list with the class noise going.","Items forgotten, prompts needed, minutes taken.")
 ];
 
 const CODES = [["97535","Self-care and home training"],["97530","Therapeutic activities"],["97110","Therapeutic exercise"],["97112","Neuromuscular re-education"],["97140","Manual therapy"],["97542","Wheelchair training"],["97537","Community and work training"],["97760","Orthotic fitting and training, first visit"]];
@@ -677,7 +878,7 @@ const JTIPS = ["Check orders first. Don't take a joint past a limit, and don't m
 
 /* Equipment, by what's hard */
 const NEEDS = {
-  adult:[["bend","Bending down"],["one","One working hand"],["grip","Weak or sore grip"],["shake","Tremor"],["bal","Balance"],["tire","Tires easily"]],
+  adult:[["bend","Bending down"],["one","One working hand"],["grip","Weak or sore grip"],["shake","Tremor"],["bal","Balance"],["tire","Tires easily"],["see","Low vision"],["mem","Memory"]],
   kids:[["kw","Writing"],["kt","Cutting and small tools"],["ks","Sitting and staying put"],["ke","Eating"],["kd","Getting dressed"]]
 };
 const E = (pop,n,t,what,fit,teach,watch) => ({pop,n:n.split(" "),t,what,fit,teach,watch});
@@ -706,6 +907,12 @@ const EQUIP = [
   E("adult","grip","Universal cuff","Straps a tool to the hand when they can't grip.","Snug, not tight. One finger fits under the strap.","Slide the tool in, then practice the wrist and arm motion.","Red marks after 20 minutes. Numb skin."),
   E("adult","shake","Weighted utensils","Extra weight can steady some tremors.","Borrow one first and compare.","Forearm on the table, one bite at a time.","It tires weak arms, and some people do worse with it."),
   E("adult","shake grip","Cup with a lid or cut-out rim","Fewer spills, and less tipping the head back.","Two handles if both hands work.","Elbows on the table, small sips.","Check swallowing and thickened liquid orders first."),
+  E("adult","see","Bump dots and bold labels","Marks they can feel or see on dials, bottles and remotes.","Put them only on the settings they use.","Feel for the dot, then turn or press.","Too many dots all feel the same. Never cover the print on a medicine label."),
+  E("adult","see","Task lamp and magnifier","More light and bigger print where they work.","Lamp to the side, aimed at the page and not at their eyes.","Bring the page to the lens, one line at a time.","Glare on shiny paper. Lamps that get hot."),
+  E("adult","see","Bright edges and contrast","Makes steps, plates and grab bars stand out.","Dark on light, or light on dark.","Point out each marked edge as you walk the path together.","Busy patterns that hide the edge. Tape that peels."),
+  E("adult","mem","Pill box with an alarm","Shows whether today's dose was taken.","Slots that match how often they take medicine.","Alarm, open one slot, take it, close it.","Who fills it. That's for a nurse, a pharmacist or family, not you."),
+  E("adult","mem","Whiteboard and picture labels","Answers the same question every time.","Eye level, in the room where they need it.","Point to it instead of telling them.","Too many words. Old dates left up."),
+  E("adult","mem bal","Motion night light","Lights the way to the bathroom with no switch to find.","One by the bed, one in the hall, one in the bathroom.","Turn off the lamps and walk the path together.","Cords across the path. Shadows that upset someone with dementia."),
   E("kids","kw","Pencil grip or short pencil","Guides the fingers into a steadier grasp.","Match the grip to the hand size.","Try it for a week on real schoolwork.","A grasp that works fine already. Don't fix it for looks."),
   E("kids","kw","Slant board","Brings the wrist up and the page closer.","Paper turned to match the writing arm.","Clip the paper so both hands can work.","Leaning on the elbow. A 3-inch binder works too."),
   E("kids","kw","Raised-line or highlighted paper","Shows where letters start and stop.","Start with wide lines.","Fade the support one step at a time.","Staying on special paper after they don't need it."),
@@ -788,6 +995,30 @@ const DX = [
     ["Tight shoulder and chest","Heaviness or swelling in the arm","Tired, sometimes foggy"],
     ["Reach and dressing inside the surgeon's limits","Arm raised above the heart at rest","Planning and pacing","Skin care, and gloves for cooking and gardening"],
     ["Blood pressure and blood draws on the other arm","No tight sleeves, bands or heavy bags on that side","New swelling or heaviness, or red, warm skin: report it early"]),
+  D("adult","Weakness after a hospital stay","debility, deconditioning","Days in bed cost strength and stamina, even after the illness is better.",
+    ["Tired after small tasks","Needs both hands to stand up","Lightheaded when they get up","Afraid of falling"],
+    ["Out of bed for meals and washing","Short bouts through the day, not one long one","Standing up from the chair they really use","Their own morning routine, with planned rests"],
+    ["Check blood pressure from lying to standing first (see Vitals and grip)","Keep a chair right behind them","Much weaker than yesterday: tell the nurse the same day"]),
+  D("adult","Delirium","","Sudden confusion that starts over hours or days, then comes and goes. It usually means something else is wrong, such as an infection or a medicine problem.",
+    ["Can't follow a conversation","Sleepy and slow, or restless and picking at things","Clear in the morning, confused by evening","Seeing things that aren't there"],
+    ["Glasses and hearing aids on","Say who you are, where they are and what day it is","Lights on and up by day, dark and quiet at night","Short, familiar tasks with few words"],
+    ["New confusion: tell the nurse now, before you write the note","It can happen on top of dementia","Never leave them alone on the edge of the bed","Watch their lines and tubes"]),
+  D("adult","Shoulder replacement","TSA, reverse TSA","A new shoulder joint. A reverse replacement is a different design with its own limits.",
+    ["A sling, often for 2 to 6 weeks","One-handed for dressing, washing and meals","Stiff, sore, sleeping badly"],
+    ["Operated arm into the sleeve first, out last","One-handed washing and meals","Sling on and off, with a strap check","Hand, wrist and elbow motion if the protocol says so"],
+    ["No weight through that arm. That means no pushing up from a chair or bed.","Nothing heavier than a cup of coffee until it's cleared","No reaching behind the back or tucking in a shirt","Sudden pain, a new shape or new numbness: stop and get the nurse"]),
+  D("adult","Back surgery","spinal fusion, laminectomy","Bones or discs in the back were joined, trimmed or removed.",
+    ["Sore and stiff, slow to get up","Tries to twist or bend out of habit","A brace, if the surgeon ordered one"],
+    ["Log roll in and out of bed","Foot up on the opposite knee to dress, or a reacher and sock aid","Raised toilet seat and a toilet aid","Everyday items moved to counter height"],
+    ["No bending, lifting or twisting (see Precautions)","New leg weakness, numbness in the groin, or trouble with bladder or bowels is an emergency","Fever, drainage or a sudden bad headache: tell the nurse right away"]),
+  D("adult","Leg amputation","AKA, BKA","Part of a leg was removed, often because of poor blood flow or diabetes.",
+    ["Feeling or pain in the part that's gone","Balance that has shifted","Grief, worry or anger"],
+    ["Knee straight and hip flat at rest, as the team set it up","Washing and dressing from a steady seat","Wheelchair setup and level transfers","Checking the skin every day with a mirror","Shrinker or wrap on schedule"],
+    ["No pillow under the knee or limb unless the surgeon ordered it. The joint can stiffen bent.","They may forget and step onto the missing leg, mostly at night","Their wheelchair tips backward more easily","Open skin, drainage or a new color: tell the nurse today"]),
+  D("adult","Low vision","macular degeneration, glaucoma","Sight loss that glasses can't fix.",
+    ["Trouble with faces, labels and steps","Knocks things over or misses food on the plate","Worse in dim light or glare"],
+    ["Light aimed at the task, from the side","Strong contrast: dark cup on a light mat, tape on stair edges","Everything back in the same place, every time","Large print, bump dots and talking devices"],
+    ["Sudden vision loss, a new curtain or shadow, or a burst of flashes and floaters is an emergency","Say you're there before you touch them","Take up loose rugs and move cords"]),
 
   D("kids","Autism","ASD","A developmental disability that affects social communication, with repeated or focused behaviors and interests.",
     ["Different ways of talking, playing and connecting","Strong interests and routines","Big reactions to sound, touch, food or light"],
@@ -816,7 +1047,15 @@ const DX = [
   D("kids","Spina bifida","","The spine didn't close fully before birth. Feeling and strength are often lost below that level.",
     ["Weak or numb legs","Bladder and bowel routines","Trouble with planning and organization"],
     ["Self-care and bathroom routines step by step","Wheelchair and transfer skills","Checklists for planning","Skin checks they do themselves"],
-    ["Keep everything latex-free: gloves, balloons, bands","Check skin where they can't feel","Headache, vomiting, sleepiness or behavior change can mean a blocked shunt. Get medical help right away."])
+    ["Keep everything latex-free: gloves, balloons, bands","Check skin where they can't feel","Headache, vomiting, sleepiness or behavior change can mean a blocked shunt. Get medical help right away."]),
+  D("kids","Sensory processing differences","","Sound, touch, movement or taste feel too strong, too weak or mixed up.",
+    ["Covers ears, or avoids certain clothes and foods","Or crashes, spins and touches everything","Big reactions that seem to come from nowhere"],
+    ["Write down what happened just before and after","Warn them before changes and loud events","Quiet corner, movement breaks or other supports from the OT's plan","Practice in the real place, such as the lunchroom"],
+    ["Sensory tools only as the OT's plan says","Never force touch, food or noise","Stop swinging or spinning if they look pale, sweaty or sick"]),
+  D("kids","Dysgraphia","writing disability","A learning disability that makes letters, spelling or getting ideas on paper hard.",
+    ["Slow, messy or painful writing","Good ideas out loud, few words on paper","Mixed letter sizes and spacing"],
+    ["A few minutes every day beats one long session","Raised-line paper, one change at a time","Typing or speech-to-text alongside writing","Less copying, so the effort goes to ideas"],
+    ["Hand pain or shaking out the hand: stop and rest","It isn't laziness. Praise what's readable."])
 ];
 
 const LOOK_LEVELS = [
@@ -846,6 +1085,11 @@ const LOOK = [
    ]},
   {id:"dx",tab:"Diagnoses",h:"Common diagnoses",hint:"What you may see, what to work on and what to watch. Everyone is different, so the evaluation and the orders come first.",dx:true},
   {id:"rom",tab:"Joint angles",h:"Measure a joint angle",hint:"Pick a joint to see how the goniometer lines up. Type your numbers and it writes the line for your note.",rom:true},
+  {id:"num",tab:"Vitals and grip",h:"Vitals, grip and weight limits",hint:"Type the numbers and it does the math and writes the line. Nothing here is saved.",num:true,cards:[
+    {t:"Usual resting numbers for adults",li:["Blood pressure: between 90/60 and 120/80","Pulse: 60 to 100 a minute","Breathing: 12 to 18 breaths a minute","Oxygen (SpO2): 95 to 100%. Lower can be fine with lung disease.","Temperature: 97.8 to 99.1°F","The patient's ordered limits always beat these."]},
+    {t:"How to test grip",li:["Sitting, feet supported, arm at the side and not resting on anything","Elbow bent 90°, thumb up, wrist straight or slightly back","Handle on the second notch","Three tries with each hand, then the average","Not after a new repair or fracture unless it's cleared"]},
+    {t:"Muscle strength grades (MMT)",li:["5: holds against strong pressure","4: holds against some pressure","3: full motion against gravity, but no added pressure","2: full motion only with gravity taken away","1: a flicker you can feel, no motion","0: nothing"]}
+  ]},
   {id:"equip",tab:"Equipment",h:"Adaptive equipment",hint:"Start with what's hard for them. Try it before they buy it, and check with your OT before you recommend it.",equip:true},
   {id:"prec",tab:"Precautions",h:"Movement precautions",hint:"Surgeons differ on limits and how long they last. Read the order.",cards:[
     {t:"Posterior hip",li:["Don't bend the hip past 90°","Don't cross the legs or bring the leg past the midline","Don't turn the leg inward","Reacher, sock aid, long shoehorn and a raised toilet seat help"]},
@@ -860,6 +1104,7 @@ const LOOK = [
     {k:"crit",t:"Low blood sugar",li:["Shaky, sweaty, irritable, confused, racing heart. Below 70 mg/dL counts as low.","Stop and get the nurse","If they're awake and can swallow safely, follow your facility's plan. The usual one is 15 g of fast sugar, then check again in 15 minutes.","Never give food or drink to someone who's drowsy"]},
     {k:"warn",t:"Stop, then tell the nurse and your OT",li:["Dizziness that doesn't settle after a minute of sitting","Blood pressure drops 20 or more on top, or 10 or more on the bottom, within 3 minutes of standing (orthostatic hypotension)","Vital signs outside the ordered limits","New or much worse pain","New swelling, redness or warmth in the calf","A fall, even without an injury"]}
   ]},
+  {id:"say",tab:"What to say",h:"What to say when it gets hard",hint:"Starting points. Change the words so they sound like you.",say:true,cards:[]},
   {id:"gg",tab:"Help levels",h:"Help levels and Section GG",hint:"Your clinic may use its own percentages. Any task that takes two helpers scores 01 in Section GG, even if the patient does part of the work.",table:LOOK_LEVELS,
    cards:[{t:"When the activity didn't happen (Section GG)",li:["07: patient refused","09: not applicable, they didn't do it before this illness or injury either","10: not attempted because of the environment, such as missing equipment","88: not attempted because of a medical condition or safety concern"]}]},
   {id:"role",tab:"OTA and OT roles",h:"What's yours and what's the OT's",hint:"From AOTA's 2020 supervision guidelines. State law decides, so read your state's practice act.",cards:[
@@ -868,9 +1113,24 @@ const LOOK = [
     {t:"Call your OT when",li:["The client needs more help than last time, or stops making progress","A goal is met or no longer fits","There's a new diagnosis, order, fall or hospital stay","You're asked to do something you haven't been checked off on"]},
     {t:"Before you hand a task to an aide",li:["The result is predictable","The client and setting are stable","The client has done it before","The steps are routine and need no judgment"]}
   ]},
-  {id:"abbr",tab:"Short forms",h:"Short forms",hint:"Use your facility's approved list, and spell each one out the first time.",abbr:[["ADL","activities of daily living"],["IADL","instrumental ADL, such as cooking or money"],["AE","adaptive equipment"],["AROM","active range of motion"],["AAROM","active-assisted range of motion"],["PROM","passive range of motion"],["BUE","both upper extremities"],["RUE / LUE","right / left upper extremity"],["UB / LB","upper body / lower body"],["EOB","edge of bed"],["HOB","head of bed"],["FMC / GMC","fine / gross motor coordination"],["RW","rolling walker"],["w/c","wheelchair"],["BSC","bedside commode"],["STG / LTG","short- / long-term goal"],["POC","plan of care"],["PLOF","prior level of function"],["HEP","home exercise program"],["WFL","within functional limits"],["WNL","within normal limits"],["THA / TKA","total hip / knee arthroplasty"],["CVA","stroke"],["TBI","traumatic brain injury"],["SOB","shortness of breath"],["IEP","individualized education program"],["VMI","visual-motor integration"]]}
+  {id:"abbr",tab:"Short forms",h:"Short forms",hint:"Use your facility's approved list, and spell each one out the first time.",abbr:[["ADL","activities of daily living"],["IADL","instrumental ADL, such as cooking or money"],["AE","adaptive equipment"],["AROM","active range of motion"],["AAROM","active-assisted range of motion"],["PROM","passive range of motion"],["BUE","both upper extremities"],["RUE / LUE","right / left upper extremity"],["UB / LB","upper body / lower body"],["EOB","edge of bed"],["HOB","head of bed"],["FMC / GMC","fine / gross motor coordination"],["RW","rolling walker"],["w/c","wheelchair"],["BSC","bedside commode"],["STG / LTG","short- / long-term goal"],["POC","plan of care"],["PLOF","prior level of function"],["HEP","home exercise program"],["WFL","within functional limits"],["WNL","within normal limits"],["THA / TKA","total hip / knee arthroplasty"],["CVA","stroke"],["TBI","traumatic brain injury"],["SOB","shortness of breath"],["IEP","individualized education program"],["VMI","visual-motor integration"],["A&O","alert and oriented"],["c/o","complains of"],["D/C","discharge, or stop. Spell it out."],["DME","durable medical equipment"],["Hx / Dx","history / diagnosis"],["LOB","loss of balance"],["MMT","manual muscle test"],["OOB","out of bed"],["PRN","as needed"],["RCR / TSA","rotator cuff repair / total shoulder arthroplasty"],["SLP","speech-language pathologist"],["SpO2","oxygen level by finger clip"],["s/p","status post, meaning after"],["ESY","extended school year"]]}
 ];
 const SOURCES = [
+  ["APTA: Coding for timed codes (Medicare and CPT methods)","https://www.apta.org/your-practice/payment/coding-billing/coding-for-timed-codes"],
+  ["MedlinePlus: Vital signs","https://medlineplus.gov/ency/article/002341.htm"],
+  ["Cleveland Clinic: Vital signs","https://my.clevelandclinic.org/health/articles/10881-vital-signs"],
+  ["MedlinePlus: Pulse oximetry","https://medlineplus.gov/lab-tests/pulse-oximetry"],
+  ["Grip testing position (Shirley Ryan AbilityLab)","https://www.sralab.org/rehabilitation-measures/hand-held-dynamometer-grip-strength"],
+  ["Merck Manual: Delirium and dementia compared","https://www.merckmanuals.com/home/multimedia/table/comparing-delirium-and-dementia"],
+  ["MedlinePlus: After shoulder replacement","https://medlineplus.gov/ency/patientinstructions/000176.htm"],
+  ["Alberta Health: Positioning after leg amputation","https://myhealth.alberta.ca/recovering-after-lla/your-rehabilitation/positioning"],
+  ["Kaiser Permanente: Low vision at home","https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.low-vision-accommodations-in-your-home.rt1284"],
+  ["UW Medicine: Save your energy (2025)","https://healthonline.washington.edu/node/11892"],
+  ["UW Medicine: Wearing and taking care of your splint (2025)","https://healthonline.washington.edu/sites/default/files/record_pdfs/Wearing-and-Taking-Care-of-Your-Splint_10-2025.pdf"],
+  ["CDC: Check for safety, home checklist","https://www.cdc.gov/steadi/pdf/steadi_checkforsafety_brochure-print.pdf"],
+  ["Alzheimer's Association: Dressing and grooming","https://www.alz.org/help-support/caregiving/daily-care/dressing-grooming"],
+  ["Alzheimer's Association: Bathing","https://www.alz.org/help-support/caregiving/daily-care/bathing"],
+  ["Kentucky: OTA supervision and logs, one state's rule","https://apps.legislature.ky.gov/law/kar/titles/201/028/130/"],
   ["AOTA: Maximizing your clinical documentation","https://aota.org/-/media/corporate/files/practice/practice-essentials/quality/maximizing-your-clinical-documentation.pdf"],
   ["AOTA: Guidelines for supervision, roles and responsibilities (2020)","https://www.oregon.gov/otlb/Documents/AOTA%20Supervision%20Guidelines%20-%202020.pdf"],
   ["NBCOT: Renewal","https://www.nbcot.org/certification/renew"],
@@ -914,39 +1174,180 @@ const CREDS = [
   {id:"r-cpr",name:"CPR card",years:2,need:"",hint:"Use the date on your card."}
 ];
 
+const SAY = {
+  adult:[
+    ["“I'm too tired today.”",["Let's do one small thing right where you are. You pick what's next.","What time of day do you feel best? I'll come back then."],"Ask about sleep, pain and nausea. New, heavy tiredness goes to the nurse."],
+    ["“No. Leave me alone.”",["That's okay. Is it today, or is it therapy?","I can come back at 2. Would that be better?"],"They have the right to say no. Write it up under Note, then Message."],
+    ["“I already had therapy.”",["PT helps you get around. I help with what you do once you're there: washing, dressing, cooking.","What's one thing you'd like to do by yourself again?"],"Then start with the thing they named."],
+    ["“It hurts.”",["Show me where. What number is it, 0 to 10?","Let's change your position and check it again."],"New or much worse pain means stop and tell the nurse."],
+    ["Someone with dementia refuses to wash",["The water's warm. Let's start with your hands.","Would you like to do your face or your arms first?"],"Don't argue or explain. Step away and try later with the same calm voice."],
+    ["Family does everything for them",["I can see how much you help. Can we let them try the first step?","The more they practice here, the less you'll have to do at home."],"Show the family one job that's truly theirs, such as setup."],
+    ["Upset family",["I hear you. What worries you most?","I'll tell the OT today that you'd like a call."],"Only promise what you can do. Leave results and predictions to the OT."],
+    ["You don't know the answer",["Good question. I want to get that right, so I'll ask the OT and come back to you."],"Add it to your check-in list so it doesn't get lost."],
+    ["You're asked to do something you aren't trained in",["I haven't been checked off on that. Can you show me, or can someone else take it?","I can set up while you do it."],"Mark it “Show me” in My file and bring it to your OT."],
+    ["You're pushed to bill time you didn't treat",["I can only bill the minutes I treated. Can we look at my schedule together?"],"Write down the date and what was asked, then tell your OT or the compliance line."]
+  ],
+  kids:[
+    ["A child says no",["Do you want to cut first or draw first?","Two more, then you pick."],"Give choices you can live with. If it happens every time, tell your OT."],
+    ["A meltdown starts",["You're safe. I'm right here."],"Fewer words, less noise, more space. Follow the calming plan, and talk about it later."],
+    ["The teacher is too busy to talk",["What's the one thing that would help most in class this week?","Can I send you two lines on Friday?"],"One small change they can keep beats five they can't."],
+    ["“Is my child behind?”",["I can tell you what I see when we work together. The OT can explain the evaluation."],"Share one real win. Leave results and predictions to the OT."],
+    ["“What can we do at home?”",["Pick one part of the day that's already hard. Let's make that easier first."],"Give them a handout from the Ideas tab after your OT agrees."],
+    ["You don't know the answer",["Good question. I want to get that right, so I'll ask the OT and come back to you."],"Add it to your check-in list so it doesn't get lost."]
+  ]
+};
+/* Handouts: plain words for patients, families and teachers */
+const H = (id,pop,t,intro,...parts) => ({id,pop,t,intro,parts:parts.map(([h,li,ol])=>({h,li,ol}))});
+const HSHORT = {energy:"Saving energy",joints:"Sore joints",home:"Safer home",shower:"Shower",onearm:"One weak arm",sock:"Sock aid",hip:"Hip surgery",chest:"Heart surgery",back:"Back surgery",splint:"Splint",breath:"Short of breath",see:"Low vision",memory:"Memory loss",khand:"Handwriting",kdressing:"Dressing",kdesk:"Desk setup",kcut:"Scissors",kmove:"Movement breaks",klunch:"Lunch box"};
+const HANDS = [
+  H("energy","adult","Save your energy","Use less effort on the small things, so you have more for what you enjoy.",
+    ["Plan",["Mix hard jobs with easy ones.","Rest before you feel tired.","Spread big jobs over a few days."]],
+    ["Set up",["Keep things you use every day between your waist and your shoulders.","Use a cart to move things. Slide heavy items along the counter.","Sit on a firm chair with arms. High seats are easier to get out of."]],
+    ["Do",["Sit to cook, fold clothes, wash and dress.","Use both hands.","Keep breathing. Don't hold your breath.","Pull up underwear and pants together, so you only stand once."]],
+    ["Stop and call 911 if",["You have chest pain, or trouble breathing that doesn't ease when you rest."]]),
+  H("joints","adult","Protect sore joints","Let your big, strong joints do the work.",
+    ["Hands",["Use tools with thick handles.","Push up from a chair with flat palms, not fists or thumbs.","Don't grip or pinch hard for a long time."]],
+    ["Carrying and opening",["Carry bags on your forearm or shoulder, not your fingers.","Hold a pan or a plate with both hands.","Put a loop on cupboard doors and zippers, and pull with your wrist."]],
+    ["During the day",["Change position often.","Rest before you're tired.","Pain that is new or sharp means stop."]]),
+  H("home","adult","Make your home safer","Most of these take a few minutes and cost little.",
+    ["Floors and stairs",["Take up throw rugs, or stick them down with double-sided tape.","Clear a wide path. Move cords next to the wall.","Keep stairs empty. Put rails on both sides."]],
+    ["Bathroom",["Put a nonslip mat in the tub or shower.","Have grab bars put in by the tub and the toilet. A towel bar won't hold you."]],
+    ["Bedroom",["Keep a lamp you can reach from bed.","Put night lights on the way to the bathroom."]],
+    ["Kitchen",["Move things you use a lot to about waist height.","Never stand on a chair to reach."]],
+    ["You",["Get up slowly.","Wear shoes that fit, inside and outside.","Keep a phone where you could reach it from the floor."]]),
+  H("shower","adult","A safer shower","Set up first, then get in.",
+    ["Before you get in",["Put soap, sponge and towel where you can reach them sitting down.","Put a nonslip mat inside and a dry mat outside.","Turn on the water and test it with your hand or arm. If your hands are numb, use a thermometer or ask someone."]],
+    ["In the shower",["Sit on the shower chair.","Use a hand-held shower and a long sponge.","Hold a grab bar when you stand. Never hold a towel bar."]],
+    ["After",["Turn off the water and dry off sitting down.","Rest before you dress."]]),
+  H("onearm","adult","Dress with one weak arm","Weak arm goes in first and comes out last.",
+    ["Shirt on",["Sit on a firm chair. Lay the shirt on your lap, inside up, collar at your knees.","Use your strong hand to pull the sleeve over your weak hand and past the elbow.","Bring the shirt around your back.","Put your strong arm in.","Straighten it and do the buttons from the bottom up."],1],
+    ["Shirt off",["Undo the buttons.","Take your strong arm out first.","Slide the sleeve off your weak arm."],1],
+    ["Pants",["Sit down. Cross your weak leg over your strong leg, unless you've been told not to cross your legs.","Put the weak leg in first, then uncross it.","Put the strong leg in and pull up to your knees.","Stand only if your therapist says it's safe, and pull them up."],1]),
+  H("sock","adult","Use a sock aid","Sit on a firm chair with your feet flat.",
+    ["Steps",["Slide the sock all the way onto the aid, until the toe is tight against the end.","Keep the top of the sock below the knots.","Hold the cords and drop the aid in front of your foot.","Point your toes and slide your foot in.","Pull the cords until the aid comes out behind your heel."],1],
+    ["Good to know",["Do the sore or weaker leg first.","Stop if it rubs or tears your skin.","Tight medical stockings need a different tool. Ask your therapist."]]),
+  H("hip","adult","After hip surgery: posterior precautions","Use this page only if your surgeon gave you these rules. Ask how long to follow them.",
+    ["Don't",["Don't bend your hip past 90 degrees. That means no low chairs and no reaching for the floor.","Don't cross your legs or ankles.","Don't turn your toes or knee inward."]],
+    ["Do",["Sit on a high, firm chair with arms.","Use a raised toilet seat.","Use a reacher, a sock aid and a long shoehorn.","Dress the operated leg first and undress it last.","Take small steps to turn. Don't twist."]],
+    ["Call right away if",["You have sudden hip pain, one leg looks shorter, or you can't put weight on it.","Your calf is swollen, red or warm."]],
+    ["Call 911 if",["You have chest pain or trouble breathing."]]),
+  H("chest","adult","After open-heart surgery","Your breastbone needs time to heal. Your surgeon's rules come first.",
+    ["Don't",["Don't push or pull with your arms to get up.","Don't lift more than your surgeon allows. Many say 10 pounds with both arms, or 5 with one.","Don't reach behind your back."]],
+    ["Do",["Hug a pillow when you cough.","To stand, scoot to the edge, lean forward and push with your legs.","Sit to wash and dress. Bring your foot up instead of bending down."]],
+    ["Call right away if",["Your breastbone clicks or moves.","You have a fever, or your cut is red, open or draining."]],
+    ["Call 911 if",["You have chest pain that is new, or trouble breathing."]]),
+  H("back","adult","After back surgery","No bending, no lifting, no twisting. Your surgeon's rules come first.",
+    ["Getting out of bed",["Bend your knees.","Roll onto your side with your shoulders and hips together.","Drop your feet off the edge and push up with your arms."],1],
+    ["Getting dressed",["Sit down. Bring your foot up onto the other knee.","If you can't, use a reacher and a sock aid."]],
+    ["Around the house",["Move things you need to counter height.","Turn your whole body with small steps.","Carry small, light loads close to you."]],
+    ["Get emergency help if",["Your legs get weak, you go numb between your legs, or you can't control your bladder or bowels."]]),
+  H("splint","adult","Wear and care for your splint","Your therapist will fill in your wearing times at the bottom.",
+    ["Check your skin",["Take the splint off after the first hour and look for red spots.","If you see any, leave it off for 20 minutes and look again.","If the spots are still there, don't put it back on. Call your therapist.","Check your skin every day after that."],1],
+    ["Look after it",["Wash it in cool or warm water with mild soap, never hot water.","Keep it out of hot cars and away from stoves and heaters. It can melt.","Don't bend or cut it yourself."]],
+    ["Call your therapist if",["It hurts, or your fingers go numb, cold or change color. Take it off first."]]),
+  H("breath","adult","When you're short of breath","Slow the breath out, and let it be longer than the breath in.",
+    ["Pursed-lip breathing",["Relax your shoulders.","Breathe in through your nose for about 2 seconds.","Pucker your lips, like blowing on hot soup.","Breathe out slowly for 4 seconds or more.","Repeat until your breathing slows."],1],
+    ["During tasks",["Breathe out on the hard part, like lifting or standing up.","Sit to wash and dress.","Stop and rest before you need to."]],
+    ["Call 911 if",["Rest doesn't help, your lips look blue, you have chest pain, or you're suddenly confused."]]),
+  H("see","adult","See better at home","Light, contrast and order make the biggest difference.",
+    ["Light",["Point a lamp at what you're doing, not at your eyes.","Light up stairs and entries.","Close blinds if there's glare."]],
+    ["Contrast",["Put light things on dark, and dark things on light.","Put bright tape on the edge of each step.","Mark the settings you use on the stove with raised dots."]],
+    ["Order",["Give everything one place and put it back.","Take up loose rugs and move cords.","Ask your pharmacy for large print labels."]],
+    ["Get help the same day if",["You suddenly lose vision, see a curtain or shadow, or see many new flashes or floaters."]]),
+  H("memory","adult","Help someone with memory loss wash and dress","For family and caregivers.",
+    ["Dressing",["Lay clothes out in the order they go on.","Offer two choices, not a full closet.","Pick pull-on clothes and shoes that fasten easily.","Do one step at a time. Wait before you help."]],
+    ["Washing",["Do it the way and at the time they always did.","Get the room warm and everything ready first.","Say what you're going to do before you touch them.","Cover them with a towel. Let them do what they can."]],
+    ["If they say no",["Don't argue. Step away and try again later.","A wash at the sink is fine on a hard day."]],
+    ["Tell the nurse or doctor if",["They're suddenly much more confused than usual."]]),
+
+  H("khand","kids","Handwriting help at home","Five good minutes beat thirty tired ones.",
+    ["Set up",["Feet flat on the floor or a box.","Table at elbow height.","Short pencils and broken crayons help small fingers."]],
+    ["Practice",["Pick one or two letters, not the whole alphabet.","Start letters at the top.","Make it real: a shopping list, a card, a sign for their door."]],
+    ["Keep it happy",["Point to the best letter on the page.","Stop while it's still going well.","If their hand hurts, stop and tell us."]]),
+  H("kdressing","kids","Getting dressed on their own","Teach the last step first, so they always finish it themselves.",
+    ["How it works",["You do every step but the last one. They finish.","When that's easy, they do the last two steps.","Keep going until they do it all."],1],
+    ["Make it easier",["Start with loose clothes and stretchy waistbands.","Lay clothes out in order, front side down.","Practice at bedtime or on weekends, not when you're late."]],
+    ["Say",["“You pulled that up all by yourself.”"]]),
+  H("kdesk","kids","Set up a good desk","For teachers. It takes two minutes per child.",
+    ["Check",["Feet flat on the floor or a box.","Hips, knees and ankles close to 90 degrees.","Desk about at elbow height.","Paper tilted, with the helper hand holding it."]],
+    ["If they slump or wiggle",["Check the feet first.","Try a short movement break before a writing task.","Let them stand to work for part of the day."]]),
+  H("kcut","kids","Scissor practice at home","Always sit with them.",
+    ["Start here",["Thumb up on both hands.","Snip strips of stiff paper or straws.","Then cut along a thick, straight line."],1],
+    ["Next",["Big curves, then corners.","Turn the paper, not the scissors.","Cut out coupons or pictures for a real reason."]],
+    ["Safety",["Child scissors only. Sit down to cut.","If they're left-handed, get left-handed scissors."]]),
+  H("kmove","kids","Movement breaks for class","Two minutes, no equipment.",
+    ["Wake up",["Ten chair push-ups.","March in place and touch opposite knees.","Wall push-ups in the hallway."]],
+    ["Calm down",["Slow stretch up, then fold down.","Push palms together and count to ten.","Carry books to another room."]],
+    ["Tips",["Do it before the hard task, not after.","Use the same signal every time.","If a child gets more wound up, pick a calmer one and tell us."]]),
+  H("klunch","kids","Open lunch by themselves","Practice at home when nobody is hungry or in a hurry.",
+    ["Practice",["Bring out the real lunch box and containers.","Open each one together. Find the one that's hard.","Loosen that one a little, and let them finish."],1],
+    ["Swap if needed",["Pick containers with a big tab.","Start the tear on wrappers.","Teach the words: “Can you open this, please?”"]])
+];
+/* Short messages: a missed visit, the nurse, the OT */
+const MSGS = {
+  no:{l:"Missed visit",lede:"For a visit they turned down, missed or cut short.",qs:[
+    {k:"why",h:"What happened?",o:[O("pain","Pain","declined OT due to pain"),O("tired","Too tired","declined OT due to fatigue"),O("sick","Felt sick","declined OT due to feeling unwell"),O("plain","No reason given","declined OT and gave no reason"),O("cut","Stopped early","ended the session early"),O("sleepy","Too sleepy to take part","was too sleepy to take part safely"),O("proc","At a scan or procedure","was at a scan or procedure"),O("other","With someone else","was with another provider"),O("hold","Nurse said to wait","was on hold per nursing"),O("away","Not there","was not available at the visit time")],
+      f:["det","Any detail","after 10 minutes, during dressing"]},
+    {k:"try",h:"Which try was this?",o:[O("1","First","first attempt today"),O("2","Second","second attempt today"),O("3","Third","third attempt today")],f:["say","In their words (optional)","“I didn't sleep at all.”"]},
+    {k:"off",h:"What did you offer?",many:1,o:[O("short","A shorter visit","a shorter visit"),O("bed","A visit in bed or in the chair","a visit in bed or in the chair"),O("time","Another time today","another time today"),O("act","A different activity","a different activity"),O("rest","Rest or a new position first","rest or a new position first"),O("why","Explained why OT helps")]},
+    {k:"told",h:"Who did you tell?",many:1,o:[O("rn","Nurse","nurse"),O("ot","Supervising OT","supervising OT"),O("fam","Family or caregiver","family or caregiver"),O("off","Office or scheduler","office"),O("tch","Teacher","teacher")]},
+    {k:"next",h:"What's next?",o:[O("later","Try later today","try again later today"),O("tom","Try tomorrow","try again tomorrow"),O("sched","Next planned visit","see at next planned visit"),O("otr","OT to review the plan","supervising OT to review the plan")]}
+  ]},
+  nurse:{l:"To the nurse",lede:"A clear message for your secure chat or a face-to-face report.",qs:[
+    {k:"saw",h:"What did you see?",many:1,o:[O("diz","Dizzy when standing"),O("pain","More pain than usual"),O("conf","New confusion"),O("sleep","Hard to keep awake"),O("sob","Short of breath"),O("swell","New swelling"),O("skin","Red or open skin"),O("fall","A fall"),O("cough","Coughing with food or drink"),O("weak","Weaker than last time")],
+      f:["num","Where, when and any numbers","BP 92/58 standing, 124/76 lying, at 10:15"]},
+    {k:"did",h:"What did you do?",many:1,o:[O("stop","Stopped the visit","stopped the visit"),O("sit","Sat them down","sat them down"),O("lie","Helped them lie down","helped them lie down"),O("vit","Rechecked vitals","rechecked vitals"),O("stay","Stayed with them","stayed with them"),O("bell","Left the call light in reach","left the call light in reach")]},
+    {k:"now",h:"How are they now?",o:[O("better","Better","better"),O("same","About the same","about the same"),O("worse","Worse","worse")]},
+    {k:"need",h:"What do you need?",o:[O("now","Please check on them now","please check on them now"),O("before","Check before the next visit","please check on them before the next visit"),O("lim","Tell me about new limits","please tell me if there are new limits"),O("call","Call me back","please call me back")]}
+  ]},
+  ot:{l:"To my OT",lede:"Short, clear and easy to answer between patients.",qs:[
+    {k:"what",h:"What changed?",o:[O("more","Needs more help than last time"),O("stuck","No progress lately"),O("met","A goal is met"),O("fall","New fall, illness or order"),O("want","They want a different goal"),O("fam","Family has a concern"),O("eq","Needs equipment"),O("skill","I haven't been checked off on something")],
+      f:["det","The facts","Min A to Mod A for toilet transfers over 2 visits"]},
+    {k:"idea",h:"What have you tried, and what do you suggest?",o:[],f:["tried","Tried so far","raised seat, more rests"],f2:["sug","My suggestion","drop to one transfer goal for now"]},
+    {k:"ask",h:"What do you need from them?",o:[O("chg","Change the goal or plan?","Should we change the goal or the plan?"),O("see","See them with me?","Can you see them with me?"),O("hold","Keep going or hold?","Should I keep going or hold?"),O("show","Show me how?","Can you show me how?"),O("ok","OK my suggestion?","Are you OK with my suggestion?")]},
+    {k:"by",h:"By when?",o:[O("now","Now, please","I need an answer before I go on."),O("next","Before the next visit","I need to know before the next visit."),O("chk","At our check-in","It can wait for our check-in.")]}
+  ]}
+};
+
 /* ---------- state ---------- */
 const TABS = ["note","ideas","lookup","minutes","checkin"];
-const ROUTES = {note:["note","write","note"],goal:["note","write","goal"],checkin:["checkin","file","checkin"],renew:["checkin","file","renew"]};
-let S = {tab:"note",write:"note",file:"checkin",pop:"adult",started:false,n:blank(),gStarted:false,g:gBlank(),goal:"",small:false,pick:"",
-  m:{hours:"8",target:"85",pts:"9",done:"150"},rows:[{c:"97535",m:"25"},{c:"97530",m:"13"}],look:"",topic:"move",need:"",ready:[],
+const ROUTES = {note:["note","write","note"],goal:["note","write","goal"],msg:["note","write","msg"],ideas:["ideas","idea","ideas"],hand:["ideas","idea","hand"],checkin:["checkin","file","checkin"],log:["checkin","file","log"],renew:["checkin","file","renew"]};
+let S = {tab:"note",write:"note",idea:"ideas",file:"checkin",pop:"adult",started:false,n:blank(),gStarted:false,g:gBlank(),goal:"",small:false,pick:"",fav:false,
+  msg:{kind:"no",v:{no:{},nurse:{},ot:{}}},hand:"",handNote:"",large:false,how:"In person",rule:"pool",
+  num:{lie:["",""],one:["",""],three:["",""],diz:false,kind:"Grip",unit:"lb",R:["","",""],L:["","",""],w:"",p:""},
+  m:{hours:"8",target:"85",pts:"9"},look:"",topic:"move",need:"",ready:[],
   joint:"shf",rom:{side:"R",how:"AROM",finger:"index",start:"",end:"",last:""},edit:"",credit:{for:["r-nbcot","r-state"],date:""},dq:"",dw:""};
-try { const p = JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (p.pop==="kids") S.pop="kids"; if (p.hours) S.m.hours=p.hours; if (p.target) S.m.target=p.target; if (LOOK.some(g=>g.id===p.topic)) S.topic=p.topic; } catch(e){}
-function savePrefs(){ try { localStorage.setItem("gradeup:prefs",JSON.stringify({pop:S.pop,hours:S.m.hours,target:S.m.target,topic:S.topic})); } catch(e){} }
+try { const p = JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (p.pop==="kids") S.pop="kids"; if (p.hours) S.m.hours=p.hours; if (p.target) S.m.target=p.target; if (p.pts) S.m.pts=p.pts; if (p.who) S.n.who=p.who; if (p.rule==="alone") S.rule="alone"; if (LOOK.some(g=>g.id===p.topic)) S.topic=p.topic; } catch(e){}
+function savePrefs(){ try { localStorage.setItem("gradeup:prefs",JSON.stringify({pop:S.pop,hours:S.m.hours,target:S.m.target,pts:S.m.pts,topic:S.topic,who:S.n.who,rule:S.rule})); } catch(e){} }
 
 /* ---------- note logic ---------- */
 function taskText(n,pop,ab){ if (tidy(n.own)) return tidy(n.own); const t=[...TASKS.adult,...TASKS.kids].find(x=>x.id===n.task); return t ? (ab?t.a:t.t) : ""; }
 function phrase(list,sel,w){ return list.filter(x=>x.id in sel).map(x=>{ const d=tidy(sel[x.id]); return d ? x.f(d,w) : x.e(w); }); }
+const tBlank = () => ({task:"",own:"",pos:"",last:"",level:"",cues:[],amt:"",measure:""});
+const tasksOf = n => [n,...(n.more||[])];
 function buildNote(n,pop){
-  const ab = n.who==="Pt"?0:1, W=n.who, w=n.who.toLowerCase();
-  const task = taskText(n,pop,!ab), pos=[...POS.adult,...POS.kids].find(p=>p.id===n.pos), amt=CUEAMT.find(a=>a.id===n.amt);
-  const at = pos ? " "+pos.t : "";
-  const cue = n.cues.length ? `${andList(CUES.filter(c=>n.cues.includes(c)))} cues${amt?" "+amt.t:""}` : "";
+  const ab = n.who==="Pt"?0:1, W=n.who, w=n.who.toLowerCase(), many=!!(n.more||[]).length;
   const s=[],o=[],a=[],p=[];
   if (tidy(n.says)) s.push(`${W} stated: ${n.says.trim().replace(/[.]+$/,"")}${/[.!?”"]$/.test(n.says.trim())?"":"."}`);
   if (tidy(n.goal)) o.push(`Goal addressed: ${tidy(n.goal)}.`);
-  if (n.level==="Dep") o.push(`${W} was dependent for ${task||"the task"}${at}${cue?" with "+cue:""}.`);
-  else if (n.level) o.push(`${W} completed ${task||"the task"}${at} ${LV[n.level].as[ab]}${cue?" plus "+cue:""}.`);
-  else if (task||cue) o.push(`Session focused on ${task||"the task"}${at}${cue?" with "+cue:""}.`);
-  if (tidy(n.measure)) o.push(`Performance: ${tidy(n.measure)}.`);
+  tasksOf(n).forEach(t=>{
+    const task=taskText(t,pop,!ab), pos=[...POS.adult,...POS.kids].find(x=>x.id===t.pos), amt=CUEAMT.find(x=>x.id===t.amt), at=pos?" "+pos.t:"";
+    const cue = t.cues.length ? `${andList(CUES.filter(c=>t.cues.includes(c)))} cues${amt?" "+amt.t:""}` : "", name=many&&task?` for ${task}`:"";
+    if (t.level==="Dep") o.push(`${W} was dependent for ${task||"the task"}${at}${cue?" with "+cue:""}.`);
+    else if (t.level) o.push(`${W} completed ${task||"the task"}${at} ${LV[t.level].as[ab]}${cue?" plus "+cue:""}.`);
+    else if (task||cue) o.push(`${many?"Also addressed":"Session focused on"} ${task||"the task"}${at}${cue?" with "+cue:""}.`);
+    if (tidy(t.measure)) o.push(`Performance: ${tidy(t.measure)}.`);
+    if (t.level && t.last){
+      const x=LV[t.last], y=LV[t.level];
+      if (y.r>x.r) a.push(`Improved from ${x.n[ab]} last session to ${y.n[ab]} today${task?" for "+task:""}.`);
+      else if (y.r===x.r) a.push(`Help needed${name} is unchanged from last session (${y.n[ab]}).`);
+      else a.push(`Needed more help than last session${name} (${x.n[ab]} to ${y.n[ab]}).`);
+    }
+  });
   const acts = phrase(ACTIONS,n.act,w);
   if (acts.length) o.push(`OTA ${acts.length>2 ? acts.slice(0,-1).join("; ")+"; and "+acts[acts.length-1] : acts.join(", and ")}.`);
   phrase(RESP,n.resp,W).forEach(x=>o.push(x+"."));
-  if (n.level && n.last){
-    const x=LV[n.last], y=LV[n.level];
-    if (y.r>x.r) a.push(`Improved from ${x.n[ab]} last session to ${y.n[ab]} today${task?" for "+task:""}.`);
-    else if (y.r===x.r) a.push(`Help needed is unchanged from last session (${y.n[ab]}).`);
-    else a.push(`Needed more help than last session (${x.n[ab]} to ${y.n[ab]}).`);
-  }
+  if (tidy(n.extra)) o.push(cap(tidy(n.extra))+".");
   if (n.limits.length) a.push(`Performance limited by ${andList(n.limits)}.`);
   const pl = phrase(PLAN,n.plan,w);
   if (pl.length) p.push(`Next session: ${pl.join("; ")}.`);
@@ -956,7 +1357,7 @@ function noteChecks(n){
   const strong = ACTIONS.some(x=>x.id in n.act && tidy(n.act[x.id]));
   return [
     [!!tidy(n.goal),"Names the goal","Name the goal you worked on"],
-    [!!(n.level||tidy(n.measure)),"Has something measurable","Add a help level or a number"],
+    [tasksOf(n).some(t=>t.level||tidy(t.measure)),"Has something measurable","Add a help level or a number"],
     [strong,"Shows your skill","Say what you did that took training, with a detail"],
     [Object.keys(n.resp).length>0,"Says how they responded","Say how they responded"],
     [Object.keys(n.plan).some(k=>k!=="keep"),"Gives a specific next step","Name one specific next step"]
@@ -972,10 +1373,12 @@ const WEAK = [
   [/continues to (present|have)/i,"“Continues to” can read as no change. Compare today with last time."]
 ];
 function noteNudges(n){
-  const out=[], free=[n.own,n.goal,n.measure,n.says,...Object.values(n.act),...Object.values(n.resp),...Object.values(n.plan)].join(" | ");
+  const out=[], ts=tasksOf(n), free=[...ts.flatMap(t=>[t.own,t.measure]),n.goal,n.says,n.extra,...Object.values(n.act),...Object.values(n.resp),...Object.values(n.plan)].join(" | ");
   if (hasPHI(free)) out.push(["stop","Something here could identify a patient. Take out names, room numbers and dates."]);
-  if (n.level && n.last && LV[n.level].r<LV[n.last].r) out.push(["","They needed more help than last time. Tell your OT, who decides whether the plan changes."]);
-  if (["I","MI","SU"].includes(n.level) && n.cues.length) out.push(["",`${LV[n.level].s==="Ind"?"Independent":LV[n.level].s} means no cues during the task. If you gave cues, standby or supervision may fit better.`]);
+  if (ts.some(t=>t.level && t.last && LV[t.level].r<LV[t.last].r)) out.push(["","They needed more help than last time. Tell your OT, who decides whether the plan changes."]);
+  if (ts.slice(1).some(t=>!t.task && !tidy(t.own) && (t.level||t.last||tidy(t.measure)))) out.push(["","Name each added task so the help levels make sense."]);
+  const own=ts.find(t=>["I","MI","SU"].includes(t.level) && t.cues.length);
+  if (own) out.push(["",`${LV[own.level].s==="Ind"?"Independent":LV[own.level].s} means no cues during the task. If you gave cues, standby or supervision may fit better.`]);
   WEAK.forEach(([r,m])=>{ if (r.test(free)) out.push(["",m]); });
   if (ACTIONS.some(x=>x.ed && x.id in n.act) && !RESP.some(x=>x.ed && x.id in n.resp)) out.push(["","You taught something. Did they show it back or explain it back?"]);
   const bare = ACTIONS.filter(x=>x.id in n.act && !tidy(n.act[x.id]));
@@ -984,7 +1387,7 @@ function noteNudges(n){
 }
 
 /* ---------- note view ---------- */
-function touch(){ S.started = true; preview(); }
+function touch(){ S.started = true; preview(); saveDraft(); }
 function pickChips(prefix,opts,isOn,toggle,cls,after=touch){
   const box = el("div",{class:cls||"chips",role:"group"});
   opts.forEach(o=>{
@@ -1007,10 +1410,16 @@ function detailGroup(key,list){
 function renderForm(){
   const n=S.n, one=(k)=>[id=>n[k]===id,id=>{n[k]=n[k]===id?"":id;}];
   const many=(k)=>[id=>n[k].includes(id),id=>{n[k]=n[k].includes(id)?n[k].filter(x=>x!==id):[...n[k],id];}];
-  const who = el("select",{class:"text",id:"n-who",style:"max-width:260px",onchange(){ n.who=who.value; touch(); }},...[["Pt","Pt, with short forms"],["Patient","Patient, spelled out"],["Resident","Resident, spelled out"],["Client","Client, spelled out"],["Student","Student, spelled out"]].map(([v,l])=>el("option",{value:v},l)));
+  const who = el("select",{class:"text",id:"n-who",style:"max-width:260px",onchange(){ n.who=who.value; touch(); previewMsg(); previewGoal(); savePrefs(); }},...[["Pt","Pt, with short forms"],["Patient","Patient, spelled out"],["Resident","Resident, spelled out"],["Client","Client, spelled out"],["Student","Student, spelled out"]].map(([v,l])=>el("option",{value:v},l)));
   who.value=n.who;
   const q=(t,...k)=>el("fieldset",{class:"q"},el("legend",{},t),...k);
   const sub=(l,...k)=>el("div",{class:"sub"},el("span",{class:"lab",style:"margin:0"},l),...k);
+  const extra=(t,i)=>{ const p=`x${i}-`, o1=k=>[id=>t[k]===id,id=>{t[k]=t[k]===id?"":id;}];
+    return q(`Task ${i+2}`,pickChips(p+"task",TASKS[S.pop],...o1("task")),field(p+"own","Something else","Type a task",()=>t.own,v=>{t.own=v;}),sub("Where or how",pickChips(p+"pos",POS[S.pop],...o1("pos"))),
+      sub("Help today",pickChips(p+"level",LEVELS,...o1("level"),"ladder")),sub("Last session",pickChips(p+"last",LEVELS,...o1("last"),"ladder")),
+      sub("Cues you gave",pickChips(p+"cue",CUES.map(c=>({id:c,l:cap(c)})),id=>t.cues.includes(id),id=>{ t.cues=t.cues.includes(id)?t.cues.filter(x=>x!==id):[...t.cues,id]; })),sub("For how much of the task",pickChips(p+"amt",CUEAMT,...o1("amt"))),
+      field(p+"measure","A number, if you have one",S.pop==="kids"?"3 of 4 buttons":"5 of 5 trials",()=>t.measure,v=>{t.measure=v;}),
+      el("div",{},el("button",{type:"button",class:"btn quiet",onclick(){ n.more=n.more.filter(x=>x!==t); touch(); renderForm(); $("add-task").focus(); toast("Task removed",()=>{ n.more.splice(i,0,t); touch(); renderForm(); }); }},"Remove this task"))); };
   $("note-form").replaceChildren(
     q("What were they doing?",pickChips("task",TASKS[S.pop],...one("task")),
       field("n-own","Something else","Type a task",()=>n.own,v=>{n.own=v;}),
@@ -1020,12 +1429,18 @@ function renderForm(){
     q("How much help did they need?",sub("Today",pickChips("level",LEVELS,...one("level"),"ladder")),sub("Last session",pickChips("last",LEVELS,...one("last"),"ladder")),
       sub("Cues you gave",pickChips("cue",CUES.map(c=>({id:c,l:cap(c)})),...many("cues"))),sub("For how much of the task",pickChips("amt",CUEAMT,...one("amt"))),
       field("n-measure","A number, if you have one",S.pop==="kids"?"8 of 10 letters on the line":"12 minutes standing, 4 of 5 buttons",()=>n.measure,v=>{n.measure=v;})),
+    ...n.more.map(extra),
+    el("button",{type:"button",class:"btn quiet add-task",id:"add-task",onclick(){ if (n.more.length>=4) return toast("Five tasks is the limit for one note"); n.more.push(tBlank()); touch(); renderForm(); const c=$(`x${n.more.length-1}-task-${TASKS[S.pop][0].id}`); c.focus({preventScroll:true}); c.closest("fieldset").scrollIntoView({block:"start"}); }},"Add another task"),
     q("What got in the way?",pickChips("lim",LIMITS[S.pop].map((t,i)=>({id:t,l:cap(t)})),...many("limits"))),
     q("What did you do that took skill?",el("p",{class:"hint"},"Being there isn't enough to show skilled care. Pick one or two and add a detail."),...detailGroup("act",ACTIONS)),
     q("How did they respond?",...detailGroup("resp",RESP),field("n-says","In their words (optional)","“My arm feels stronger today.”",()=>n.says,v=>{n.says=v;},220)),
     q("What's next?",...detailGroup("plan",PLAN)),
+    q("Anything else to add?",field("n-extra","One more line for the end of O","Left in chair with call light in reach",()=>n.extra,v=>{n.extra=v;},400),el("div",{class:"chips",id:"phrases"}),
+      el("div",{},el("button",{type:"button",class:"btn quiet",onclick:savePhrase},"Save this line for next time")),
+      el("details",{class:"dx own",id:"phrase-edit"},el("summary",{},"My saved lines"),el("ul",{class:"list",id:"phrase-list"}))),
     q("How should the note read?",el("div",{},el("label",{class:"lab",for:"n-who"},"Call them"),who))
   );
+  renderPhrases();
 }
 const tick = ok => { const s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 20 20"); s.setAttribute("aria-hidden","true");
   const c=document.createElementNS(s.namespaceURI,"circle"); c.setAttribute("cx",10); c.setAttribute("cy",10); c.setAttribute("r",8.5); c.setAttribute("fill",ok?"var(--good)":"none"); c.setAttribute("stroke",ok?"var(--good)":"var(--muted)"); c.setAttribute("stroke-width",1.6); s.append(c);
@@ -1043,7 +1458,7 @@ function preview(){
 function noteText(){ const b=buildNote(S.n,S.pop); return ["S","O","A","P"].filter(k=>b[k]).map(k=>`${k}: ${b[k]}`).join("\n"); }
 
 /* ---------- goal writer ---------- */
-function touchGoal(){ S.gStarted = true; previewGoal(); }
+function touchGoal(){ S.gStarted = true; previewGoal(); saveDraft(); }
 function buildGoal(g,pop,who){
   const ab = who==="Pt"?0:1, task = taskText(g,pop,!ab), pos=[...POS.adult,...POS.kids].find(p=>p.id===g.pos), all=(m)=>[...m.adult,...m.kids];
   const by = tidy(g.byOwn) ? cap(tidy(g.byOwn)) : (all(BY).find(x=>x.id===g.by)||{}).t, meas = tidy(g.measOwn) || (all(MEAS).find(x=>x.id===g.meas)||{}).t;
@@ -1095,27 +1510,43 @@ function previewGoal(){
   setPeek();
 }
 /* The bar at the bottom of a phone screen: progress, plus a jump to the sheet */
-const seen={note:false,goal:false};
+const seen={note:false,goal:false,msg:false};
 function setPeek(){
+  if (S.write==="msg"){ $("peek-text").textContent=$("msg-actions").hidden?"Tap an answer to start":"Your message is ready to read"; $("peek-btn").textContent="See message"; $("peek").hidden=seen.msg; return; }
   const goal=S.write==="goal", on=goal?S.gStarted:S.started, ck=goal?goalChecks(S.g):noteChecks(S.n);
   $("peek-text").textContent = on ? `${ck.filter(c=>c[0]).length} of 5 checks met` : "See a finished example";
   $("peek-btn").textContent = goal?"See goal":"See note"; $("peek").hidden=seen[S.write];
 }
 
 /* ---------- ideas ---------- */
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50);
+const favId = x => "f-"+slug(x.t);
+const allIdeas = () => [...Store.of("i").map(x=>({pop:x.pop,g:[x.goal],t:x.text,need:x.need,down:x.down,up:x.up,watch:x.watch,small:0,own:x})),...IDEAS];
+const useIdea = (o,x) => { if (x.own){ o.task=""; o.own=x.t[0].toLowerCase()+x.t.slice(1); } else { o.task=x.task; o.own=""; } };
+function ideaCard(x,i){
+  const fav=!x.own&&Store.items.has(favId(x)), star=x.own?el("button",{type:"button",class:"x",id:"rm-"+x.own.id,"aria-label":"Delete: "+x.t,onclick(){ Store.del(x.own.id); toast("Deleted",()=>Store.put(x.own)); }},"×")
+    :el("button",{type:"button",class:"star",id:"star-"+slug(x.t),"aria-pressed":String(fav),"aria-label":"Save this idea: "+x.t,onclick(){ if (fav) Store.del(favId(x)); else Store.put({id:favId(x),k:"f",text:x.t,made:Date.now()}); }},svg("svg",{viewBox:"0 0 24 24","aria-hidden":"true"},svg("path",{d:"M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17.1 6.6 20l1.1-6.1L3.2 9.6l6.1-.8z"})));
+  return el("article",{class:"idea"},el("div",{class:"idea-top"},el("div",{},el("h4",{},x.t),x.own?el("span",{class:"badge ok"},"Mine"):null,x.need?el("p",{class:"need"},x.need):null),star),
+    x.down||x.up?el("div",{class:"grade"},x.down?el("div",{p:C.green},el("b",{},"Make it easier"),x.down):null,x.up?el("div",{p:C.red},el("b",{},"Make it harder"),x.up):null):null,
+    x.watch?el("p",{class:"watch"},el("b",{},"Watch for"),x.watch):null,
+    el("div",{class:"row"},el("button",{type:"button",class:"btn quiet",onclick(){ const has=S.started&&(S.n.task||tidy(S.n.own)); let o=S.n; if (has){ if (S.n.more.length>=4) return toast("This note already has five tasks"); o=tBlank(); S.n.more.push(o); } useIdea(o,x); S.started=true; renderForm(); preview(); saveDraft(); go("note"); toast(has?"Added as another task in your note":"Task added to your note"); }},"Use in a note"),
+      el("button",{type:"button",class:"btn quiet",onclick(){ useIdea(S.g,x); S.gStarted=true; renderGoal(); previewGoal(); saveDraft(); go("goal"); toast("Task added to your goal"); }},"Write a goal")));
+}
 function renderIdeas(){
   const goals=GOALS[S.pop]; if (!goals.some(g=>g[0]===S.goal)) S.goal=goals[0][0];
-  $("idea-goals").replaceChildren(...goals.map(([id,,l])=>el("button",{type:"button",class:"chip",id:"goal-"+id,"aria-pressed":String(!S.pick&&S.goal===id),onclick(){ S.goal=id; S.pick=""; renderIdeas(); $("goal-"+id).focus(); }},l)));
-  $("idea-bed").setAttribute("aria-pressed",String(S.small)); $("idea-pick").setAttribute("aria-pressed",String(!!S.pick));
-  const fit=x=>x.pop===S.pop&&x.g.includes(S.goal)&&(!S.small||x.small);
-  let list=IDEAS.filter(fit).sort((a,b)=>a.g.indexOf(S.goal)-b.g.indexOf(S.goal)); if (S.pick) list=IDEAS.filter(x=>x.t===S.pick);
+  $("idea-goals").replaceChildren(...goals.map(([id,,l])=>el("button",{type:"button",class:"chip",id:"goal-"+id,"aria-pressed":String(!S.pick&&!S.fav&&S.goal===id),onclick(){ S.goal=id; S.pick=""; S.fav=false; renderIdeas(); $("goal-"+id).focus(); }},l)));
+  $("idea-bed").setAttribute("aria-pressed",String(S.small)); $("idea-pick").setAttribute("aria-pressed",String(!!S.pick)); $("idea-fav").setAttribute("aria-pressed",String(S.fav&&!S.pick));
+  const all=allIdeas(), fit=x=>x.pop===S.pop&&x.g.includes(S.goal)&&(!S.small||x.small);
+  let list=all.filter(fit).sort((a,b)=>(!!b.own)-(!!a.own)||a.g.indexOf(S.goal)-b.g.indexOf(S.goal));
+  if (S.fav) list=all.filter(x=>x.pop===S.pop&&(x.own||Store.items.has(favId(x)))&&(!S.small||x.small)); if (S.pick) list=all.filter(x=>x.t===S.pick);
   const name=goals.find(g=>g[0]===S.goal)[1];
-  $("idea-list").replaceChildren(el("h3",{class:"goal-h"},S.pick?"Try this one":name),...(list.length?list:[null]).map(x=>!x?el("p",{class:"idea hint"},"Nothing here fits a small space. Turn that filter off or choose another goal."):
-    el("article",{class:"idea"},el("div",{},el("h4",{},x.t),el("p",{class:"need"},x.need)),
-      el("div",{class:"grade"},el("div",{p:C.green},el("b",{},"Make it easier"),x.down),el("div",{p:C.red},el("b",{},"Make it harder"),x.up)),
-      el("p",{class:"watch"},el("b",{},"Watch for"),x.watch),
-      el("div",{class:"row"},el("button",{type:"button",class:"btn quiet",onclick(){ S.n.task=x.task; S.n.own=""; S.started=true; renderForm(); preview(); go("note"); toast("Task added to your note"); }},"Use in a note"),
-        el("button",{type:"button",class:"btn quiet",onclick(){ S.g.task=x.task; S.g.own=""; S.gStarted=true; renderGoal(); previewGoal(); go("goal"); toast("Task added to your goal"); }},"Write a goal")))));
+  $("idea-list").replaceChildren(el("h3",{class:"goal-h"},S.pick?"Try this one":S.fav?"Your saved ideas":name),...(list.length?list.map(ideaCard):[el("p",{class:"idea hint"},S.fav?"Tap the star on an idea to keep it here. Ideas you add yourself show up here too.":"Nothing here fits a small space. Turn that filter off or choose another goal.")]));
+}
+function wireOwnIdea(){
+  $("form-i").addEventListener("submit",e=>{ e.preventDefault(); const v=k=>$("oi-"+k).value.trim(), t=v("t"), all=["t","need","down","up","watch"].map(v).join(" | ");
+    const bad=!t?"Give it a short name.":hasPHI(all)?"This could identify a patient. Take out the name, room number or date.":""; $("err-i").textContent=bad; $("err-i").hidden=!bad; if (bad) return;
+    Store.put({id:newId("i"),k:"i",text:t,pop:S.pop,goal:S.goal,need:v("need"),down:v("down"),up:v("up"),watch:v("watch"),made:Date.now()}); S.pick=""; S.fav=false; renderIdeas();
+    ["t","need","down","up","watch"].forEach(k=>{ $("oi-"+k).value=""; }); $("own-idea").open=false; toast("Idea saved under this goal"); $("idea-list").scrollIntoView({block:"start"}); });
 }
 
 /* ---------- minutes ---------- */
@@ -1129,38 +1560,220 @@ function splitUnits(rows){
   order.slice(0,Math.max(0,spare)).forEach(x=>{x.u++; x.extra=true;});
   return {list,total,units,tie};
 }
-function dayMath(m){
-  const paid=Math.max(0,(Number(m.hours)||0)*60), t=Math.min(100,Math.max(0,Number(m.target)||0)), need=Math.round(paid*t/100), other=Math.round(paid-need), done=Math.max(0,Number(m.done)||0), pts=Math.max(0,Math.floor(Number(m.pts)||0));
+
+/* ---------- drafts: kept only while the app stays open, so a reload doesn't lose a note ---------- */
+let draftT;
+function saveDraft(){ clearTimeout(draftT); draftT=setTimeout(()=>{ try {
+  const free=JSON.stringify([S.n,S.g,S.msg]); if (hasPHI(free)) return sessionStorage.removeItem("gradeup:draft");
+  sessionStorage.setItem("gradeup:draft",JSON.stringify({n:S.n,started:S.started,g:S.g,gStarted:S.gStarted,msg:S.msg})); } catch(e){} },300); }
+function loadDraft(){ try { const d=JSON.parse(sessionStorage.getItem("gradeup:draft")||"null"); if (!d) return;
+  S.n={...blank(),...d.n}; S.started=!!d.started; S.g={...gBlank(),...d.g}; S.gStarted=!!d.gStarted; if (d.msg&&MSGS[d.msg.kind]) S.msg={kind:d.msg.kind,v:{...mBlank().v,...d.msg.v}}; } catch(e){} }
+function addMeasure(t,said){ S.n.measure=[tidy(S.n.measure),tidy(t)].filter(Boolean).join("; "); S.started=true; renderForm(); preview(); go("note"); toast(said); }
+
+/* ---------- phrases she reuses ---------- */
+const PHRASES = ["Left in chair with call light in reach and brakes on","Caregiver present and took part","Vitals within ordered limits before and after"];
+function renderPhrases(){
+  const box=$("phrases"); if (!box) return;
+  const add=t=>{ const now=tidy(S.n.extra); if (!now.includes(t)) S.n.extra=(now?now+". ":"")+t; $("n-extra").value=S.n.extra; touch(); }, mine=Store.of("p");
+  box.replaceChildren(...[...mine.map(x=>x.text),...PHRASES].map((t,i)=>el("button",{type:"button",class:"chip",id:"phr-"+i,onclick(){ add(t); }},"+ "+t)));
+  $("phrase-edit").hidden=!mine.length;
+  $("phrase-list").replaceChildren(...mine.map(x=>el("li",{class:"item"},el("div",{style:"overflow-wrap:anywhere"},x.text),el("button",{type:"button",class:"x",id:"rm-"+x.id,"aria-label":"Delete: "+x.text,onclick(){ Store.del(x.id); toast("Deleted",()=>Store.put(x)); }},"×"))));
+}
+function wireMore(){
+  $("copy-msg").addEventListener("click",()=>{ if (!blocked(msgNudges(S.msg))) copy(buildMsg(S.msg,S.n.who),"Message copied"); });
+  $("msg-save").addEventListener("click",()=>{ if (blocked(msgNudges(S.msg))) return; const t=buildMsg(S.msg,S.n.who).split("\n").slice(1).join(" "); if (Store.of("q").some(x=>x.text===t&&!x.done)) return toast("Already on your list"); Store.put({id:newId("q"),k:"q",text:t,done:false,made:Date.now()}); toast("Saved under My file"); });
+  $("clear-msg").addEventListener("click",()=>{ const k=S.msg.kind, old=S.msg.v[k]; S.msg.v[k]={}; renderMsg(); saveDraft(); toast("Message cleared",()=>{ S.msg.v[k]=old; renderMsg(); saveDraft(); }); });
+  $("msg-form").addEventListener("submit",e=>e.preventDefault());
+  $("hand-note").value=S.handNote; $("hand-large").checked=S.large;
+  $("hand-note").addEventListener("input",()=>{ S.handNote=$("hand-note").value; $("hand-note-out").textContent=S.handNote; $("hand-note-out").parentNode.classList.toggle("empty",!tidy(S.handNote)); });
+  $("hand-large").addEventListener("change",()=>{ S.large=$("hand-large").checked; $("handout").classList.toggle("large",S.large); });
+  $("hand-print").addEventListener("click",printHand); $("hand-share").addEventListener("click",shareHand);
+  $("hand-copy").addEventListener("click",()=>copy(handText(HANDS.find(x=>x.id===S.hand)),"Handout copied"));
+  $("idea-fav").addEventListener("click",()=>{ S.fav=S.pick?true:!S.fav; S.pick=""; renderIdeas(); });
+}
+function savePhrase(){ const t=tidy(S.n.extra); if (!t) return toast("Type something first"); if (hasPHI(t)) return toast("Take out the name, room number or date first");
+  if ([...Store.of("p").map(x=>x.text),...PHRASES].includes(t)) return toast("You already have that one"); Store.put({id:newId("p"),k:"p",text:t,made:Date.now()}); toast("Phrase saved"); }
+
+/* ---------- short messages ---------- */
+const mBlank = () => ({kind:"no",v:{no:{},nurse:{},ot:{}}});
+function touchMsg(){ previewMsg(); saveDraft(); }
+function buildMsg(m,who){
+  const v=m.v[m.kind], qs=MSGS[m.kind].qs, q=k=>qs.find(x=>x.k===k), one=k=>(q(k).o.find(o=>o.id===v[k])||{}).t||"", many=k=>q(k).o.filter(o=>(v[k]||[]).includes(o.id)).map(o=>o.t), d=k=>tidy(v[k]), out=[];
+  if (m.kind==="no"){
+    const why=one("why"), off=many("off").filter(t=>t!=="explained why ot helps");
+    if (why||d("det")||one("try")) out.push(`${who} ${why||"missed the visit"}${d("det")?", "+d("det"):""}${one("try")?` (${one("try")})`:""}.`);
+    if (d("say")) out.push(`${who} stated: ${quote(d("say"))}`);
+    if (off.length) out.push(`OTA offered ${orList(off)}.`);
+    if ((v.off||[]).includes("why")) out.push("OTA explained how OT helps.");
+    if (many("told").length) out.push(`Notified ${andList(many("told"))}.`);
+    if (one("next")) out.push(`Plan: ${one("next")}.`);
+    return out.join(" ");
+  }
+  const line=(h,t)=>{ if (t) out.push(`${h}: ${cap(t)}${/[.?!]$/.test(t)?"":"."}`); };
+  if (m.kind==="nurse"){ line("What I saw",[andList(many("saw")),d("num")].filter(Boolean).join(". ")); line("What I did",andList(many("did"))); line("Now",one("now")); line("What I need",one("need")); }
+  else { line("What changed",[(q("what").o.find(o=>o.id===v.what)||{}).l,d("det")].filter(Boolean).join(". ")); line("Tried so far",d("tried")); line("My suggestion",d("sug")); line("Question",[one("ask"),one("by")].filter(Boolean).join(" ")); }
+  return out.length?["From the OTA",...out].join("\n"):"";
+}
+const orList = a => a.length<2 ? (a[0]||"") : a.length===2 ? a.join(" or ") : a.slice(0,-1).join(", ")+", or "+a[a.length-1];
+const quote = t => { const x=t.replace(/^[“"]|[”"]$/g,""); return `“${x}${/[.?!]$/.test(x)?"":"."}”`; };
+function msgNudges(m){
+  const v=m.v[m.kind], out=[], has=(k,...ids)=>ids.some(i=>(v[k]||[]).includes(i));
+  if (hasPHI(["det","say","num","tried","sug"].map(k=>v[k]||"").join(" | "))) out.push(["stop","Something here could identify a patient. Take out names, room numbers and dates."]);
+  if (m.kind==="nurse" && (v.now==="worse"||has("saw","conf","sleep","sob","fall"))) out.push(["alert","Tell someone in person right now. Don't wait for a reply to a message."]);
+  if (m.kind==="no"){
+    if (v.why==="sleepy" && !has("told","rn")) out.push(["alert","New sleepiness can be a sign of illness. Tell the nurse now."]);
+    if (v.why && !(v.told||[]).length) out.push(["","Add who you told."]);
+    if (["2","3"].includes(v.try) && !has("told","ot")) out.push(["","That's more than one try today. Let your OT know."]);
+  }
+  return out;
+}
+function renderMsg(){
+  const m=S.msg, v=m.v[m.kind], def=MSGS[m.kind];
+  $("msg-kind").replaceChildren(...Object.entries(MSGS).map(([k,x])=>el("button",{type:"button",id:"mk-"+k,"aria-pressed":String(k===m.kind),onclick(){ m.kind=k; renderMsg(); $("mk-"+k).focus(); }},x.l)));
+  $("msg-lede").textContent=def.lede;
+  const txt=f=>f?field(`mf-${m.kind}-${f[0]}`,f[1],f[2],()=>v[f[0]]||"",x=>{v[f[0]]=x;},220,touchMsg):null;
+  $("msg-form").replaceChildren(...def.qs.map(q=>el("fieldset",{class:"q"},el("legend",{},q.h),
+    q.o.length?pickChips(`m-${m.kind}-${q.k}`,q.o,q.many?id=>(v[q.k]||[]).includes(id):id=>v[q.k]===id,q.many?id=>{ const a=v[q.k]||[]; v[q.k]=a.includes(id)?a.filter(x=>x!==id):[...a,id]; }:id=>{ v[q.k]=v[q.k]===id?"":id; },"",touchMsg):null,txt(q.f),txt(q.f2))));
+  previewMsg();
+}
+function previewMsg(){
+  const t=buildMsg(S.msg,S.n.who); $("msg-text").textContent=t||"Tap an answer to start your message."; $("msg-text").classList.toggle("none",!t);
+  $("msg-nudges").replaceChildren(...msgNudges(S.msg).map(([k,x])=>el("div",{class:"nudge "+(k?"stop":"")},x)));
+  $("msg-actions").hidden=!t; $("msg-save").hidden=S.msg.kind!=="ot"; $("msg-hint").hidden=S.msg.kind==="no"; setPeek();
+}
+
+/* ---------- handouts ---------- */
+function handText(h){ return [h.t.toUpperCase(),h.intro,...h.parts.map(p=>[p.h,...p.li.map((t,i)=>(p.ol?`${i+1}. `:"- ")+t)].join("\n")),tidy(S.handNote)?"From your therapist\n"+S.handNote.trim():"","Questions? Ask your therapy team."].filter(Boolean).join("\n\n"); }
+function renderHands(){
+  const list=HANDS.filter(h=>h.pop===S.pop), h=list.find(x=>x.id===S.hand)||list[0]; S.hand=h.id;
+  $("hand-tabs").replaceChildren(...list.map(x=>el("button",{type:"button",class:"chip",id:"hd-"+x.id,"aria-pressed":String(x.id===h.id),onclick(){ S.hand=x.id; renderHands(); $("hd-"+x.id).focus(); }},HSHORT[x.id])));
+  $("handout").replaceChildren(el("h3",{},h.t),el("p",{class:"h-intro"},h.intro),...h.parts.map(p=>el("section",{class:/^(call|stop|get|tell)\b/i.test(p.h)?"alert":""},el("h4",{},p.h),el(p.ol?"ol":"ul",{},...p.li.map(t=>el("li",{},t))))),
+    el("section",{class:"h-note"},el("h4",{},"From your therapist"),el("p",{id:"hand-note-out"},S.handNote||"")),el("p",{class:"h-foot"},"Questions? Ask your therapy team."));
+  $("handout").classList.toggle("large",S.large); $("hand-note-out").parentNode.classList.toggle("empty",!tidy(S.handNote));
+}
+function printHand(){ const c=$("handout").cloneNode(true); c.removeAttribute("id"); $("print").replaceChildren(c); document.body.classList.add("print-hand"); addEventListener("afterprint",()=>document.body.classList.remove("print-hand"),{once:true}); print(); }
+async function shareHand(){ const h=HANDS.find(x=>x.id===S.hand), text=handText(h); if (navigator.share){ try { return await navigator.share({title:h.t,text}); } catch(e){ if (e&&e.name==="AbortError") return; } } copy(text,"Handout copied. Paste it into a message or email."); }
+
+/* ---------- vitals, grip and weight limits ---------- */
+const whole = v => { const n=Number(v); return String(v).trim()!==""&&Number.isFinite(n)&&n>0?n:null; };
+function bpCalc(x){
+  const pr=a=>{ const t=whole(a[0]), b=whole(a[1]); return t&&b?[Math.round(t),Math.round(b)]:null; }, lie=pr(x.lie), st=[["1 min",pr(x.one)],["3 min",pr(x.three)]].filter(s=>s[1]);
+  if ([lie,...st.map(s=>s[1])].some(p=>p&&p[0]<=p[1])) return {line:"",bad:true,msg:"The top number should be larger than the bottom one. Check what you typed."};
+  if (!lie||!st.length) return {line:"",msg:""};
+  const top=Math.max(...st.map(s=>lie[0]-s[1][0])), bot=Math.max(...st.map(s=>lie[1]-s[1][1])), low=top>=20||bot>=10;
+  const line=`BP ${lie.join("/")} lying, ${st.map(s=>`${s[1].join("/")} after ${s[0]} standing`).join(", ")}${x.diz?", dizzy on standing":""}`;
+  return {line,low:low||x.diz,msg:low?`Down ${Math.max(0,top)} on top and ${Math.max(0,bot)} on the bottom. That meets the usual cutoff for orthostatic hypotension (20 on top or 10 on the bottom). Sit them down, stop, and tell the nurse and your OT.`:x.diz?"Dizziness counts even without a big drop. Sit them down, and tell the nurse and your OT.":"No big drop. Stay inside their ordered limits."};
+}
+function gripCalc(x){
+  const avg=a=>{ const n=a.map(whole).filter(v=>v!==null); return n.length?{v:Math.round(10*n.reduce((t,v)=>t+v,0)/n.length)/10,n:n.length}:null; }, r=avg(x.R), l=avg(x.L); if (!r&&!l) return {line:"",msg:""};
+  const n=Math.min(...[r,l].filter(Boolean).map(y=>y.n)), big=r&&l?Math.max(r.v,l.v):0;
+  return {line:`${x.kind}: ${[r&&`R ${r.v} ${x.unit}`,l&&`L ${l.v} ${x.unit}`].filter(Boolean).join(", ")} (average of ${n===1?"1 try":n+" tries"})`,
+    msg:[n<3?"Three tries on each hand gives a steadier number.":"",big&&r.v!==l.v?`The ${r.v<l.v?"right":"left"} hand is at ${Math.round(100*Math.min(r.v,l.v)/big)}% of the ${r.v<l.v?"left":"right"}.`:""].filter(Boolean).join(" ")};
+}
+function numView(){
+  const x=S.num, inp=(id,label,get,set,ph,upd)=>{ const i=el("input",{class:"text num",id,type:"number",inputmode:"decimal",min:0,max:999,placeholder:ph||"","aria-label":label,oninput(){ set(i.value); upd(); }}); i.value=get(); return i; };
+  const tool=(title,hint,body,calc,use)=>{ const out=el("p",{class:"rom-out","aria-live":"polite"}), msg=el("div",{class:"nudge"}), acts=el("div",{class:"row"}); let r={};
+    acts.append(el("button",{type:"button",class:"btn",onclick(){ copy(r.line+".","Copied"); }},"Copy"),el("button",{type:"button",class:"btn quiet",onclick(){ addMeasure(r.line,use); }},"Use in a note"));
+    const upd=()=>{ r=calc(x); out.textContent=r.line; out.hidden=acts.hidden=!r.line; msg.textContent=r.msg||""; msg.hidden=!r.msg; msg.className="nudge "+(r.low||r.bad?"stop":r.plain?"":"info"); };
+    const box=el("div",{class:"out tool"},el("h4",{},title),el("p",{class:"hint"},hint),...body(upd),out,msg,acts); upd(); return box; };
+  const seg=(label,opts,get,set,upd)=>el("div",{class:"seg wrapseg",role:"group","aria-label":label},...opts.map(o=>el("button",{type:"button","aria-pressed":String(get()===o),onclick(e){ set(o); [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget))); upd(); }},o)));
+  const bpRow=(k,l,upd)=>el("div",{class:"bp"},el("span",{class:"lab"},l),inp("bp-"+k+"-t",l+", top number",()=>x[k][0],v=>{x[k][0]=v;},"top",upd),el("span",{"aria-hidden":"true"},"/"),inp("bp-"+k+"-b",l+", bottom number",()=>x[k][1],v=>{x[k][1]=v;},"bottom",upd));
+  const tries=(k,l,upd)=>el("div",{class:"tries"},el("span",{class:"lab"},l),...[0,1,2].map(i=>inp(`gr-${k}-${i}`,`${l} hand, try ${i+1}`,()=>x[k][i],v=>{x[k][i]=v;},"try "+(i+1),upd)));
+  return el("div",{class:"tools"},
+    tool("Blood pressure, lying to standing","Have them lie down for 5 minutes and take it. Then have them stand, and take it at 1 minute and at 3 minutes. Stay close.",upd=>{ const c=el("input",{type:"checkbox",id:"bp-diz",onchange(){ x.diz=c.checked; upd(); }}); c.checked=x.diz; return [bpRow("lie","Lying",upd),bpRow("one","Standing, 1 min",upd),bpRow("three","Standing, 3 min",upd),el("label",{class:"tickline",for:"bp-diz"},c,el("span",{},"They felt dizzy or lightheaded"))]; },bpCalc,"Blood pressure added to your note"),
+    tool("Grip and pinch","Type each try. It averages them.",upd=>[el("div",{class:"row"},seg("Test",["Grip","Key pinch","Three-point pinch","Tip pinch"],()=>x.kind,v=>{x.kind=v;},upd),seg("Unit",["lb","kg"],()=>x.unit,v=>{x.unit=v;},upd)),tries("R","Right",upd),tries("L","Left",upd)],gripCalc,"Numbers added to your note"),
+    tool("Partial weight bearing in pounds","Use the percent the surgeon ordered.",upd=>[el("div",{class:"fields",style:"margin:0"},el("div",{},el("label",{class:"lab",for:"pw-w"},"Body weight, lb"),inp("pw-w","Body weight in pounds",()=>x.w,v=>{x.w=v;},"160",upd)),el("div",{},el("label",{class:"lab",for:"pw-p"},"Percent allowed"),inp("pw-p","Percent of body weight allowed",()=>x.p,v=>{x.p=v;},"50",upd)))],
+      y=>{ const w=whole(y.w), p=whole(y.p); return !w||!p?{line:"",msg:""}:p>100?{line:"",bad:true,msg:"The percent should be 100 or less."}:{line:`PWB ${p}%: up to ${Math.floor(w*p/100)} lb through the leg`,msg:"Have them press that foot on a bathroom scale so they learn what it feels like."}; },"Weight limit added to your note"));
+}
+
+/* ---------- today: timer, units and visits ---------- */
+const Day = { KEY:"gradeup:day", d:null,
+  load(){ let x=null; try { x=JSON.parse(localStorage.getItem(this.KEY)||"null"); } catch(e){} x=x||this.d; const t=isoD(today0());
+    if (!x||!Array.isArray(x.visits)||!Array.isArray(x.rows)||!x.rows.length) x={date:t,visits:[],late:[],rows:[{c:"97535",s:0}],run:null};
+    if (x.date!==t){ x.late=[...(x.late||[]),...x.visits.filter(v=>!v.note).map(v=>({...v,date:x.date}))]; x.visits=[]; x.date=t; } this.d=x; },
+  save(){ try { localStorage.setItem(this.KEY,JSON.stringify(this.d)); } catch(e){} }
+};
+const rowSec = i => { const d=Day.d, r=d.rows[i]; return r.s+(d.run&&d.run.i===i?Math.max(0,(Date.now()-d.run.at)/1000):0); };
+const rowMin = i => Math.floor(rowSec(i)/60);
+const clock = s => { s=Math.floor(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return `${h?h+":":""}${h?String(m).padStart(2,"0"):m}:${String(s%60).padStart(2,"0")}`; };
+function stopRun(){ const d=Day.d; if (!d.run) return; d.rows[d.run.i].s=rowSec(d.run.i); d.run=null; }
+function aloneUnits(rows){ const by=new Map(); rows.forEach(r=>{ if (r.m) by.set(r.c,(by.get(r.c)||0)+r.m); }); const list=[...by].map(([c,m])=>({c,m,u:Math.floor((m+7)/15)})); return {list,total:list.reduce((t,x)=>t+x.m,0),units:list.reduce((t,x)=>t+x.u,0),tie:false}; }
+const dayRows = () => Day.d.rows.map((r,i)=>({c:r.c,m:rowMin(i)}));
+const unitsNow = () => S.rule==="alone"?aloneUnits(dayRows()):splitUnits(dayRows());
+function renderCodes(){
+  const d=Day.d;
+  $("code-rows").replaceChildren(...d.rows.map((r,i)=>{ const on=!!d.run&&d.run.i===i;
+    const s=el("select",{class:"text",id:`code-${i}`,"aria-label":`Code ${i+1}`,onchange(){ r.c=s.value; Day.save(); renderUnits(); }},...CODES.map(([c,l])=>el("option",{value:c},`${c} ${l}`))); s.value=r.c;
+    const m=el("input",{class:"text num",id:`mins-${i}`,type:"number",inputmode:"numeric",min:0,max:480,"aria-label":`Minutes for code ${i+1}`,placeholder:"0",oninput(){ r.s=60*Math.min(480,Math.max(0,Math.floor(Number(m.value)||0))); if (d.run&&d.run.i===i) d.run.at=Date.now(); Day.save(); renderUnits(); }}); m.value=rowMin(i)||"";
+    return el("div",{class:"crow"+(on?" on":"")},s,el("div",{class:"set"},el("div",{class:"minbox"},m,el("span",{"aria-hidden":"true"},"min")),el("button",{type:"button",class:"go",id:"run-"+i,"aria-label":`${on?"Stop":"Start"} the timer for code ${i+1}`,onclick(){ stopRun(); if (!on) d.run={i,at:Date.now()}; Day.save(); renderCodes(); $("run-"+i).focus(); }},on?"Stop":"Start timer")),
+      el("button",{type:"button",class:"x","aria-label":`Remove code ${i+1}`,onclick(){ const keep={rows:d.rows.map(x=>({...x})),run:d.run&&{...d.run}}; stopRun(); d.rows.splice(i,1); if (!d.rows.length) d.rows.push({c:"97535",s:0}); Day.save(); renderCodes(); if (keep.rows[i].s) toast("Code removed",()=>{ d.rows=keep.rows; d.run=null; Day.save(); renderCodes(); }); }},"×"));
+  })); tickRun(); renderUnits();
+}
+function tickRun(){
+  const d=Day.d, on=!!d.run; $("tab-minutes").classList.toggle("running",on); $("timer-line").hidden=!on; if (!on) return;
+  const s=rowSec(d.run.i); $("timer-line").textContent=`Timing ${d.rows[d.run.i].c}: ${clock(s)}${s>3*3600?". That's over 3 hours. Did you forget to stop it?":""}`;
+  const m=$("mins-"+d.run.i), v=rowMin(d.run.i); if (m&&document.activeElement!==m&&String(v||"")!==m.value){ m.value=v||""; renderUnits(); }
+}
+function renderUnits(){
+  const alone=S.rule==="alone", r=unitsNow(), box=$("unit-out"), name=c=>(CODES.find(x=>x[0]===c)||["",""])[1];
+  press("rule-pool",!alone); press("rule-alone",alone); $("add-visit").disabled=!r.total;
+  if (!r.total){ box.replaceChildren(el("p",{class:"hint"},"Press Start when you begin, or type the minutes.")); return; }
+  const lo=r.units*15-7, hi=r.units*15+7, other=(alone?splitUnits(dayRows()):aloneUnits(dayRows())).units;
+  box.replaceChildren(el("p",{},el("span",{class:"big"},String(r.units)),` ${r.units===1?"unit":"units"} from ${r.total} timed minutes`),
+    el("p",{class:"hint"},alone?"Each code counts by itself: 8 minutes for 1 unit, 23 for 2, 38 for 3. Leftover minutes don't combine.":r.units?`${r.units} ${r.units===1?"unit covers":"units cover"} ${lo} to ${hi} minutes. The next unit starts at ${hi+1}.`:"Under 8 minutes total can't be billed as a timed unit."),
+    r.units?el("table",{},el("tbody",{},...r.list.map(x=>el("tr",{},el("td",{},`${x.c} ${name(x.c)}`,el("br"),el("span",{class:"hint"},`${x.m} min`+(x.extra?`, extra unit from ${x.left} leftover minutes`:""))),el("td",{class:"num"},x.u===1?"1 unit":`${x.u} units`))))):null,
+    r.tie?el("p",{class:"nudge"},"Two codes tie for the last unit. Medicare lets you choose either one."):null,
+    other!==r.units?el("p",{class:"hint"},alone?`Medicare's method would give ${other}.`:`Counting each code alone would give ${other}.`):null);
+}
+function addVisit(min,units){ const d=Day.d, v={id:"v"+Date.now().toString(36),at:Date.now(),min,units,note:false}; d.visits.push(v); Day.save(); renderDay(); return v; }
+function dayMath(m,done){
+  const paid=Math.max(0,(Number(m.hours)||0)*60), t=Math.min(100,Math.max(0,Number(m.target)||0)), need=Math.round(paid*t/100), other=Math.round(paid-need), pts=Math.max(0,Math.floor(Number(m.pts)||0));
   return {paid,need,other,done,left:Math.max(0,need-done),pts,each:pts?Math.floor(other/pts):0};
 }
 function renderDay(){
-  const d=dayMath(S.m), box=$("day-out");
+  const D=Day.d, vs=D.visits, d=dayMath(S.m,vs.reduce((t,v)=>t+v.min,0)), box=$("day-out"), owe=vs.filter(v=>!v.note).length+D.late.length;
+  const time=t=>new Date(t).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  const row=(v,l,late)=>{ const c=el("input",{type:"checkbox",id:"vn-"+v.id,onchange(){ if (late){ D.late=D.late.filter(x=>x!==v); toast("Note done",()=>{ D.late.push(v); Day.save(); renderDay(); }); } else v.note=c.checked; Day.save(); renderDay(); const n=$("vn-"+v.id); if (n) n.focus(); }}); c.checked=!!v.note;
+    return el("li",{class:"item"},el("label",{for:"vn-"+v.id},c,el("span",{class:v.note?"done-t":""},l,el("span",{class:"hint num",style:"display:block"},`${v.min} min${v.units!=null?`, ${v.units} ${v.units===1?"unit":"units"}`:""}. ${v.note?"Note done":"Note not done yet"}`))),
+      el("button",{type:"button",class:"x",id:"vx-"+v.id,"aria-label":"Remove: "+l,onclick(){ const k=late?"late":"visits", old=[...D[k]]; D[k]=D[k].filter(x=>x!==v); Day.save(); renderDay(); toast("Removed",()=>{ D[k]=old; Day.save(); renderDay(); }); }},"×")); };
+  $("visit-sum").textContent=vs.length||D.late.length?`${vs.length} ${vs.length===1?"visit":"visits"}, ${d.done} minutes. ${owe?`${owe} ${owe===1?"note":"notes"} still to write.`:"All notes done."}`:"Add a visit when you finish it. The box is for ticking off its note.";
+  $("visit-list").replaceChildren(...D.late.map(v=>row(v,`${showD(v.date)}, ${time(v.at)}`,true)),...vs.map((v,i)=>row(v,`Visit ${i+1}, ended ${time(v.at)}`)));
   if (!d.paid){ box.replaceChildren(el("p",{class:"hint"},"Enter your hours to see the math.")); return; }
-  const pc=v=>(100*v/d.paid)+"%";
-  const shown=Math.min(d.done,d.need);
+  const pc=v=>(100*v/d.paid)+"%", shown=Math.min(d.done,d.need);
   const bar=el("div",{class:"bar",role:"img","aria-label":`${d.done} minutes treated, ${d.left} to go, ${d.other} for everything else`},el("span",{class:"done",style:`width:${pc(shown)}`}),el("span",{class:"todo",style:`width:${pc(d.need-shown)}`}));
   const key=(c,t)=>el("li",{},el("i",{style:`background:${c}`}),el("span",{class:"num"},t));
-  box.replaceChildren(
-    el("p",{},el("span",{class:"big"},String(d.other))," minutes for everything that isn't treatment"), bar,
+  box.replaceChildren(bar,
     el("ul",{class:"key"},key("var(--putty-green)",`${d.done} minutes treated so far`),key("var(--accent)",d.left?`${d.left} to go to reach ${d.need}`:`Target of ${d.need} reached`),key("var(--sunk)",`${d.other} for notes, chart review, setup and walking`)),
-    d.pts?el("p",{},`Across ${d.pts} people, that's about ${d.each} minutes each. `,d.each<10?"There's no room to save notes for the end of the day, so start each one before you leave the patient.":"Write each note before you move on and you keep that time."):null,
+    d.pts?el("p",{},`Across ${d.pts} people, that's about ${d.each} minutes each for everything but treatment. `,d.each<10?"There's no room to save notes for the end of the day, so start each one before you leave the patient.":"Write each note before you move on and you keep that time."):null,
     el("p",{class:"hint",style:"margin-top:10px"},"Record only the minutes you really treated. If a target only works when you chart off the clock, show your manager these numbers."));
 }
-function renderCodes(){
-  $("code-rows").replaceChildren(...S.rows.map((r,i)=>{
-    const s=el("select",{class:"text",id:`code-${i}`,"aria-label":`Code ${i+1}`,onchange(){ r.c=s.value; renderUnits(); }},...CODES.map(([c,l])=>el("option",{value:c},`${c} ${l}`))); s.value=r.c;
-    const m=el("input",{class:"text num",id:`mins-${i}`,type:"number",inputmode:"numeric",min:0,max:480,"aria-label":`Minutes for code ${i+1}`,placeholder:"min",oninput(){ r.m=m.value; renderUnits(); }}); m.value=r.m;
-    return el("div",{class:"crow"},s,m,el("button",{type:"button",class:"x","aria-label":`Remove code ${i+1}`,onclick(){ S.rows.splice(i,1); if(!S.rows.length) S.rows.push({c:"97535",m:""}); renderCodes(); }},"×"));
-  })); renderUnits();
+function wireDay(){
+  const D=()=>Day.d;
+  $("add-code").addEventListener("click",()=>{ D().rows.push({c:(CODES.find(c=>!D().rows.some(r=>r.c===c[0]))||CODES[0])[0],s:0}); Day.save(); renderCodes(); $("run-"+(D().rows.length-1)).focus(); });
+  $("add-visit").addEventListener("click",()=>{ const r=unitsNow(), d=D(); if (!r.total) return; stopRun(); const rows=d.rows, v=addVisit(r.total,r.units); d.rows=[{c:d.rows[0].c,s:0}]; Day.save(); renderCodes(); toast("Added to today",()=>{ d.visits=d.visits.filter(x=>x.id!==v.id); d.rows=rows; Day.save(); renderCodes(); renderDay(); }); });
+  $("form-visit").addEventListener("submit",e=>{ e.preventDefault(); const m=Math.floor(Number($("visit-min").value)||0); if (m<1||m>480) return toast("Type the minutes you treated"); addVisit(m,null); $("visit-min").value=""; });
+  for (const r of ["pool","alone"]) $("rule-"+r).addEventListener("click",()=>{ S.rule=r; renderUnits(); savePrefs(); });
+  setInterval(()=>{ if (D().run) tickRun(); },1000);
+  document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible"){ Day.load(); renderCodes(); renderDay(); } });
 }
-function renderUnits(){
-  const r=splitUnits(S.rows), box=$("unit-out"), name=c=>(CODES.find(x=>x[0]===c)||["",""])[1];
-  if (!r.total){ box.replaceChildren(el("p",{class:"hint"},"Enter treatment minutes for each code.")); return; }
-  const lo=r.units*15-7, hi=r.units*15+7;
-  box.replaceChildren(el("p",{},el("span",{class:"big"},String(r.units)),` ${r.units===1?"unit":"units"} from ${r.total} timed minutes`),
-    el("p",{class:"hint"},r.units?`${r.units} ${r.units===1?"unit covers":"units cover"} ${lo} to ${hi} minutes. The next unit starts at ${hi+1}.`:"Under 8 minutes total can't be billed as a timed unit."),
-    r.units?el("table",{},el("tbody",{},...r.list.map(x=>el("tr",{},el("td",{},`${x.c} ${name(x.c)}`,el("br"),el("span",{class:"hint"},`${x.m} min`+(x.extra?`, extra unit from ${x.left} leftover minutes`:""))),el("td",{class:"num"},x.u===1?"1 unit":`${x.u} units`))))):null,
-    r.tie?el("p",{class:"nudge"},"Two codes tie for the last unit. Medicare lets you choose either one."):null);
+
+/* ---------- supervision log ---------- */
+const HOWS = ["In person","Video","Phone","Message"];
+function renderLog(){
+  const all=Store.of("v").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.made||0)-(a.made||0)), ym=isoD(today0()).slice(0,7), now=all.filter(x=>(x.date||"").startsWith(ym)), sum=l=>l.reduce((t,x)=>t+(Number(x.min)||0),0), face=now.filter(x=>x.how==="In person");
+  $("log-sum").textContent=now.length?`This month: ${now.length} ${now.length===1?"contact":"contacts"}, ${sum(now)} minutes. In person: ${sum(face)} minutes.`:"Nothing logged this month yet.";
+  $("log-list").replaceChildren(...all.map(x=>el("li",{class:"item"},el("div",{style:"overflow-wrap:anywhere"},x.text||"Supervision",el("span",{class:"hint num",style:"display:block"},`${showD(x.date)}, ${x.how}, ${x.min} min`)),el("button",{type:"button",class:"x",id:"rm-"+x.id,"aria-label":`Delete: ${showD(x.date)}`,onclick(){ Store.del(x.id); toast("Deleted",()=>Store.put(x)); }},"×"))));
+  $("copy-log").hidden=!all.length;
+}
+function logText(){ return ["Supervision log",...Store.of("v").sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(x=>`${x.date}  ${x.how}  ${x.min} min  ${x.text||""}`.trimEnd())].join("\n"); }
+function wireLog(){
+  const how=()=>$("log-how").replaceChildren(...HOWS.map(h=>el("button",{type:"button",class:"chip","aria-pressed":String(S.how===h),onclick(e){ S.how=h; [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget))); }},h))); how();
+  $("lg-date").value=isoD(today0());
+  $("form-v").addEventListener("submit",e=>{ e.preventDefault(); const t=$("lg-text").value.trim(), m=Math.round(Number($("lg-min").value)), d=$("lg-date").value;
+    const bad=!parseD(d)?"Pick the date.":!(m>0&&m<=600)?"Enter how many minutes.":hasPHI(t)?"This could identify a patient. Take out the name, room number or date.":"";
+    $("err-v").textContent=bad; $("err-v").hidden=!bad; if (bad) return;
+    Store.put({id:newId("v"),k:"v",text:t,date:d,min:m,how:S.how,made:Date.now()}); $("lg-text").value=$("lg-min").value=""; toast("Logged"); });
+  $("copy-log").addEventListener("click",()=>copy(logText(),"Log copied"));
 }
 
 /* ---------- joint angles ---------- */
@@ -1219,7 +1832,7 @@ function jointView(){
     el("div",{class:"cards",style:"margin-top:16px"},el("div",{class:"card"},el("h4",{},"Every time you measure"),el("ul",{},...JTIPS.map(t=>el("li",{},t)))))
   );
   acts.append(el("button",{type:"button",class:"btn",onclick(){ copy(romLine(j,r),"Copied"); }},"Copy"),
-    el("button",{type:"button",class:"btn quiet",onclick(){ const t=romLine(j,r); S.n.measure=[tidy(S.n.measure),t].filter(Boolean).join("; "); S.started=true; renderForm(); preview(); go("note"); toast("Angle added to your note"); }},"Use in a note"));
+    el("button",{type:"button",class:"btn quiet",onclick(){ addMeasure(romLine(j,r),"Angle added to your note"); }},"Use in a note"));
   update(); return box;
 }
 
@@ -1238,8 +1851,8 @@ function checkCard(list){
   box.append(el("div",{class:"sheet-head"},el("h4",{},"Before you move anyone"),count),el("ul",{},...rows),el("div",{class:"row",style:"margin-top:12px"},el("button",{type:"button",class:"btn quiet",onclick(){ S.ready=[]; rows.forEach(r=>{ r.querySelector("input").checked=false; }); draw(); }},"Clear for the next person")));
   draw(); return box;
 }
-function renderLook(){
-  const q=S.look.trim().toLowerCase(), words=q.split(/\s+/).map(w=>w.length>4?w.replace(/(iness|ies|es|s|y)$/,""):w), hit=t=>{ const x=t.toLowerCase(); return words.every(w=>x.includes(w)); }; let n=0;
+function renderLook(any){
+  const q=S.look.trim().toLowerCase(), words=q.split(/\s+/).map(w=>w.length>4?w.replace(/(iness|ies|es|s|y)$/,""):w), hit=t=>{ const x=t.toLowerCase(); return any===true?words.some(w=>w.length>2&&x.includes(w)):words.every(w=>x.includes(w)); }; let n=0;
   $("look-tabs").replaceChildren(...LOOK.map(g=>el("button",{type:"button",class:"chip",id:"lk-"+g.id,"aria-pressed":String(!q&&S.topic===g.id),onclick(){ S.topic=g.id; S.look=$("look-q").value=""; renderLook(); $("lk-"+g.id).focus(); savePrefs(); }},g.tab)));
   const table=rows=>el("div",{class:"scroll"},el("table",{class:"tbl"},el("thead",{},el("tr",{},el("th",{},"Level"),el("th",{},"What the patient does"),el("th",{},"Section GG score"))),el("tbody",{},...rows.map(r=>el("tr",{},el("td",{},el("span",{class:"sw",p:r[1]}),el("b",{},r[0])),el("td",{},r[2]),el("td",{},r[3]))))));
   const groups=LOOK.filter(g=>q||g.id===S.topic).map(g=>{
@@ -1248,6 +1861,9 @@ function renderLook(){
     if (g.table) add(keep(g.table,r=>r[0]+" "+r[2]+" "+r[3]),table);
     if (g.dx) add((q?DX:DX.filter(d=>d.pop===S.pop)).filter(d=>all||hit(dxText(d)+name)),l=>el("div",{class:"dxs"},...l.map(d=>dxRow(d,!!q&&l.length<=3))));
     if (g.rom){ if (q) add(keep(JOINTS,jText),l=>el("div",{class:"chips"},...l.map(j=>el("button",{type:"button",class:"chip",onclick(){ S.joint=j.id; S.topic="rom"; S.look=$("look-q").value=""; renderLook(); scrollTo(0,0); }},j.t)))); else { n++; kids.push(jointView()); } }
+    if (g.num&&!q){ n++; kids.push(numView()); }
+    if (g.num&&q&&(all||hit("orthostatic blood pressure drop dizzy lightheaded standing grip pinch dynamometer average partial weight bearing pounds percent calculator"+name))){ n++; kids.push(el("div",{style:"margin-bottom:14px"},el("button",{type:"button",class:"btn quiet",onclick(){ S.topic="num"; S.look=$("look-q").value=""; renderLook(); savePrefs(); scrollTo(0,0); }},"Open the calculators"))); }
+    if (g.say) add((q?[...SAY.adult,...SAY.kids]:SAY[S.pop]).filter(s=>all||hit([s[0],...s[1],s[2],name].join(" "))),l=>el("div",{class:"cards"},...l.map(s=>el("div",{class:"card say"},el("h4",{},s[0]),...s[1].map(t=>el("p",{class:"quote"},`“${t}”`)),el("p",{class:"hint"},s[2])))));
     if (g.equip){
       if (!q){ const opts=NEEDS[S.pop]; if (!opts.some(o=>o[0]===S.need)) S.need="";
         kids.push(el("div",{class:"chips",role:"group","aria-label":"What's hard",style:"margin-bottom:16px"},...[["","Everything"],...opts].map(([id,l])=>el("button",{type:"button",class:"chip",id:"need-"+(id||"all"),"aria-pressed":String(S.need===id),onclick(){ S.need=id; renderLook(); $("need-"+(id||"all")).focus(); }},l)))); }
@@ -1256,9 +1872,13 @@ function renderLook(){
     if (g.abbr) add(keep(g.abbr,a=>a.join(" ")),l=>el("dl",{class:"abbr"},...l.map(a=>el("div",{},el("dt",{},a[0]),el("dd",{},a[1])))));
     return n&&kids.length?el("section",{class:"group"},el("h3",{},g.h),el("p",{class:"hint"},g.hint),...kids):null;
   }).filter(Boolean);
+  if (q){ const jump=(l,h,hint,f)=>{ if (l.length){ n+=l.length; groups.push(el("section",{class:"group"},el("h3",{},h),el("p",{class:"hint"},hint),el("div",{class:"chips"},...l.map(x=>el("button",{type:"button",class:"chip",onclick(){ if (x.pop!==S.pop){ setPop(x.pop); savePrefs(); } f(x); }},x.t))))); } };
+    jump(allIdeas().filter(x=>hit([x.t,x.need,x.down,x.up,x.watch,...x.g.map(id=>(GOALS[x.pop].find(y=>y[0]===id)||[]).slice(1).join(" "))].join(" "))),"Treatment ideas","Tap one to open it.",x=>{ S.pick=x.t; renderIdeas(); go("ideas"); });
+    jump(HANDS.filter(h=>hit([h.t,h.intro,...h.parts.flatMap(p=>[p.h,...p.li])].join(" "))),"Handouts","Tap one to open it.",x=>{ S.hand=x.id; renderHands(); go("hand"); }); }
   if (!q) groups.push(el("details",{class:"dx src"},el("summary",{},"Where this comes from"),el("p",{class:"hint",style:"max-width:65ch"},"Checked December 2026. The linked pages back the numbers and warnings. Teaching tips, equipment tips and steps without a source are common practice, so check them against how your workplace does it."),el("ul",{class:"list"},...SOURCES.map(([t,u])=>el("li",{style:"padding:5px 0"},el("a",{href:u,target:"_blank",rel:"noopener"},t))))));
+  if (!n&&any!==true&&words.length>1) return renderLook(true);
   $("look-out").replaceChildren(...groups);
-  $("look-none").hidden=!!n; $("look-none").textContent=`Nothing matches “${S.look.trim()}”. Try a shorter word, or save it as a question in My file.`;
+  $("look-none").hidden=!!n&&any!==true; $("look-none").textContent=n?"Nothing has all of those words. These match at least one.":`Nothing matches “${S.look.trim()}”. Try a shorter word, or save it as a question in My file.`;
 }
 
 /* ---------- saved items: kept in this browser, never sent anywhere ---------- */
@@ -1283,7 +1903,7 @@ function renderSaved(){
   $("list-w").replaceChildren(...Store.of("w").map(x=>el("li",{class:"item"},el("div",{style:"overflow-wrap:anywhere"},x.text,el("time",{},day(x.made))),rm(x))));
   document.querySelectorAll("#skills [data-s]").forEach(b=>{ const it=Store.items.get("s-"+b.dataset.s); b.setAttribute("aria-pressed",String(!!it&&String(it.level)===b.dataset.l)); });
   const st={device:"Saved in this browser only. Save a backup now and then.",none:"This browser isn't saving. Copy what you need before you close."}[Store.mode]; document.querySelectorAll(".save-status").forEach(e=>{ e.textContent=st; });
-  renderRenew(!!S.edit);
+  renderRenew(!!S.edit); renderPhrases(); renderIdeas(); renderLog();
   if (act&&document.activeElement.id!==act){ const e=$(act); if (e) e.focus(); }
 }
 function renderCheckin(){
@@ -1381,7 +2001,7 @@ function wireRenew(){
   $("copy-renew").addEventListener("click",()=>copy(renewText(),"Log copied"));
   $("save-backup").addEventListener("click",()=>saveFile("grade-up-backup.json",JSON.stringify({app:"grade-up",v:1,items:[...Store.items.values()].map(({synced,...x})=>x)},null,1),"application/json"));
   $("load-backup").addEventListener("change",async e=>{ const file=e.target.files[0]; e.target.value=""; if (!file) return;
-    try { const j=JSON.parse(await file.text()), ok=(j.app==="grade-up"&&Array.isArray(j.items)?j.items:[]).filter(x=>x&&typeof x.id==="string"&&/^[a-z]-[\w-]{1,60}$/.test(x.id)&&["q","w","s","r","c"].includes(x.k)); if (!ok.length) return toast("That file isn't a Grade Up backup");
+    try { const j=JSON.parse(await file.text()), ok=(j.app==="grade-up"&&Array.isArray(j.items)?j.items:[]).filter(x=>x&&typeof x.id==="string"&&/^[a-z]-[\w-]{1,60}$/.test(x.id)&&["q","w","s","r","c","p","i","f","v"].includes(x.k)); if (!ok.length) return toast("That file isn't a Grade Up backup");
       ok.forEach(x=>Store.put(x)); toast(`Loaded ${ok.length} ${ok.length===1?"item":"items"}`); } catch(_){ toast("That file couldn't be read"); } });
 }
 
@@ -1393,40 +2013,45 @@ const press=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
 function show(r){
   const m=ROUTES[r]; if (m) S[m[1]]=m[2]; S.tab=m?m[0]:TABS.includes(r)?r:"note";
   TABS.forEach((t,i)=>{ $("view-"+t).hidden=t!==S.tab; const b=$("tab-"+t); if (t===S.tab){ b.setAttribute("aria-current","page"); document.querySelector(".belt-in").style.setProperty("--i",i); } else b.removeAttribute("aria-current"); });
-  for (const x of ["note","goal"]){ $("pane-"+x).hidden=S.write!==x; press("mode-"+x,S.write===x); }
-  for (const x of ["checkin","renew"]){ $("pane-"+x).hidden=S.file!==x; press("mode-"+x,S.file===x); }
+  for (const x of ["note","goal","msg"]){ $("pane-"+x).hidden=S.write!==x; press("mode-"+x,S.write===x); }
+  for (const x of ["ideas","hand"]){ $("pane-"+x).hidden=S.idea!==x; press("mode-"+x,S.idea===x); }
+  for (const x of ["checkin","log","renew"]){ $("pane-"+x).hidden=S.file!==x; press("mode-"+x,S.file===x); }
   setPeek();
 }
 function go(r){ if (location.hash!=="#"+r) location.hash=r; show(r); scrollTo(0,0); }
-function setPop(p){ S.pop=p; S.goal=S.pick=S.need=""; press("pop-adult",p==="adult"); press("pop-kids",p==="kids"); renderForm(); preview(); renderGoal(); previewGoal(); renderIdeas(); renderLook(); renderCheckin(); }
+function setPop(p){ S.pop=p; S.goal=S.pick=S.need=""; S.fav=false; press("pop-adult",p==="adult"); press("pop-kids",p==="kids"); renderForm(); preview(); renderGoal(); previewGoal(); renderMsg(); renderIdeas(); renderHands(); renderLook(); renderCheckin(); }
 const blocked=l=>l.some(x=>x[0]==="stop")&&(toast("Take out the name, room number or date first"),true);
 
 function start(){
-  $("look-q").value=S.look; setPop(S.pop); renderCodes(); renderDay();
-  for (const [id,k] of [["m-hours","hours"],["m-target","target"],["m-pts","pts"],["m-done","done"]]){ $(id).value=S.m[k]; $(id).addEventListener("input",()=>{ S.m[k]=$(id).value; renderDay(); savePrefs(); }); }
+  loadDraft();
+  $("look-q").value=S.look; Day.load(); setPop(S.pop); renderCodes(); renderDay();
+  for (const [id,k] of [["m-hours","hours"],["m-target","target"],["m-pts","pts"]]){ $(id).value=S.m[k]; $(id).addEventListener("input",()=>{ S.m[k]=$(id).value; renderDay(); savePrefs(); }); }
   $("in-q").value=S.dq; $("in-w").value=S.dw;
   $("look-q").addEventListener("input",()=>{ S.look=$("look-q").value; renderLook(); });
-  TABS.forEach(t=>$("tab-"+t).addEventListener("click",()=>go(t==="note"?S.write:t==="checkin"?S.file:t)));
-  ["note","goal","checkin","renew"].forEach(m=>$("mode-"+m).addEventListener("click",()=>go(m)));
+  TABS.forEach(t=>$("tab-"+t).addEventListener("click",()=>go(t==="note"?S.write:t==="checkin"?S.file:t==="ideas"?S.idea:t)));
+  ["note","goal","msg","ideas","hand","checkin","log","renew"].forEach(m=>$("mode-"+m).addEventListener("click",()=>go(m)));
   $("pop-adult").addEventListener("click",()=>{ setPop("adult"); savePrefs(); }); $("pop-kids").addEventListener("click",()=>{ setPop("kids"); savePrefs(); });
   $("note-form").addEventListener("submit",e=>e.preventDefault()); $("goal-form").addEventListener("submit",e=>e.preventDefault());
   $("copy-note").addEventListener("click",()=>{ if (!blocked(noteNudges(S.n))) copy(noteText(),"Note copied. Read it once more before you sign."); });
-  $("clear-note").addEventListener("click",()=>{ const old=S.n; S.n=blank(); S.n.who=old.who; S.started=false; renderForm(); preview(); toast("Note cleared",()=>{ S.n=old; S.started=true; renderForm(); preview(); }); });
+  $("clear-note").addEventListener("click",()=>{ const old=S.n; S.n=blank(); S.n.who=old.who; S.started=false; renderForm(); preview(); saveDraft(); toast("Note cleared",()=>{ S.n=old; S.started=true; renderForm(); preview(); saveDraft(); }); });
   $("copy-goal").addEventListener("click",()=>{ if (!blocked(goalNudges(S.g))) copy(buildGoal(S.g,S.pop,S.n.who),"Goal copied. Go over it with your OT."); });
-  $("goal-to-note").addEventListener("click",()=>{ if (blocked(goalNudges(S.g))) return; const t=buildGoal({...S.g,now:""},S.pop,S.n.who); if (!t) return toast("Nothing to use yet"); S.n.goal=tidy(t.replace(/^[SL]TG: /,"")); if (!S.n.task&&!S.n.own){ S.n.task=S.g.task; S.n.own=S.g.own; } S.started=true; renderForm(); preview(); go("note"); toast("Goal added to your note"); });
-  $("clear-goal").addEventListener("click",()=>{ const old=S.g; S.g=gBlank(); S.gStarted=false; renderGoal(); previewGoal(); toast("Goal cleared",()=>{ S.g=old; S.gStarted=true; renderGoal(); previewGoal(); }); });
-  $("peek-btn").addEventListener("click",()=>$(S.write==="goal"?"goal-sheet":"sheet").scrollIntoView({block:"start"}));
-  if ("IntersectionObserver" in window) for (const [k,id] of [["note","sheet"],["goal","goal-sheet"]]) new IntersectionObserver(es=>{ seen[k]=es[es.length-1].isIntersecting; setPeek(); },{threshold:.15}).observe($(id));
+  $("goal-to-note").addEventListener("click",()=>{ if (blocked(goalNudges(S.g))) return; const t=buildGoal({...S.g,now:""},S.pop,S.n.who); if (!t) return toast("Nothing to use yet"); S.n.goal=tidy(t.replace(/^[SL]TG: /,"")); if (!S.n.task&&!S.n.own){ S.n.task=S.g.task; S.n.own=S.g.own; } S.started=true; renderForm(); preview(); saveDraft(); go("note"); toast("Goal added to your note"); });
+  $("clear-goal").addEventListener("click",()=>{ const old=S.g; S.g=gBlank(); S.gStarted=false; renderGoal(); previewGoal(); saveDraft(); toast("Goal cleared",()=>{ S.g=old; S.gStarted=true; renderGoal(); previewGoal(); saveDraft(); }); });
+  $("peek-btn").addEventListener("click",()=>$({goal:"goal-sheet",msg:"msg-sheet"}[S.write]||"sheet").scrollIntoView({block:"start"}));
+  if ("IntersectionObserver" in window) for (const [k,id] of [["note","sheet"],["goal","goal-sheet"],["msg","msg-sheet"]]) new IntersectionObserver(es=>{ seen[k]=es[es.length-1].isIntersecting; setPeek(); },{threshold:.15}).observe($(id));
   $("idea-bed").addEventListener("click",()=>{ S.small=!S.small; S.pick=""; renderIdeas(); });
-  $("idea-pick").addEventListener("click",()=>{ const l=IDEAS.filter(x=>x.pop===S.pop&&x.g.includes(S.goal)&&(!S.small||x.small)&&x.t!==S.pick); if (l.length) S.pick=l[Math.floor(Math.random()*l.length)].t; renderIdeas(); });
-  $("add-code").addEventListener("click",()=>{ S.rows.push({c:(CODES.find(c=>!S.rows.some(r=>r.c===c[0]))||CODES[0])[0],m:""}); renderCodes(); $("mins-"+(S.rows.length-1)).focus(); });
+  $("idea-pick").addEventListener("click",()=>{ const l=allIdeas().filter(x=>x.pop===S.pop&&x.g.includes(S.goal)&&(!S.small||x.small)&&x.t!==S.pick); if (l.length) S.pick=l[Math.floor(Math.random()*l.length)].t; renderIdeas(); });
   $("copy-checkin").addEventListener("click",()=>copy(checkinText(),"List copied"));
-  wireAdd("form-q","in-q","err-q","q"); wireAdd("form-w","in-w","err-w","w"); wireRenew();
+  wireAdd("form-q","in-q","err-q","q"); wireAdd("form-w","in-w","err-w","w"); wireRenew(); wireLog(); wireDay(); wireOwnIdea(); wireMore();
   addEventListener("hashchange",()=>show(location.hash.slice(1)));
   show(location.hash.slice(1)||S.tab);
   Store.init();
 }
 start();
+/* Works without a signal after the first visit, and asks an installed copy's browser to keep the saved lists */
+const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if (installed&&navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+if ("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{ $("offline-line").textContent="Ready to use without a signal on this device."; $("offline-line").hidden=false; }).catch(()=>{});
 </script>
 </body>
 </html>

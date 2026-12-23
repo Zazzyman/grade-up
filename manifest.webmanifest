@@ -1,0 +1,21 @@
+{
+  "name": "Grade Up",
+  "short_name": "Grade Up",
+  "description": "On-the-job help for occupational therapy assistants",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F1F5",
+  "theme_color": "#F3F1F5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Write a note", "url": "./#note" },
+    { "name": "Look something up", "url": "./#lookup" },
+    { "name": "Today's visits", "url": "./#minutes" }
+  ]
+}
