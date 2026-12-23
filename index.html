@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Grade Up for new OTAs</title>
-<meta name="description" content="A free pocket kit for first-year occupational therapy assistants: build a daily note, find treatment ideas, do the minutes math, look things up and prepare for supervision.">
+<title>Grade Up for OT assistants</title>
+<meta name="description" content="Free on-the-job help for occupational therapy assistants: visit notes, goals, treatment ideas, transfers, joint angles, equipment, diagnoses and renewal dates.">
+<meta name="apple-mobile-web-app-title" content="Grade Up">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +14,7 @@
 :root{
   --bg:#F3F1F5; --surface:#FFFFFF; --sunk:#E8E4EC; --ink:#231A2B; --muted:#5F556B; --line:#CFC7D7;
   --accent:#7A1F45; --on-accent:#FFFFFF; --accent-soft:#F4DFE8;
-  --cotton:#E9E3EC; --weave:rgba(60,35,75,.09); --stripe:#7A1F45; --stripe2:#D9A520; --steel:#7D8390;
+  --cotton:#E9E3EC; --weave:rgba(60,35,75,.09); --stripe:#7A1F45; --stripe2:#D9A520; --steel:#6B717E; --steel-ink:#FFFFFF;
   --good:#1C6E45; --good-soft:#DDF0E5; --warn:#7E4A00; --warn-soft:#FBEBCF; --crit:#A5231C; --crit-soft:#FADFDC;
   --putty-blue:#2F67B5; --putty-green:#3C9A62; --putty-yellow:#E5B423; --putty-red:#D5483C;
   --display:"Gabarito","Trebuchet MS",sans-serif;
@@ -25,7 +26,7 @@
   :root:not([data-theme="light"]){
     --bg:#17121C; --surface:#221B29; --sunk:#2E2637; --ink:#F1EBF5; --muted:#B6AAC2; --line:#4A3E57;
     --accent:#F29ABD; --on-accent:#30091B; --accent-soft:#4B2338;
-    --cotton:#33293D; --weave:rgba(255,255,255,.05); --stripe:#C2557F; --stripe2:#C99A28; --steel:#A3A9B6;
+    --cotton:#33293D; --weave:rgba(255,255,255,.05); --stripe:#C2557F; --stripe2:#C99A28; --steel:#A3A9B6; --steel-ink:#17121C;
     --good:#7FD3A3; --good-soft:#1D3B2B; --warn:#F0C070; --warn-soft:#42310F; --crit:#FF9C92; --crit-soft:#4C1F1C;
     --putty-blue:#6C9FE6; --putty-green:#5DBE85; --putty-yellow:#EBC24B; --putty-red:#EA6E62;
     color-scheme:dark;
@@ -34,7 +35,7 @@
 :root[data-theme="dark"]{
   --bg:#17121C; --surface:#221B29; --sunk:#2E2637; --ink:#F1EBF5; --muted:#B6AAC2; --line:#4A3E57;
   --accent:#F29ABD; --on-accent:#30091B; --accent-soft:#4B2338;
-  --cotton:#33293D; --weave:rgba(255,255,255,.05); --stripe:#C2557F; --stripe2:#C99A28; --steel:#A3A9B6;
+  --cotton:#33293D; --weave:rgba(255,255,255,.05); --stripe:#C2557F; --stripe2:#C99A28; --steel:#A3A9B6; --steel-ink:#17121C;
   --good:#7FD3A3; --good-soft:#1D3B2B; --warn:#F0C070; --warn-soft:#42310F; --crit:#FF9C92; --crit-soft:#4C1F1C;
   --putty-blue:#6C9FE6; --putty-green:#5DBE85; --putty-yellow:#EBC24B; --putty-red:#EA6E62;
   color-scheme:dark;
@@ -130,7 +131,6 @@ main.wrap{padding-top:26px;padding-bottom:60px}
 .filters{display:grid;gap:12px;margin-bottom:22px}
 .ideas{display:grid;gap:0;border-bottom:1.5px solid var(--line)}
 .idea{border-top:1.5px solid var(--line);padding:20px 0;display:grid;gap:12px}
-.idea h3{font-size:21px;font-weight:600}
 .idea .need{color:var(--muted)}
 .grade{display:grid;gap:8px}
 .grade>div{border-radius:10px;padding:10px 13px;background:var(--surface);border:1.5px solid var(--line);border-top:6px solid var(--p)}
@@ -216,12 +216,100 @@ footer{border-top:1.5px solid var(--line);margin-top:40px;padding-top:16px;color
   .cols{grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   .toast{bottom:32px}
 }
+
+/* two-way switches and shared bits */
+.mode{margin-bottom:18px}
+.mode button{padding:8px 18px}
+.wrapseg{flex-wrap:wrap;max-width:100%}
+.goal-text{font:400 16.5px/1.6 var(--mono);overflow-wrap:anywhere}
+.goal-text.none,.rom-out.none{color:var(--muted)}
+.goal-h{font-size:23px;font-weight:800;margin-bottom:14px}
+.idea h4,.joint-h{margin:0;font:600 21px/1.15 var(--display);text-wrap:balance}
+.group>.cards+.cards,.group>.card+.cards{margin-top:14px}
+.card h4{text-wrap:balance}
+.card .sheet-head{margin-bottom:6px}
+.card .sheet-head h4{margin:0}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:6px}
+.card ol li{counter-increment:s;padding-left:30px}
+.card ol li::before{content:counter(s);background:none;width:auto;height:auto;top:0;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.check li{padding:0}
+.check li::before{content:none}
+.check label,.tickline,.credit label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;min-height:42px}
+.check input,.tickline input,.credit input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+
+/* diagnoses */
+.dxs{border-bottom:1.5px solid var(--line)}
+.dx{border-top:1.5px solid var(--line)}
+.dx summary{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;cursor:pointer;padding:13px 34px 13px 0;min-height:50px;font:600 19px/1.25 var(--display);position:relative;list-style:none}
+.dx summary::-webkit-details-marker{display:none}
+.dx summary .hint{font:400 15.5px/1.3 var(--body)}
+.dx summary::after{content:"";position:absolute;right:8px;top:20px;width:9px;height:9px;border:solid var(--accent);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.dx[open] summary::after{transform:rotate(-135deg);top:25px}
+.dx .what{max-width:65ch;margin-bottom:12px}
+.dx-in{display:grid;gap:14px;padding-bottom:20px}
+.dx-in>div{border-radius:10px;padding:12px 14px;background:var(--surface);border:1.5px solid var(--line);--dot:var(--steel)}
+.dx-in .do{--dot:var(--putty-green)}
+.dx-in .safe{background:var(--warn-soft);border-color:var(--warn);--dot:var(--warn)}
+.dx-in b{display:block;font:600 17.5px/1.2 var(--display);margin-bottom:7px}
+.dx-in ul{display:grid;gap:6px}
+.dx-in li{padding-left:17px;position:relative}
+.dx-in li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--dot)}
+.src{margin-top:36px;border-bottom:1.5px solid var(--line)}
+.src[open]{padding-bottom:14px}
+
+/* equipment */
+.eq{display:grid;grid-template-columns:56px minmax(0,1fr);gap:5px 8px;margin-top:9px;padding-top:9px;border-top:1.5px solid var(--line)}
+.eq dt{font-weight:700}
+
+/* joint angles */
+.joint{display:grid;gap:18px}
+.joint-pic{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.pic svg{display:block;width:100%;max-width:400px;margin:0 auto}
+.pic-cap{text-align:center;margin-top:6px}
+.zero{font:600 15px var(--body);fill:var(--muted);text-anchor:middle}
+.tag-n{font:800 15.5px var(--display);text-anchor:middle}
+.joint-h{margin-bottom:12px}
+.place{display:grid;gap:12px}
+.place li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px}
+.place b{display:block;line-height:1.35}
+.n{font:800 15.5px/26px var(--display);width:26px;height:26px;border-radius:50%;text-align:center}
+.n1{background:var(--ink);color:var(--bg)}
+.n2{background:var(--steel);color:var(--steel-ink)}
+.n3{background:var(--accent);color:var(--on-accent)}
+.n0{width:8px;height:8px;margin:9px;border-radius:2px;background:var(--line)}
+.rom{margin-top:20px;gap:14px}
+.rom h4{margin:0;font:600 19px/1.2 var(--display)}
+.rom .fields{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rom .fields>div{display:flex;flex-direction:column;justify-content:flex-end}
+.rom .nudges:empty{display:none}
+.rom .nudges{margin:0}
+.rom-out{font:400 16.5px/1.5 var(--mono);overflow-wrap:anywhere}
+
+/* renewals */
+.creds{display:grid;gap:14px}
+.cred{display:grid;gap:9px}
+.cred .bar{height:16px;margin:2px 0 0;border-radius:6px}
+.cred .row{gap:8px}
+.cred .row .btn{padding:7px 12px}
+.badge.ok{background:var(--good-soft);color:var(--good)}
+.badge.bad{background:var(--crit-soft);color:var(--crit)}
+.cred-form,.credit-form{display:grid;gap:14px}
+.cred-form .fields,.credit-form .fields{margin:0}
+input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
+.item.credit{align-items:start;padding:12px 0}
+.backup{border-top:1.5px solid var(--line);margin-top:38px;padding-top:18px}
+.backup h3{font-size:20px;font-weight:600}
+.backup .hint{margin:4px 0 12px;max-width:62ch}
+.filebtn{position:relative;overflow:hidden;cursor:pointer;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.filebtn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+@media (min-width:760px){.dx-in{grid-template-columns:1fr 1fr 1fr}.joint{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}}
 </style>
 </head>
 <body>
 <header class="wrap top">
   <h1>Grade Up</h1>
-  <p class="tag">A pocket kit for your first year as an OTA</p>
+  <p class="tag">On-the-job help for OT assistants</p>
   <div class="seg" role="group" aria-label="Who you treat">
     <button type="button" id="pop-adult" aria-pressed="true">Adults</button>
     <button type="button" id="pop-kids" aria-pressed="false">Kids</button>
@@ -233,46 +321,80 @@ footer{border-top:1.5px solid var(--line);margin-top:40px;padding-top:16px;color
     <span class="buckle" aria-hidden="true"></span>
     <button type="button" id="tab-note">Note</button>
     <button type="button" id="tab-ideas">Ideas</button>
-    <button type="button" id="tab-minutes">Minutes</button>
     <button type="button" id="tab-lookup">Look up</button>
-    <button type="button" id="tab-checkin">Check-in</button>
+    <button type="button" id="tab-minutes">Minutes</button>
+    <button type="button" id="tab-checkin">My file</button>
   </div>
 </nav>
 
 <main class="wrap">
   <section class="view" id="view-note">
-    <h2>Build a daily note</h2>
-    <p class="lede">Tap what happened. The note writes itself from your answers and nothing else. Leave out names, room numbers and birth dates, and follow your employer's rules on phones and charting.</p>
-    <div class="note-grid">
-      <form id="note-form" autocomplete="off"></form>
-      <aside class="side">
-        <div class="sheet" id="sheet">
-          <div class="sheet-head"><h3>Your note</h3><span class="badge" id="ex-badge">Example</span></div>
-          <dl class="soap" id="soap"></dl>
-          <ul class="checks" id="checks" aria-label="What a reviewer looks for"></ul>
-          <div class="nudges" id="nudges" aria-live="polite"></div>
-          <div class="row" id="note-actions">
-            <button type="button" class="btn" id="copy-note">Copy note</button>
-            <button type="button" class="btn quiet" id="clear-note">Start over</button>
+    <div class="seg mode" role="group" aria-label="What to write"><button type="button" id="mode-note">Visit note</button><button type="button" id="mode-goal">Goal</button></div>
+    <div id="pane-note">
+      <h2>Write a visit note</h2>
+      <p class="lede">Tap what happened and the SOAP note writes itself. No names, room numbers or birth dates. The app catches some of those, not all, so check. Notes aren't saved here, so copy yours before you close.</p>
+      <div class="note-grid">
+        <form id="note-form" autocomplete="off"></form>
+        <aside class="side">
+          <div class="sheet" id="sheet">
+            <div class="sheet-head"><h3>Your note</h3><span class="badge" id="ex-badge">Example</span></div>
+            <dl class="soap" id="soap"></dl>
+            <ul class="checks" id="checks" aria-label="What a reviewer looks for"></ul>
+            <div class="nudges" id="nudges" aria-live="polite"></div>
+            <div class="row" id="note-actions">
+              <button type="button" class="btn" id="copy-note">Copy note</button>
+              <button type="button" class="btn quiet" id="clear-note">Start over</button>
+            </div>
+            <p class="hint" id="ex-hint">This is a sample. Tap any answer to start your own.</p>
           </div>
-          <p class="hint" id="ex-hint">This is a sample. Tap any answer to start your own.</p>
-        </div>
-      </aside>
+        </aside>
+      </div>
+    </div>
+    <div id="pane-goal" hidden>
+      <h2>Write a goal</h2>
+      <p class="lede">Your OT sets the goals. This gives you a clear draft to bring to them, or a quick way to word your input.</p>
+      <div class="note-grid">
+        <form id="goal-form" autocomplete="off"></form>
+        <aside class="side">
+          <div class="sheet" id="goal-sheet">
+            <div class="sheet-head"><h3>Your goal</h3><span class="badge" id="goal-badge">Example</span></div>
+            <p class="goal-text" id="goal-text" aria-live="polite"></p>
+            <ul class="checks" id="goal-checks" aria-label="What a strong goal has"></ul>
+            <div class="nudges" id="goal-nudges" aria-live="polite"></div>
+            <div class="row" id="goal-actions">
+              <button type="button" class="btn" id="copy-goal">Copy goal</button>
+              <button type="button" class="btn quiet" id="goal-to-note">Use in a note</button>
+              <button type="button" class="btn quiet" id="clear-goal">Start over</button>
+            </div>
+            <p class="hint" id="goal-hint">This is a sample. Tap any answer to start your own.</p>
+          </div>
+        </aside>
+      </div>
     </div>
     <div class="peek" id="peek"><span id="peek-text"></span><button type="button" class="btn" id="peek-btn">See note</button></div>
   </section>
 
   <section class="view" id="view-ideas" hidden>
-    <h2>Stuck on what to do next?</h2>
-    <p class="lede">Real tasks, each with a way to make it easier and a way to make it harder. Pick ones that fit the plan your OT set, and check diet and movement orders first.</p>
+    <h2>Treatment ideas by goal</h2>
+    <p class="lede">Pick the goal you're working on. Each task has a way to make it easier and a way to make it harder. Stay inside the plan your OT set, and check diet and movement orders first.</p>
     <div class="filters">
-      <div class="chips" id="idea-areas" role="group" aria-label="Area"></div>
+      <div class="chips" id="idea-goals" role="group" aria-label="Goal"></div>
       <div class="chips">
         <button type="button" class="chip" id="idea-bed" aria-pressed="false">Works in a small space</button>
         <button type="button" class="chip" id="idea-pick" aria-pressed="false">Pick one for me</button>
       </div>
     </div>
     <div class="ideas" id="idea-list"></div>
+  </section>
+
+  <section class="view" id="view-lookup" hidden>
+    <h2>Look it up between patients</h2>
+    <p class="lede">General reminders. The medical orders, your facility's policy and your state's rules always win.</p>
+    <label class="lab" for="look-q">Search everything</label>
+    <input class="text" id="look-q" type="search" placeholder="Try stroke, sock, wrist or dizzy" style="max-width:460px">
+    <div class="chips" id="look-tabs" role="group" aria-label="Topic" style="margin-top:14px"></div>
+    <p id="look-none" class="hint" style="margin-top:14px" hidden></p>
+    <div id="look-out"></div>
   </section>
 
   <section class="view" id="view-minutes" hidden>
@@ -300,43 +422,71 @@ footer{border-top:1.5px solid var(--line);margin-top:40px;padding-top:16px;color
     </div>
   </section>
 
-  <section class="view" id="view-lookup" hidden>
-    <h2>Look it up between patients</h2>
-    <p class="lede">General teaching points. The surgeon's orders, your facility's policy and your state's rules always win.</p>
-    <label class="lab" for="look-q">Search</label>
-    <input class="text" id="look-q" type="search" placeholder="Try CGA, sternal, dizzy or discharge" style="max-width:460px">
-    <p id="look-none" class="hint" style="margin-top:14px" hidden></p>
-    <div id="look-out"></div>
-  </section>
-
   <section class="view" id="view-checkin" hidden>
-    <h2>Get ready for your OT check-in</h2>
-    <p class="lede">You share the job of getting good supervision. Save questions as they come up, mark which skills you want help with, and bring the list.</p>
-    <div class="row" style="margin-bottom:24px">
-      <button type="button" class="btn" id="copy-checkin">Copy list for my check-in</button>
-      <span class="status" id="save-status" role="status"></span>
+    <div class="seg mode" role="group" aria-label="My file"><button type="button" id="mode-checkin">OT check-in</button><button type="button" id="mode-renew">Renewals</button></div>
+    <div id="pane-checkin">
+      <h2>Get ready for your OT check-in</h2>
+      <p class="lede">You share the job of getting good supervision. Save questions as they come up, mark where you want backup, and bring the list.</p>
+      <div class="row" style="margin-bottom:24px">
+        <button type="button" class="btn" id="copy-checkin">Copy list for my check-in</button>
+        <span class="status save-status" role="status"></span>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>Questions to ask</h3>
+          <form class="add" id="form-q"><input class="text" id="in-q" maxlength="300" placeholder="No patient names" aria-label="New question"><button class="btn" type="submit">Add</button></form>
+          <div class="nudge stop" id="err-q" role="alert" hidden></div>
+          <div class="chips" id="starters"></div>
+          <ul class="list" id="list-q"></ul>
+          <h3 style="margin-top:34px">Wins</h3>
+          <form class="add" id="form-w"><input class="text" id="in-w" maxlength="300" placeholder="What went better than last week?" aria-label="New win"><button class="btn" type="submit">Add</button></form>
+          <div class="nudge stop" id="err-w" role="alert" hidden></div>
+          <ul class="list" id="list-w"></ul>
+        </div>
+        <div class="panel">
+          <h3>Where I want backup</h3>
+          <p class="hint" style="margin-bottom:10px">You should only take on work you can do safely. Saying “show me” is part of the job.</p>
+          <div id="skills"></div>
+        </div>
+      </div>
     </div>
-    <div class="cols">
-      <div class="panel">
-        <h3>Questions to ask</h3>
-        <form class="add" id="form-q"><label class="lab" for="in-q" hidden>New question</label><input class="text" id="in-q" maxlength="300" placeholder="No patient names" aria-label="New question"><button class="btn" type="submit">Add</button></form>
-        <div class="nudge stop" id="err-q" role="alert" hidden></div>
-        <div class="chips" id="starters"></div>
-        <ul class="list" id="list-q"></ul>
-        <h3 style="margin-top:34px">Wins</h3>
-        <form class="add" id="form-w"><input class="text" id="in-w" maxlength="300" placeholder="What went better than last week?" aria-label="New win"><button class="btn" type="submit">Add</button></form>
-        <div class="nudge stop" id="err-w" role="alert" hidden></div>
-        <ul class="list" id="list-w"></ul>
+    <div id="pane-renew" hidden>
+      <h2>Keep your license and certification current</h2>
+      <p class="lede">Put in your dates once, then log each course as you finish it. The app can't send you alerts, so use “Add to calendar” for reminders at 90, 30 and 7 days.</p>
+      <div class="cols">
+        <div class="panel">
+          <h3>What's due</h3>
+          <div class="creds" id="cred-list"></div>
+          <button type="button" class="btn quiet" id="add-cred" style="margin-top:14px">Add something else</button>
+        </div>
+        <div class="panel">
+          <h3>Log a credit</h3>
+          <form id="form-c" class="credit-form" autocomplete="off">
+            <div><label class="lab" for="cr-title">What was it?</label><input class="text" id="cr-title" maxlength="140" placeholder="Course, webinar or workshop"></div>
+            <div class="fields"><div><label class="lab" for="cr-date">Date finished</label><input class="text" id="cr-date" type="date"></div><div><label class="lab" for="cr-units">Credits</label><input class="text num" id="cr-units" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="1.5"></div></div>
+            <div><span class="lab" id="cr-for-l">Counts for</span><div class="chips" id="credit-for" role="group" aria-labelledby="cr-for-l"></div></div>
+            <label class="tickline" for="cr-proof"><input type="checkbox" id="cr-proof"><span>I saved the certificate</span></label>
+            <div class="nudge stop" id="err-c" role="alert" hidden></div>
+            <div><button type="submit" class="btn">Log it</button></div>
+          </form>
+          <p class="hint" style="margin-top:12px">NBCOT counts 1 contact hour as 1 unit, and 0.1 CEU as 1 unit. New-hire orientation and yearly mandatory training don't count. Keep your proof for a full year after you renew, in case you're audited.</p>
+          <h3 style="margin-top:30px">Credits so far</h3>
+          <ul class="list" id="credit-list"></ul>
+        </div>
       </div>
-      <div class="panel">
-        <h3>Skills I'm building</h3>
-        <p class="hint" style="margin-bottom:10px">You should only take on work you can do safely. Saying “show me” is part of the job.</p>
-        <div id="skills"></div>
+      <div class="row" style="margin-top:26px">
+        <button type="button" class="btn" id="copy-renew">Copy my log</button>
+        <span class="status save-status" role="status"></span>
       </div>
+    </div>
+    <div class="backup">
+      <h3>Backup</h3>
+      <p class="hint">Saves your questions, wins, dates and credits in one file you can load again, here or on a new phone.</p>
+      <div class="row"><button type="button" class="btn quiet" id="save-backup">Save a backup file</button><label class="btn quiet filebtn" for="load-backup">Load a backup<input type="file" id="load-backup" accept=".json,application/json"></label></div>
     </div>
   </section>
 
-  <footer id="foot">Grade Up is a study and planning aid. It doesn't replace your supervising OT, your facility's policy, medical orders or state law. Read every note before it goes in a chart: you sign it.</footer>
+  <footer id="foot">Grade Up is a work aid. It doesn't replace your supervising OT, your facility's policy, medical orders or state law. Read every note before it goes in a chart: you sign it.</footer>
 </main>
 <div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-b" hidden>Undo</button></div>
 
@@ -426,38 +576,248 @@ const EXAMPLE = {who:"Pt",task:"lbd",own:"",pos:"eob",goal:"LB dressing with Mod
   measure:"12 minutes to complete, down from 18",says:"“I did my own socks at home before this.”",plan:{fade:"to gestures only for threading pants"}};
 const blank = () => ({who:"Pt",task:"",own:"",pos:"",goal:"",last:"",level:"",cues:[],amt:"",limits:[],act:{},resp:{},measure:"",says:"",plan:{}});
 
-const AREAS = {adult:["Dressing","Bathroom","Kitchen and home","Arms and hands","Thinking and safety","Moving and standing"],kids:["Hands and writing","Getting dressed","Attention and regulation","Core and play"]};
-const I = (pop,area,t,task,small,need,down,up,watch) => ({pop,area,t,task,small,need,down,up,watch});
+/* Ideas are sorted by the goal they serve. The first goal listed is the main one. */
+const GOALS = {
+  adult:[["dress","Dress with less help","Dressing"],["toilet","Use the toilet safely","Toileting"],["wash","Bathe and groom","Bathing"],["move","Get in and out of beds and chairs","Transfers"],["stand","Stand longer and balance","Standing"],["energy","Do more without tiring","Energy"],["arm","Use the weaker arm","Weaker arm"],["hand","Grip and small objects","Hands"],["home","Cook and run the home","Home tasks"],["think","Remember, plan and stay safe","Thinking and safety"]],
+  kids:[["write","Write so others can read it","Writing"],["tools","Cut and use small tools","Scissors and tools"],["kdress","Get dressed alone","Dressing"],["eat","Eat by themselves","Eating"],["focus","Stay on task and switch activities","Attention"],["body","Sit up and move well","Core and movement"]]
+};
+const I = (pop,g,t,task,small,need,down,up,watch) => ({pop,g:g.split(" "),t,task,small,need,down,up,watch});
 const IDEAS = [
-  I("adult","Dressing","Socks with a sock aid","lbd",1,"Sock aid, sturdy chair with arms","Preload the aid. Do one foot only.","Do both feet, then move to the edge of the bed with no back support.","Which step needed the cue. Hip bend past 90° if they have posterior hip precautions."),
-  I("adult","Dressing","Shirt, weaker arm first","ubd",1,"Loose button-front shirt","Lay the shirt out on the lap with the sleeve open. Use a bigger size.","Add buttons, then switch to a pullover.","Whether the weaker sleeve clears the elbow before they reach for the other side. Sitting balance."),
-  I("adult","Dressing","Get an outfit from the closet","lbd",0,"Closet or drawers, reacher, walker if used","Hang two outfits at chest height.","Use a low drawer and a high rod, and carry clothes in a walker bag.","Walker left behind, reaching outside their base of support, rests needed."),
-  I("adult","Bathroom","Pants up, pants down","toil",0,"Grab bar or walker, elastic-waist pants over clothes","One hand stays on the bar while you steady.","No hand support, or pants with a button.","Balance when both hands let go. Dizziness on standing."),
-  I("adult","Bathroom","Wash up at the sink","groom",1,"Their own toothbrush, washcloth, comb","Sit, with two items in view.","Stand, with items in a drawer and no list of steps.","Minutes standing, steps skipped, items missed on one side."),
-  I("adult","Bathroom","Dry-run tub transfer","tub",0,"Tub bench or shower chair, grab bar, dry tub","Start with a chair of the same height beside the tub.","Match the setup at home and add carrying a towel.","Hand placement, precautions, and who will help at home."),
-  I("adult","Kitchen and home","Make a cold snack","meal",0,"Bread, spread, plate, or a snack their diet order allows","Sit, with items set out in order.","Gather everything from the fridge and cupboards using a walker tray.","Diet and swallowing orders first. Safe carrying, items missed, fridge left open."),
-  I("adult","Kitchen and home","Microwave meal from the package","meal",0,"Packaged meal, microwave, oven mitt","Give a card with three picture steps.","They read the box, set the time and manage two items at once.","Diet orders first. Handling hot items, remembering the timer."),
-  I("adult","Kitchen and home","Fold a load of towels","home",1,"Six towels, table or counter","Sit, washcloths only.","Stand and stack on a high shelf and a low one.","Minutes standing, heart rate and oxygen if ordered, rests."),
-  I("adult","Arms and hands","Coins out of putty, into a purse","fm",1,"Therapy putty, six coins, coin purse","Softer putty and larger beads.","Firmer putty, then count out exact change.","Type of pinch, shoulder hiking, pain."),
-  I("adult","Arms and hands","Hang shirts on a rod","fm",0,"Hangers, shirts, adjustable rod or line","Table height with the arm supported.","Raise the rod or add weight if orders allow.","Leaning the trunk in place of reaching. Any lifting limits."),
-  I("adult","Arms and hands","Weaker hand holds, stronger hand works","groom",1,"Toothpaste, jar, envelope, paper","Place the weaker hand for them.","Weaker hand opens or lifts while the other helps.","Whether the weaker hand joins in without a cue. Shoulder and skin protection."),
-  I("adult","Thinking and safety","Fill a pill box with stand-ins","med",1,"Weekly pill box, dry beans, made-up labels","One label that says once a day.","Three labels with different times, plus one change halfway.","Errors they catch without help. Never use real medicine for practice."),
-  I("adult","Thinking and safety","Find five hazards","cog",1,"A room you set up: cord, wet towel, walker out of reach","Tell them how many to find.","Ask how they would fix and prevent each one.","Number found without help. Getting up before thinking."),
-  I("adult","Thinking and safety","Lunch for under $15","cog",1,"Take-out menu, pencil","Offer two choices and a calculator.","Order for two people and include tip.","Attention, losing the budget rule, checking the math."),
-  I("adult","Moving and standing","Paced morning routine","stand",1,"Their usual morning list, pulse oximeter if ordered","Plan a sit after every task.","They plan the rests and rate their own effort from 0 to 10.","Oxygen and heart rate against ordered limits. Breath holding."),
-  I("adult","Moving and standing","Cards at the counter","stand",0,"Deck of cards, counter, chair behind them","Two minutes, one hand on the counter.","Reach across the body and lengthen each stand.","Minutes standing, hand support, knees giving way."),
-  I("adult","Moving and standing","Out of bed for a reason","bed",1,"Bed, grooming items on a tray table","Raise the head of the bed and allow the rail.","Flat bed and no rail, the way it is at home.","Dizziness on sitting up. Log roll if they have spinal precautions."),
-  I("kids","Hands and writing","Tongs and pom-pom sort","kfm",1,"Tongs, pom-poms, muffin tin","Bigger pieces and wide tongs.","Tweezers and beads, then straight into writing.","Grasp, wrist position, switching hands."),
-  I("kids","Hands and writing","Write on a slant","write",1,"Slant board or 3-inch binder, short pencil","Letters in boxes, or trace first.","Copy a sentence on regular class paper.","Letters formed correctly out of the total, spacing, pressure."),
-  I("kids","Hands and writing","Cut the road","cut",1,"Child scissors, cardstock with a thick line","Snip narrow strips of stiff paper.","Curves and corners on thinner paper.","Thumb up, helper hand turning the page, distance from the line."),
-  I("kids","Getting dressed","Zip the big vest","fast",1,"Dress-up vest, then the child's own coat","Add a ring to the zipper and hold the bottom for them.","Own coat, standing, right before recess.","Which step breaks down. Frustration level."),
-  I("kids","Getting dressed","Tie with two-color laces","shoe",1,"Lacing board, two colors of lace","First knot only, board on the lap.","Own shoe on the foot, with a friend waiting.","Steps done without help out of the total."),
-  I("kids","Attention and regulation","Heavy-work errand","reg",0,"A stack of books, somewhere to deliver them","Walk with an adult, one stop.","Child picks the job and checks their own energy after.","Minutes on task before and after. Sensory strategies should come from the OT's plan."),
-  I("kids","Attention and regulation","First-then pictures","trans",1,"Two to five picture cards","Two pictures: first, then.","Child sets up the day and checks it off.","Transitions made without a prompt."),
-  I("kids","Core and play","Scooter board puzzle","core",0,"Scooter board, floor puzzle","Sit on the board, short distance.","Lie on the tummy and go farther for each piece.","Head up, fatigue, fingers near the wheels.")
+  I("adult","dress","Socks with a sock aid","lbd",1,"Sock aid, sturdy chair with arms","Preload the aid. Do one foot only.","Do both feet, then move to the edge of the bed with no back support.","Which step needed the cue. Hip bend past 90° if they have posterior hip precautions."),
+  I("adult","dress arm","Shirt, weaker arm first","ubd",1,"Loose button-front shirt","Lay the shirt out on the lap with the sleeve open. Use a bigger size.","Add buttons, then switch to a pullover.","Whether the weaker sleeve clears the elbow before they reach for the other side. Sitting balance."),
+  I("adult","dress stand","Get an outfit from the closet","lbd",0,"Closet or drawers, reacher, walker if used","Hang two outfits at chest height.","Use a low drawer and a high rod, and carry clothes in a walker bag.","Walker left behind, reaching outside their base of support, rests needed."),
+  I("adult","hand dress","Buttons and zips, board to shirt","ubd",1,"Button board or a spare shirt, button hook","Large buttons on a table, with a button hook.","Small buttons on the shirt they're wearing, before breakfast.","Which fingers do the work. Pain, dropped buttons, time taken."),
+  I("adult","toilet dress stand","Pants up, pants down","toil",0,"Grab bar or walker, elastic-waist pants over clothes","One hand stays on the bar while you steady.","No hand support, or pants with a button.","Balance when both hands let go. Dizziness on standing."),
+  I("adult","toilet move","The whole toilet trip","ttr",0,"Raised seat or frame, walker if used, gait belt","Raise the seat and practice only the sit and the stand.","Start from their bed, use the seat height they have at home, and dim the lights like at night.","Backing up until both legs touch the seat. Reaching for the walker instead of the armrest."),
+  I("adult","toilet","Dry practice for wiping","toil",1,"Toilet aid or folded washcloth, sturdy chair","Stay seated and use a toilet aid.","Half stand with one hand on the bar, then add managing clothes.","Twisting or reaching behind if they have precautions. Leaning balance."),
+  I("adult","wash stand","Wash up at the sink","groom",1,"Their own toothbrush, washcloth, comb","Sit, with two items in view.","Stand, with items in a drawer and no list of steps.","Minutes standing, steps skipped, items missed on one side."),
+  I("adult","wash move","Dry-run tub transfer","tub",0,"Tub bench or shower chair, grab bar, dry tub","Start with a chair of the same height beside the tub.","Match the setup at home and add carrying a towel.","Hand placement, precautions, and who will help at home."),
+  I("adult","wash energy","Sponge bath, set up to clean up","bath",1,"Basin, two washcloths, towel, long-handled sponge","Face, arms and chest only, with everything laid out.","They gather the supplies, then add lower legs and feet.","Water temperature if they have numb skin. Breath holding, rests taken."),
+  I("adult","move","Out of bed for a reason","bed",1,"Bed, grooming items on a tray table","Raise the head of the bed and allow the rail.","Flat bed and no rail, the way it is at home.","Dizziness on sitting up. Log roll if they have spinal precautions."),
+  I("adult","move stand","Chair to chair, both ways","ttr",1,"Two firm chairs with arms, gait belt","Raise the seat and move toward the stronger side.","Lower the seat and move toward the weaker side.","Scooting forward first, foot placement, dropping into the seat."),
+  I("adult","stand","Cards at the counter","stand",0,"Deck of cards, counter, chair behind them","Two minutes, one hand on the counter.","Reach across the body and lengthen each stand.","Minutes standing, hand support, knees giving way."),
+  I("adult","energy wash","Paced morning routine","stand",1,"Their usual morning list, pulse oximeter if ordered","Plan a sit after every task.","They plan the rests and rate their own effort from 0 to 10.","Oxygen and heart rate against ordered limits. Breath holding."),
+  I("adult","energy home stand","Make the bed one side at a time","home",0,"Bed, pillow, chair nearby","Pull up the top cover only, then sit.","Change the pillowcases and choose when to rest without a reminder.","Effort rating, breathing, leaning too far across the bed."),
+  I("adult","energy home","Set up a kitchen that saves steps","home",0,"Five things they use every day, counter, cupboards","Move three items to waist height together.","They plan the whole layout and explain why.","Overhead reaching, deep bending, effort rating."),
+  I("adult","arm wash","Weaker hand holds, stronger hand works","groom",1,"Toothpaste, jar, envelope, paper","Place the weaker hand for them.","Weaker hand opens or lifts while the other helps.","Whether the weaker hand joins in without a cue. Shoulder and skin protection."),
+  I("adult","arm home","Wipe the table with both hands","home",1,"Towel, table, chair","Both hands on the towel with the forearm supported.","Weaker hand alone, reaching across the body, then standing.","Shoulder pain, hiking the shoulder, leaning the trunk in place of reaching."),
+  I("adult","arm home","Hang shirts on a rod","fm",0,"Hangers, shirts, adjustable rod or line","Table height with the arm supported.","Raise the rod or add weight if orders allow.","Leaning the trunk in place of reaching. Any lifting limits."),
+  I("adult","hand","Coins out of putty, into a purse","fm",1,"Therapy putty, six coins, coin purse","Softer putty and larger beads.","Firmer putty, then count out exact change.","Type of pinch, shoulder hiking, pain."),
+  I("adult","hand home arm","Open, pour, stir","meal",1,"Jar, small pitcher, cup, spoon, nonslip mat","Loosen the lid first and half fill the pitcher.","Sealed jar and full pitcher, no mat.","Type of grip, joint pain, spills, whether both hands work."),
+  I("adult","home stand","Make a cold snack","meal",0,"Bread, spread, plate, or a snack their diet order allows","Sit, with items set out in order.","Gather everything from the fridge and cupboards using a walker tray.","Diet and swallowing orders first. Safe carrying, items missed, fridge left open."),
+  I("adult","home think","Microwave meal from the package","meal",0,"Packaged meal, microwave, oven mitt","Give a card with three picture steps.","They read the box, set the time and manage two items at once.","Diet orders first. Handling hot items, remembering the timer."),
+  I("adult","home arm stand","Fold a load of towels","home",1,"Six towels, table or counter","Sit, washcloths only.","Stand and stack on a high shelf and a low one.","Minutes standing, heart rate and oxygen if ordered, rests."),
+  I("adult","think hand","Fill a pill box with stand-ins","med",1,"Weekly pill box, dry beans, made-up labels","One label that says once a day.","Three labels with different times, plus one change halfway.","Errors they catch without help. Never use real medicine for practice."),
+  I("adult","think","Find five hazards","cog",1,"A room you set up: cord, wet towel, walker out of reach","Tell them how many to find.","Ask how they would fix and prevent each one.","Number found without help. Getting up before thinking."),
+  I("adult","think home","Scan the shelf","cog",0,"Eight groceries on a shelf, strip of bright tape","Tape down the side they miss, and only four items.","Crowded shelf, a written list, and standing.","Items missed on one side. Whether they look for the tape without a cue."),
+  I("adult","think","Lunch for under $15","cog",1,"Take-out menu, pencil","Offer two choices and a calculator.","Order for two people and include tip.","Attention, losing the budget rule, checking the math."),
+  I("adult","think hand","Take a message and call back","cog",1,"Phone, paper, pen, a made-up message","One phone number in large print.","Listen to a voicemail, write it down, then make the call.","Digits missed, order of steps, asking for a repeat."),
+
+  I("kids","write","Write on a slant","write",1,"Slant board or 3-inch binder, short pencil","Letters in boxes, or trace first.","Copy a sentence on regular class paper.","Letters formed correctly out of the total, spacing, pressure."),
+  I("kids","write","Foam letters, then paper","write",1,"Tray, shaving foam or sand, lined paper","Copy one big letter.","Write it from memory, then three times on lined paper.","Starting point and stroke direction. Keep foam away from eyes and mouths."),
+  I("kids","tools write","Tongs and pom-pom sort","kfm",1,"Tongs, pom-poms, muffin tin","Bigger pieces and wide tongs.","Tweezers and beads, then straight into writing.","Grasp, wrist position, switching hands."),
+  I("kids","tools","Cut the road","cut",1,"Child scissors, cardstock with a thick line","Snip narrow strips of stiff paper.","Curves and corners on thinner paper.","Thumb up, helper hand turning the page, distance from the line."),
+  I("kids","kdress","Zip the big vest","fast",1,"Dress-up vest, then the child's own coat","Add a ring to the zipper and hold the bottom for them.","Own coat, standing, right before recess.","Which step breaks down. Frustration level."),
+  I("kids","kdress","Tie with two-color laces","shoe",1,"Lacing board, two colors of lace","First knot only, board on the lap.","Own shoe on the foot, with a friend waiting.","Steps done without help out of the total."),
+  I("kids","kdress tools","Beat your own button time","fast",1,"Strip of felt with buttons, then a shirt","Two large buttons on stiff felt.","Own shirt, five buttons, and beat last time.","Both hands working together. Which button stops them."),
+  I("kids","eat","Scoop and serve","kfeed",1,"Bowl with a high side, spoon, food their plan allows","Thick, sticky food and a chunky handle.","Regular spoon and food that slides.","Allergies and diet orders first. Grip, spills, wrist turning over."),
+  I("kids","eat tools","Open the whole lunch box","kfeed",1,"Their real lunch containers","Start each lid or wrapper for them.","Open everything inside the real lunch period.","Which container stops them. Asking for help."),
+  I("kids","focus","First-then pictures","trans",1,"Two to five picture cards","Two pictures: first, then.","Child sets up the day and checks it off.","Transitions made without a prompt."),
+  I("kids","focus","Heavy-work errand","reg",0,"A stack of books, somewhere to deliver them","Walk with an adult, one stop.","Child picks the job and checks their own energy after.","Minutes on task before and after. Sensory strategies should come from the OT's plan."),
+  I("kids","focus","Clean up before the timer","trans",1,"Visual timer, bin, toys","One kind of toy, one minute.","Child plans the order and does two steps.","Prompts needed. How they handle the timer ending."),
+  I("kids","body","Scooter board puzzle","core",0,"Scooter board, floor puzzle","Sit on the board, short distance.","Lie on the tummy and go farther for each piece.","Head up, fatigue, fingers near the wheels."),
+  I("kids","body focus","Animal walks to the table","core",0,"Ten feet of clear floor","One animal, short distance.","Three animals with a beanbag on the back.","Wrists and elbows, fatigue, whether they arrive calmer or more wound up."),
+  I("kids","body write","Sit tall, reach wide","core",1,"Chair that fits, foot box, stickers, paper on the wall","Back support and feet on a box for three minutes.","No back support, reaching across the body to place stickers.","Slumping, head on hand, minutes before they need to move.")
 ];
 
 const CODES = [["97535","Self-care and home training"],["97530","Therapeutic activities"],["97110","Therapeutic exercise"],["97112","Neuromuscular re-education"],["97140","Manual therapy"],["97542","Wheelchair training"],["97537","Community and work training"],["97760","Orthotic fitting and training, first visit"]];
+
+/* Goal writer */
+const MEAS = {
+  adult:[O("4of5","4 of 5 tries","in 4 of 5 tries"),O("3of4","3 of 4 tries","in 3 of 4 tries"),O("row","3 visits in a row","on 3 visits in a row"),O("ten","Under 10 minutes","in under 10 minutes")],
+  kids:[O("4of5","4 of 5 tries","in 4 of 5 tries"),O("let","8 of 10 letters","with 8 of 10 letters readable"),O("days","3 school days in a row","on 3 school days in a row"),O("ten","For 10 minutes","for 10 minutes")]
+};
+const BY = {
+  adult:[O("w1","1 week","Within 1 week"),O("w2","2 weeks","Within 2 weeks"),O("w4","4 weeks","Within 4 weeks"),O("dc","By discharge","By discharge")],
+  kids:[O("w6","6 weeks","Within 6 weeks"),O("q","End of the quarter","By the end of the quarter"),O("iep","Next IEP review","By the next IEP review")]
+};
+const WHY = {
+  adult:["go home safely","stay home alone safely","need less caregiver help","lower the risk of a fall","get back to work","get back to a hobby"],
+  kids:["take part in class","keep up with classmates","eat lunch with friends","get ready for recess","need less adult help"]
+};
+const GCUES = [O("none","No cues","no cues"),O("one","1 verbal cue at most","no more than 1 verbal cue"),O("q","Cues for a quarter of steps at most","cues for no more than a quarter of steps")];
+const G_EXAMPLE = {type:"STG",task:"lbd",own:"",pos:"eob",now:"Mod",to:"Min",cues:"one",using:"a reacher and sock aid",meas:"4of5",measOwn:"",by:"w2",byOwn:"",why:"go home safely",whyOwn:""};
+const gBlank = () => ({type:"STG",task:"",own:"",pos:"",now:"",to:"",cues:"",using:"",meas:"",measOwn:"",by:"",byOwn:"",why:"",whyOwn:""});
+
+/* Joint angles. s = where the still arm points, z = where the moving arm points at 0 degrees (both in degrees, 0 = right, 90 = up), d = turn direction, w/l = body segment widths and lengths. */
+const JGROUPS = ["Shoulder","Elbow and forearm","Wrist","Fingers","Hip, knee, ankle"];
+const J = (id,g,t,end,norm,set,ax,still,move,watch,geo) => ({id,g,t,end,norm,set,ax,still,move,watch,geo});
+const ROTSET = "On their back, arm out to the side at 90°, elbow bent 90°, small towel under the upper arm. The forearm points at the ceiling to start. If 90° out isn't allowed or hurts, measure with the arm at the side and write that down.";
+const WRSET = "Sitting, forearm on the table palm down, hand past the edge, fingers loose.";
+const JOINTS = [
+  J("shf","Shoulder","Shoulder flexion",180,"180°","On their back with knees bent, or sitting if your clinic measures that way. Arm at the side, palm facing in.","Outside of the shoulder, about an inch below the tip (acromion)","Along the side of the trunk, halfway between front and back (midaxillary line)","Along the outside of the upper arm, toward the bump outside the elbow (lateral epicondyle)","The back arching or the trunk leaning. Both add false range.",{s:270,z:270,d:1,w:[0,24],l:[0,104],b:"side"}),
+  J("sha","Shoulder","Shoulder abduction",180,"180°","On their back or sitting. Turn the palm forward so the arm can clear at the top.","Front of the shoulder, near the tip (acromion). Some clinics measure from behind.","Straight down, parallel to the breastbone","Along the middle of the upper arm","Leaning to the other side, or hiking the shoulder.",{s:270,z:270,d:1,w:[0,24],l:[0,104],b:"front"}),
+  J("sher","Shoulder","Shoulder external rotation",90,"90°. Some clinics use 80°.",ROTSET,"Tip of the elbow (olecranon)","Straight up and down, at a right angle to the floor","Along the forearm (ulna) to the bump on the little-finger side of the wrist (ulnar styloid)","The back arching, or the elbow sliding away from 90°.",{s:270,z:90,d:1,w:[0,24],l:[0,96],b:"end"}),
+  J("shir","Shoulder","Shoulder internal rotation",90,"90° on the federal chart. Many clinics use 70°.",ROTSET,"Tip of the elbow (olecranon)","Straight up and down, at a right angle to the floor","Along the forearm (ulna) to the bump on the little-finger side of the wrist (ulnar styloid)","The front of the shoulder lifting off the table.",{s:270,z:90,d:-1,w:[0,24],l:[0,96],b:"end"}),
+  J("elf","Elbow and forearm","Elbow flexion",145,"145°","On their back or sitting, arm at the side, palm up. Let the elbow straighten fully first.","Bump on the outside of the elbow (lateral epicondyle)","Along the outside of the upper arm, toward the shoulder tip (acromion)","Along the thumb side of the forearm, to the bump at the wrist (radial styloid)","An elbow that won't fully straighten. Write that as the start number, such as 15–130°.",{s:90,z:270,d:1,w:[30,24],l:[100,96]}),
+  J("sup","Elbow and forearm","Forearm supination",85,"85°","Sitting, upper arm tight to the side, elbow bent 90°, thumb up to start.","Palm side of the wrist, just above the bump on the little-finger side (ulnar styloid)","Straight up and down, in line with the upper arm","Flat across the palm side of the forearm, just above the wrist","The elbow drifting off the ribs, or the trunk leaning.",{s:90,z:90,d:-1,w:[0,44],l:[0,58]}),
+  J("pro","Elbow and forearm","Forearm pronation",80,"80°","Sitting, upper arm tight to the side, elbow bent 90°, thumb up to start.","Back of the wrist, just above the bump on the little-finger side (ulnar styloid)","Straight up and down, in line with the upper arm","Flat across the back of the forearm, just above the wrist","The elbow lifting out to the side.",{s:90,z:90,d:1,w:[0,44],l:[0,58]}),
+  J("wrf","Wrist","Wrist flexion",80,"80°",WRSET,"Little-finger side of the wrist, just past the bump (over the triquetrum)","Along the little-finger side of the forearm (ulna), toward the tip of the elbow","Along the hand bone of the little finger (fifth metacarpal)","Fingers curling into a fist, which cuts the range. Some hand clinics measure over the back of the wrist instead.",{s:180,z:0,d:-1,w:[30,26],l:[104,80]}),
+  J("wre","Wrist","Wrist extension",70,"70°",WRSET,"Little-finger side of the wrist, just past the bump (over the triquetrum)","Along the little-finger side of the forearm (ulna), toward the tip of the elbow","Along the hand bone of the little finger (fifth metacarpal)","Fingers held straight, which cuts the range. The forearm lifting off the table.",{s:180,z:0,d:1,w:[30,26],l:[104,80]}),
+  J("wrr","Wrist","Wrist radial deviation",20,"20°","Sitting, forearm and hand flat on the table, palm down.","Back of the wrist, over the middle (capitate)","Along the middle of the forearm, toward the bump outside the elbow","Along the hand bone of the middle finger (third metacarpal), not the finger","The center sliding toward the little finger, which adds false range.",{s:270,z:90,d:1,w:[34,52],l:[100,74]}),
+  J("wru","Wrist","Wrist ulnar deviation",45,"45° on the federal chart. Many clinics use 30°.","Sitting, forearm and hand flat on the table, palm down.","Back of the wrist, over the middle (capitate)","Along the middle of the forearm, toward the bump outside the elbow","Along the hand bone of the middle finger (third metacarpal), not the finger","The wrist lifting or bending, or the whole forearm turning.",{s:270,z:90,d:-1,w:[34,52],l:[100,74]}),
+  J("mcp","Fingers","Finger MCP flexion",90,"90°","Forearm resting thumb up, wrist straight.","Back of the big knuckle (MCP)","Along the back of that finger's hand bone (metacarpal)","Along the back of the first finger bone (proximal phalanx)","The wrist bending to help. Swelling that lifts the goniometer off the bone.",{s:180,z:0,d:-1,w:[42,22],l:[100,84]}),
+  J("pip","Fingers","Finger PIP flexion",100,"100°","Forearm resting thumb up, wrist straight, big knuckle straight or slightly bent.","Back of the middle knuckle (PIP)","Along the back of the first finger bone (proximal phalanx)","Along the back of the middle finger bone (middle phalanx)","The big knuckle bending more to help. A knuckle that won't fully straighten.",{s:180,z:0,d:-1,w:[24,22],l:[100,66]}),
+  J("dip","Fingers","Finger DIP flexion",80,"70° to 80°","Forearm resting thumb up, middle knuckle bent to about 70° to 90°.","Back of the end knuckle (DIP)","Along the back of the middle finger bone (middle phalanx)","Along the back of the fingertip bone (distal phalanx)","Long nails or a sore fingertip pushing the arm away.",{s:180,z:0,d:-1,w:[22,20],l:[92,46]}),
+  J("hip","Hip, knee, ankle","Hip flexion",125,"125°","On their back, knee free to bend. With posterior hip precautions, don't go past 90°.","Bony point on the outside of the hip (greater trochanter)","Along the side of the pelvis, in line with the trunk","Along the outside of the thigh, toward the bump outside the knee (lateral epicondyle)","The low back flattening or the other thigh lifting. Both mean the pelvis is moving.",{s:180,z:0,d:1,w:[52,36],l:[112,92]}),
+  J("kne","Hip, knee, ankle","Knee flexion",140,"140°","On their back. The heel slides toward the buttock.","Bump on the outside of the knee (lateral epicondyle of the femur)","Along the thigh, toward the bony point of the hip (greater trochanter)","Along the lower leg, toward the outside ankle bone (lateral malleolus)","A knee that won't fully straighten. Write that as the start number.",{s:180,z:0,d:-1,w:[38,28],l:[108,96]}),
+  J("ank","Hip, knee, ankle","Ankle dorsiflexion",20,"20°","Sitting with the knee bent. The foot at a right angle to the leg counts as 0°.","Just below the outside ankle bone (lateral malleolus)","Along the lower leg, toward the top of the fibula","Along the outside edge of the foot (fifth metatarsal)","The foot rolling in or out, or only the toes lifting.",{s:90,z:0,d:1,w:[30,24],l:[100,84]})
+];
+const JTIPS = ["Check orders first. Don't take a joint past a limit, and don't measure passive range on a new repair or fracture unless it's cleared.","Use the same position, spots and goniometer each time, and the same person if you can.","Let them do it actively before you move it passively.","A change of 5° or less can be measuring error. Don't call it progress on its own.","Landmarks vary by clinic. If yours has a set method, use that one."];
+
+/* Equipment, by what's hard */
+const NEEDS = {
+  adult:[["bend","Bending down"],["one","One working hand"],["grip","Weak or sore grip"],["shake","Tremor"],["bal","Balance"],["tire","Tires easily"]],
+  kids:[["kw","Writing"],["kt","Cutting and small tools"],["ks","Sitting and staying put"],["ke","Eating"],["kd","Getting dressed"]]
+};
+const E = (pop,n,t,what,fit,teach,watch) => ({pop,n:n.split(" "),t,what,fit,teach,watch});
+const EQUIP = [
+  E("adult","bend tire","Reacher","Picks things up and starts pants over the feet.","Long enough to touch the floor while they sit tall.","Clothes and light items only. Keep the elbow close to the body.","Hot, heavy or glass items. Leaning on it like a cane."),
+  E("adult","bend","Sock aid","Puts socks on without bending.","Wide enough for the calf, cords long enough to reach the floor.","Pull the sock on until the toe is tight against the end. Drop it, point the toes in, pull the cords.","Fragile skin. Compression stockings usually need a different device."),
+  E("adult","bend one","Long shoehorn and elastic laces","Gets shoes on without bending or tying.","Shoe opens wide and has a firm heel.","Horn behind the heel, slide down, then lift the horn out.","Slip-on shoes with no back, which come off when they walk."),
+  E("adult","bend one","Dressing stick","Pushes sleeves off and pulls up straps and pants.","Hook covered so it won't scratch.","Hook the waistband, pull up to the knees, then stand.","Poking fragile skin."),
+  E("adult","bend","Leg lifter","Lifts a weak or heavy leg into bed or the car.","Loop fits over the shoe.","Loop over the foot, sit back, then lift with both hands.","Turning or crossing the leg when they have hip precautions."),
+  E("adult","one grip shake","Button hook and zipper pull","Closes fasteners with one hand or a weak grip.","Built-up handle if the grip is weak.","Hook through the hole, catch the button, pull back through.","Frustration. Velcro or a pullover may be the better answer."),
+  E("adult","bend bal","Raised toilet seat or safety frame","Makes the sit and the stand shorter.","Feet flat, hips a little higher than knees. Clamps tight. Check the weight limit.","Back up until both legs touch, reach for one armrest, then the other.","A clip-on seat that shifts. Pulling up on a towel bar or the walker."),
+  E("adult","bal tire","Bedside commode","A toilet by the bed at night. Many also fit over the toilet as a frame.","All four tips on the floor, same height on every leg.","Set it on their stronger side with a clear path and a light.","Only use it in the shower if the maker says you can."),
+  E("adult","bal tire one","Tub transfer bench","Lets them sit first, then bring the legs over the tub edge.","Two legs inside the tub, two outside, seat level, feet flat on the floor.","Sit on the outside end, slide back, then lift one leg over at a time.","Water on the floor from the curtain. Bare skin that sticks and shears."),
+  E("adult","bal tire","Shower chair","A seat for the whole shower.","Rubber tips flat on the floor. Add a back and arms if sitting balance is poor.","Set out soap and towel first. Sit to dry off too.","Standing up on a wet floor. Weight limit."),
+  E("adult","bal","Grab bars","Steady support at the tub and toilet.","Fixed into the wall, level or upright, not slanted. One to get in and out of the tub, one to stand up from sitting.","Practice where each hand goes, in order.","Towel bars aren't grab bars. Suction bars can let go, so don't trust them with body weight."),
+  E("adult","bend one tire","Long sponge and hand-held shower","Washes feet and back from a seat.","Shower head within reach from the seat.","Test the water, wash top to bottom, rinse, sit to dry.","Water that's too hot for numb skin. Home water heaters should be at 120°F or lower."),
+  E("adult","bend one","Toilet aid","Holds paper so they can wipe without twisting.","Test the reach with clothes on.","Wrap the paper, wipe, press the release over the bowl.","Reaching behind the back if they have sternal precautions."),
+  E("adult","bal","Walker","Takes weight through the arms and steadies walking.","Handles at the wrist crease when they stand with arms relaxed. Elbows bend about 15° to 30°.","Push up from the chair, not the walker. Step into it, not behind it.","Heavy bags on the front. Parking it out of reach."),
+  E("adult","bal","Cane","Light support for balance or one sore leg.","Same height check as a walker.","Hold it on the stronger side. It moves with the weaker leg.","A worn tip. Needing more support than a cane can give."),
+  E("adult","bal","Slide board","Bridges two seats for someone who can't stand but can sit steadily.","Seats close to the same height, armrest out of the way.","Board well under the thigh, lean away, then small scoots with the head opposite the hips.","Fingers under the edge. Bare skin on the board. Brakes."),
+  E("adult","tire bal","Rolling cart or walker tray","Carries things so their hands stay free.","Waist height, one tray to start.","Load once, make one trip.","Hot liquids. A cart isn't something to lean on."),
+  E("adult","grip shake","Built-up handles","Makes a spoon, pen or toothbrush easier to hold.","Thick enough that the fingers don't have to close all the way.","Start with one tool they use every day.","Foam that slips or can't be cleaned."),
+  E("adult","one grip","Rocker knife","Cuts food with one hand.","Handle fits their palm.","Nonslip mat under the plate, then press and rock.","It's sharp. Skip it with poor judgment or a numb hand."),
+  E("adult","one shake","Plate guard or scoop dish","A raised edge to push food against.","Guard on the side they push toward.","Scoop toward the wall, then lift.","Hiding food on the side they already miss."),
+  E("adult","one grip shake","Nonslip mat","Holds plates, bowls and jars still.","Clean and dry on both sides.","Put it under anything that slides.","It's not for floors."),
+  E("adult","grip","Universal cuff","Straps a tool to the hand when they can't grip.","Snug, not tight. One finger fits under the strap.","Slide the tool in, then practice the wrist and arm motion.","Red marks after 20 minutes. Numb skin."),
+  E("adult","shake","Weighted utensils","Extra weight can steady some tremors.","Borrow one first and compare.","Forearm on the table, one bite at a time.","It tires weak arms, and some people do worse with it."),
+  E("adult","shake grip","Cup with a lid or cut-out rim","Fewer spills, and less tipping the head back.","Two handles if both hands work.","Elbows on the table, small sips.","Check swallowing and thickened liquid orders first."),
+  E("kids","kw","Pencil grip or short pencil","Guides the fingers into a steadier grasp.","Match the grip to the hand size.","Try it for a week on real schoolwork.","A grasp that works fine already. Don't fix it for looks."),
+  E("kids","kw","Slant board","Brings the wrist up and the page closer.","Paper turned to match the writing arm.","Clip the paper so both hands can work.","Leaning on the elbow. A 3-inch binder works too."),
+  E("kids","kw","Raised-line or highlighted paper","Shows where letters start and stop.","Start with wide lines.","Fade the support one step at a time.","Staying on special paper after they don't need it."),
+  E("kids","kt","Loop or spring scissors","Opens by itself, so they only squeeze.","Child size. Check for a left-handed pair.","Thumb up, short snips on stiff paper.","Tired hands. The helper hand in the way."),
+  E("kids","ks","Foot box and chair that fits","Steady feet free up the hands.","Hips, knees and ankles near 90°, table at elbow height.","Set it up before the task starts.","Feet that dangle again after a growth spurt."),
+  E("kids","ks","Wobble cushion","Lets them move without leaving the seat.","A little air. Feet still touch the floor.","Short trials, with notes on time on task.","Use sensory tools only as the OT's plan says."),
+  E("kids","ks","Visual timer","Shows time left without words.","Where they can see it from the seat.","Set it together and say what comes next.","Timers that upset them. Try a picture schedule."),
+  E("kids","ke","Chunky or bent spoon and high-sided bowl","Easier to hold and scoop.","Short handle, nonslip mat under the bowl.","Help from behind so the motion matches theirs.","Allergies, diet orders and any feeding plan."),
+  E("kids","kd","Zipper ring and elastic laces","Fewer tiny grips for coats and shoes.","Ring big enough for one finger.","Teach the last step first.","Keep practicing the real skill if it's a goal.")
+];
+
+/* Diagnoses */
+const D = (pop,t,short,what,see,work,safe) => ({pop,t,short,what,see,work,safe});
+const DX = [
+  D("adult","Stroke","CVA","A blocked or burst blood vessel in the brain. The effects depend on where it happened.",
+    ["Weakness on one side","Missing things on one side, or losing part of their vision","Trouble finding or following words","Trouble with steps, judgment or attention"],
+    ["Dress the weaker arm first, undress it last","Give the weaker arm a job in every task, even just holding","Bright tape on the side they miss, and a habit of looking for it","Short directions, one at a time, with a demonstration"],
+    ["Never pull on the weaker arm or lift under the armpits. Support it in sitting and in every move.","No overhead pulleys with a weak or loose shoulder","Check the weaker foot, hand and brake before each transfer","Check swallowing and diet orders before food","New face droop, arm weakness or slurred speech is an emergency"]),
+  D("adult","Parkinson's disease","PD","A brain condition that makes movement slow, small and stiff.",
+    ["Slow, small movements and small handwriting","Tremor and stiffness","Freezing in doorways and turns","Good hours and bad hours, depending on when medicine is due"],
+    ["Big, exaggerated movements","A beat, counting, or a line to step over","Sit to dress, and drop buttons where you can","Book the hardest tasks for when their medicine is working"],
+    ["Never rush or push someone who is frozen. Have them stop, breathe, shift side to side, then step.","Turn in a wide half circle, not on the spot","Sit a minute before standing. Blood pressure can drop.","Check swallowing orders before food"]),
+  D("adult","Dementia","","Lasting loss of memory and thinking that gets in the way of daily life.",
+    ["Repeated questions, lost steps","Trouble starting or stopping a task","Upset with noise, crowds or too many words","Skills that last longer when they're familiar"],
+    ["One question or one step at a time, then wait","Show it. Set items out in order.","Use their own things, in their usual place and time","Teach the caregiver the same setup and the same words"],
+    ["Come from the front and say who you are","Don't argue or test their memory","Watch for wandering, hot surfaces and medicine within reach","Sudden new confusion isn't normal dementia. Tell the nurse the same day."]),
+  D("adult","Traumatic brain injury","TBI","Brain damage from a blow or jolt to the head.",
+    ["Poor attention and memory","Acting before thinking","Easily overloaded or angry","Tired after short tasks"],
+    ["Quiet room, short tasks, planned rests","Same routine and same words every time","Written or picture steps and one memory book","Stop while it's still going well"],
+    ["Don't leave someone impulsive alone, even for a minute","If they're getting upset, lower the noise, step back and get help","New headache, vomiting, sleepiness or confusion: get the nurse right away","Know their seizure plan"]),
+  D("adult","Spinal cord injury","SCI","Damage to the cord. The level tells you which muscles still work.",
+    ["C5: bends the elbow","C6: lifts the wrist, which closes the fingers a little (tenodesis grasp)","C7: straightens the elbow","T1 and below: full hand use"],
+    ["Pressure relief on a schedule","Universal cuff, slide board and other equipment for their level","Teaching them to direct their own care","Real tasks with the tenodesis grasp"],
+    ["T6 or above: know the signs of autonomic dysreflexia (see Stop signs)","C6 to C7: ask your OT before stretching the fingers straight with the wrist back. It can ruin the grasp.","Check skin after every new seat, splint or shoe","Test water temperature. They may not feel a burn.","Sit up slowly. Blood pressure can drop."]),
+  D("adult","Multiple sclerosis","MS","The immune system damages nerve coating, so signals slow down.",
+    ["Heavy fatigue","Weak, numb or clumsy hands and legs","Blurred or double vision","Good spells and flare-ups"],
+    ["Hardest task first, while they're fresh","Rest before they're tired, not after","Sit for tasks, and keep things within reach","Cut steps from the routine"],
+    ["Heat makes symptoms worse. Cool room, lukewarm water, fan or cooling vest.","New or suddenly worse symptoms: tell your OT and nurse","Balance is worse at the end of the day"]),
+  D("adult","Hip replacement or hip fracture","THA, ORIF","A new or repaired hip joint.",
+    ["Pain and a stiff, weak leg","Weight-bearing limits","Fear of falling","Trouble reaching their feet"],
+    ["Lower-body dressing with a reacher, sock aid and long shoehorn. Operated leg in first.","Toilet and tub transfers with the right height","Firm chair with arms, hips higher than knees","Small steps to turn, no twisting on the leg"],
+    ["Know which precautions they have, if any (see Precautions)","Follow the weight-bearing order","Calf swelling, redness or warmth: stop and tell the nurse","Sudden shortness of breath or chest pain is an emergency"]),
+  D("adult","Knee replacement","TKA","A new knee joint.",
+    ["Swelling and pain","A knee that won't fully bend or straighten","Trouble with low seats, tubs and stairs"],
+    ["Lower-body dressing, operated leg in first","Raised seat, then lower it as the knee bends more","Tub bench practice","Standing tasks with planned sits"],
+    ["Ask before you put a pillow under the knee. Most surgeons want it straight at rest.","No kneeling until it's cleared","Calf swelling, redness or warmth: stop and tell the nurse"]),
+  D("adult","Rotator cuff repair","RCR","Shoulder tendons sewn back to bone.",
+    ["A sling, often with a pillow","Pain, poor sleep","One-handed for weeks"],
+    ["Operated arm into the sleeve first, out last, hanging loose","One-handed bathing, dressing and meals","Sling on and off, and a good sleep position","Hand, wrist and elbow motion if the protocol says so"],
+    ["No lifting the arm by its own muscles until the surgeon clears it","No reaching behind the back, pushing, pulling or leaning on it","Follow the protocol by date, even if they feel fine","A pop, sudden pain or lost motion: stop and call your OT"]),
+  D("adult","Broken wrist","distal radius fracture","A break in the forearm bone near the thumb side of the wrist.",
+    ["Swollen, stiff fingers","A cast, splint or plate","Fear of using the hand"],
+    ["Fingers, elbow and shoulder moving early, if orders allow","Hand above the heart to bring swelling down","Light use of the hand in daily tasks","One-handed tricks while it heals"],
+    ["No leaning, lifting or strengthening until it's cleared","Numb, blue or very tight in the cast: get medical help now","Pain far worse than expected, with swelling and skin that changes color or temperature: tell your OT that day. It could be complex regional pain syndrome."]),
+  D("adult","Carpal tunnel syndrome","CTS","The median nerve is squeezed at the wrist.",
+    ["Numb or tingling thumb, index and middle fingers","Worse at night","Dropping things"],
+    ["Night splint with the wrist straight (neutral)","Keyboard, phone and tools set so the wrist stays straight","Breaks from tight gripping and vibration","Nerve and tendon glides if they're in the plan"],
+    ["Splint snug, not tight. Check the skin.","Constant numbness, or a thumb that's getting weak or thin: tell your OT"]),
+  D("adult","Arthritis","RA, OA","Joints that are worn (OA) or inflamed by the immune system (RA).",
+    ["Pain and stiffness, often worst in the morning with RA","Weak grip and pinch","Thumb pain with jars and keys"],
+    ["Use the biggest, strongest joint for the job","Built-up handles, wrist loops, jar openers","Push up with an open palm, not a fist or thumb","Rest before they're tired"],
+    ["Hot, swollen joint: no resistance or stretching. Ask your OT what to change.","No long, tight pinching or gripping","Pain is a stop sign, not something to push through"]),
+  D("adult","COPD","","Lungs that don't empty well, so breathing takes work.",
+    ["Short of breath with small tasks","Leaning forward on their arms","Worry that makes the breathing worse"],
+    ["Pursed-lip breathing: in through the nose for 2, out through puckered lips for 4 or more","Breathe out on the hard part of the task","Sit to wash and dress. Keep daily items in one easy spot.","Plan rests into the routine"],
+    ["Stay inside the ordered oxygen limits, and never change the flow yourself without an order","Oxygen tubing is a trip hazard. No flames or smoking near oxygen.","Much more breathless than usual, blue lips or new confusion: stop and get help"]),
+  D("adult","Heart failure","CHF","A heart that can't pump well enough, so fluid builds up.",
+    ["Tired fast","Swollen legs or belly","Short of breath lying flat"],
+    ["Sit for tasks, and spread them through the day","An effort rating they can use at home","Daily weigh-in as part of the morning routine","Fewer trips, with a cart or walker tray"],
+    ["Up 2 to 3 lb in a day or 5 lb in a week: report it the same day","Stay inside ordered heart rate and blood pressure limits","No breath holding","New swelling or trouble breathing: stop and tell the nurse"]),
+  D("adult","Open-heart surgery","CABG","The breastbone was cut and wired, and it has to heal.",
+    ["Sore chest, tired","Afraid to move","Can't push up with the arms"],
+    ["Stand with arms crossed or hugging a pillow, nose over toes","Shirt: arms in first, then over the head with elbows low","Sit to bathe and dress, foot up on the opposite knee","Raised seats so the legs can do the work"],
+    ["Sternal precautions (see Precautions)","Clicking or shifting in the breastbone, drainage or fever: tell the nurse right away","Stay inside ordered heart rate and blood pressure limits"]),
+  D("adult","Diabetes with nerve damage","neuropathy","High blood sugar has hurt the nerves, often in the feet first.",
+    ["Numb or burning feet and hands","Poor balance","Slow-healing skin","Blurry vision"],
+    ["Daily foot check with a long mirror","Meter and medicine routine they can see and handle","Shoes on for every transfer","Bright light and high contrast at home"],
+    ["Test the water with a thermometer or an arm that can feel","Shaky, sweaty, confused or a racing heart may be low blood sugar (see Stop signs)","Any new sore on the foot: tell the nurse today"]),
+  D("adult","After breast cancer surgery","lymphedema risk","The shoulder is tight, and the arm may swell if lymph nodes were removed.",
+    ["Tight shoulder and chest","Heaviness or swelling in the arm","Tired, sometimes foggy"],
+    ["Reach and dressing inside the surgeon's limits","Arm raised above the heart at rest","Planning and pacing","Skin care, and gloves for cooking and gardening"],
+    ["Blood pressure and blood draws on the other arm","No tight sleeves, bands or heavy bags on that side","New swelling or heaviness, or red, warm skin: report it early"]),
+
+  D("kids","Autism","ASD","A developmental disability that affects social communication, with repeated or focused behaviors and interests.",
+    ["Different ways of talking, playing and connecting","Strong interests and routines","Big reactions to sound, touch, food or light"],
+    ["Picture schedule and first-then","Their interests built into the task","Few words, clear and literal","One chain of steps, same order every time"],
+    ["Don't force eye contact or touch","Know the plan if they run","Know the calming plan before you need it","Sensory tools only as the OT's plan says"]),
+  D("kids","ADHD","","Trouble with attention, impulses and sitting still.",
+    ["Starts but doesn't finish","Loses materials","Moves constantly","Rushed handwriting"],
+    ["Short steps with a finish line they can see","Movement breaks before they need them","Checklist and visual timer","Clear desk, one thing out at a time"],
+    ["Set up the room before they come in","Name the rule first, then hand over the tool","Praise the exact thing they did"]),
+  D("kids","Cerebral palsy","CP","A group of conditions that affect movement, balance and posture.",
+    ["Tight, floppy or uncontrolled muscles","One side used less","Tires quickly"],
+    ["Steady trunk and feet first, then hands","Two-handed play that needs the weaker hand","Adapted seating and tools","Splints on the OT's schedule"],
+    ["Move tight muscles slowly. Never force them.","Check skin under splints and braces","Know feeding orders and any seizure plan"]),
+  D("kids","Down syndrome","","An extra chromosome 21. Low muscle tone and loose joints are common.",
+    ["Low tone, loose joints","Short fingers, late pinch","Learns well by watching"],
+    ["Chair that fits, with feet flat","Chunky tools, then smaller ones","Show it, then repeat it","Fasteners and feeding in small steps"],
+    ["The neck can be unstable. No forced neck bending or tumbling unless it's cleared.","Neck pain, head tilt, new weakness, or a change in walking, hand use or bladder: stop and report it right away","Ask about heart limits"]),
+  D("kids","Developmental coordination disorder","DCD","Motor skills well behind age, with no other cause.",
+    ["Clumsy, bumps into things","New motor tasks take many tries","Avoids sports and writing"],
+    ["Practice the real task, not parts of it","Goal, plan, do, check: let them find the fix","Break it into steps and teach the last one first","Typing or fewer copying tasks if the team agrees"],
+    ["Clear the floor. Falls are common.","Watch for giving up. End on a win."]),
+  D("kids","Duchenne muscular dystrophy","DMD","Muscles weaken over time, starting near the hips and shoulders.",
+    ["Uses hands to climb up from the floor","Tires during the day","Arms get heavy later on"],
+    ["Same activities with less effort","Equipment before it's urgent","Arm supports, light tools, typing","Rests planned into the school day"],
+    ["No heavy resistance, and no lowering-weight (eccentric) work","Don't lift under the arms. Weak shoulders slip through.","Stop well before exhaustion. Soreness the next day means it was too much.","Know heart and breathing limits. Report every fall."]),
+  D("kids","Spina bifida","","The spine didn't close fully before birth. Feeling and strength are often lost below that level.",
+    ["Weak or numb legs","Bladder and bowel routines","Trouble with planning and organization"],
+    ["Self-care and bathroom routines step by step","Wheelchair and transfer skills","Checklists for planning","Skin checks they do themselves"],
+    ["Keep everything latex-free: gloves, balloons, bands","Check skin where they can't feel","Headache, vomiting, sleepiness or behavior change can mean a blocked shunt. Get medical help right away."])
+];
 
 const LOOK_LEVELS = [
   ["Independent",C.blue,"Does it all, safely, no device or extra time","06 Independent"],
@@ -471,52 +831,97 @@ const LOOK_LEVELS = [
   ["Total or dependent (Dep)",C.red,"Does less than 25%","02 if the patient gives some effort. 01 if the helper does it all."]
 ];
 const LOOK = [
-  {h:"Help levels and Section GG",hint:"Your clinic may use its own percentages. Any task that takes two helpers scores 01 in Section GG, even if the patient does part of the work.",table:LOOK_LEVELS,
-   cards:[{t:"When the activity didn't happen (Section GG)",li:["07: patient refused","09: not applicable, they didn't do it before this illness or injury either","10: not attempted because of the environment, such as missing equipment","88: not attempted because of a medical condition or safety concern"]}]},
-  {h:"Stop signs",hint:"Read the patient's ordered limits before you start. Those beat any general number.",cards:[
-    {k:"crit",t:"Get emergency help now",li:["Chest pain or pressure","New face droop, arm weakness, slurred speech or sudden confusion","Won't wake up or isn't breathing normally","Trouble breathing that doesn't ease with rest"]},
-    {k:"crit",t:"Autonomic dysreflexia (spinal cord injury at T6 or above)",li:["Pounding headache, sweating or flushing above the injury, blood pressure up 20 to 40 above their usual","Sit them upright. Never lay them flat.","Loosen tight clothing and binders. Check the catheter for kinks.","Call for medical help right away"]},
-    {k:"warn",t:"Stop, then tell the nurse and your OT",li:["Dizziness that doesn't settle after a minute of sitting","Blood pressure drops 20 or more on top, or 10 or more on the bottom, within 3 minutes of standing (orthostatic hypotension)","Vital signs outside the ordered limits","New or much worse pain","New swelling, redness or warmth in the calf","A fall, even without an injury"]}
-  ]},
-  {h:"Movement precautions",hint:"Surgeons differ on limits and how long they last. Read the order.",cards:[
+  {id:"move",tab:"Transfers",h:"Transfers and safety",hint:"Reminders, not training. If you haven't been checked off on a transfer, get someone who has.",
+   check:["Read today's orders: weight bearing, precautions, vitals limits","Ask how they feel and when they last stood up","Clear the floor, tubes and lines","Nonslip shoes or socks on","Gait belt on, snug, over clothing (check first if they have a wound, tube or ostomy there)","Both brakes locked, footrests out of the way","Both seats close together, and feet flat on the floor","Tell them the plan and the count"],
+   cards:[
+    {k:"warn",t:"Get a lift or another person when",li:["They can't stand on at least one leg","You'd be lifting more than about 35 lb of their weight","They can't follow directions, or might grab or fight","They need more help than last time","Your gut says no"]},
+    {k:"crit",t:"If they start to fall",li:["Don't try to hold them up","Feet wide, pull them close with the belt","Lower them to the nearest seat, bed or floor, and protect the head","Don't move them until a nurse has checked them","Report every fall"]},
+    {t:"Bed or chair to wheelchair",ol:["Wheelchair beside them at a slight angle, on the stronger side if you can","Sit at the edge a minute. Ask about dizziness.","They scoot forward, feet flat, stronger foot slightly back","They hold you or the armrest, never your neck","Bend your knees, keep your back straight, hold the belt","Count to three, stand together, pause","Turn with small steps until the chair touches their legs","They reach for the armrest and sit slowly"]},
+    {t:"Lying to sitting",ol:["Bend the knees and roll to the side as one unit","Slide the feet off the edge","Push up through the elbow and hand as the legs drop. With sternal precautions, they use their legs and trunk, not their arms.","Sit a minute before you stand"]},
+    {t:"Toilet",ol:["Walk or wheel close, then back up until both legs touch","Reach for the bar or armrest, one hand at a time","You hold the belt while they manage clothes","Stay within reach unless the plan says they can be alone"]},
+    {t:"Tub with a bench",ol:["Dry feet, dry floor","Sit on the outside end of the bench","Slide back, then lift one leg over at a time","Test the water before it touches them","Dry off and dress as much as possible while seated"]},
+    {t:"Slide board",ol:["Armrest off, seats close to the same height, brakes on","Lean away and place the board well under the thigh","Cloth between the board and bare skin","Small scoots, head moving opposite the hips","Fingers on top of the board, never under it"]},
+    {t:"Weaker arm after a stroke",li:["Never pull on it or lift under the armpit","Support it on a pillow or tray in sitting","Make sure the hand isn't caught in the wheel or under a leg"]},
+    {t:"Before you walk away",li:["Call light and phone in reach","Brakes on, footrests down, alarm on if they have one","Water, glasses and walker where they can get them","Tell the nurse about anything new"]}
+   ]},
+  {id:"dx",tab:"Diagnoses",h:"Common diagnoses",hint:"What you may see, what to work on and what to watch. Everyone is different, so the evaluation and the orders come first.",dx:true},
+  {id:"rom",tab:"Joint angles",h:"Measure a joint angle",hint:"Pick a joint to see how the goniometer lines up. Type your numbers and it writes the line for your note.",rom:true},
+  {id:"equip",tab:"Equipment",h:"Adaptive equipment",hint:"Start with what's hard for them. Try it before they buy it, and check with your OT before you recommend it.",equip:true},
+  {id:"prec",tab:"Precautions",h:"Movement precautions",hint:"Surgeons differ on limits and how long they last. Read the order.",cards:[
     {t:"Posterior hip",li:["Don't bend the hip past 90°","Don't cross the legs or bring the leg past the midline","Don't turn the leg inward","Reacher, sock aid, long shoehorn and a raised toilet seat help"]},
     {t:"Anterior hip",li:["Don't extend the hip behind the body","Don't turn the leg outward","Usually fewer rules than posterior. Some surgeons give none."]},
     {t:"Spine (BLT)",li:["No bending","No lifting more than 5 to 10 lb, or the surgeon's number","No twisting","Log roll in and out of bed. Bring the foot up to the opposite knee to dress."]},
-    {t:"Sternal",li:["No pushing or pulling through the arms, including to stand up","No lifting more than about 5 to 10 lb","No raising both arms above shoulder height, no reaching behind the back","Hug a pillow to cough. Some hospitals use looser rules, so check."]},
+    {t:"Sternal",li:["No body weight through the arms, including to stand up","No lifting, pushing or pulling over 10 lb with both arms, or 5 lb with one","No reaching behind the back. Elbows stay below the shoulders unless both arms go up together in front.","Hug a pillow to cough. Hospitals differ, so check theirs."]},
     {t:"Weight bearing",li:["NWB: none, foot off the floor","TTWB: toes touch for balance only","PWB: part of body weight, in the amount ordered","WBAT: as much as they can tolerate","FWB: full weight"]}
   ]},
-  {h:"What's yours and what's the OT's",hint:"From AOTA's 2020 supervision guidelines. State law decides, so read your state's practice act.",cards:[
+  {id:"stop",tab:"Stop signs",h:"Stop signs",hint:"Read the patient's ordered limits before you start. Those beat any general number.",cards:[
+    {k:"crit",t:"Get emergency help now",li:["Chest pain or pressure","New face droop, arm weakness, slurred speech or sudden confusion","Won't wake up or isn't breathing normally","Trouble breathing that doesn't ease with rest"]},
+    {k:"crit",t:"Autonomic dysreflexia (spinal cord injury at T6 or above)",li:["Pounding headache, sweating or flushing above the injury, top blood pressure number up 20 to 40 above their usual","Sit them upright. Never lay them flat.","Loosen tight clothing and binders. Check the catheter for kinks.","Call for medical help right away"]},
+    {k:"crit",t:"Low blood sugar",li:["Shaky, sweaty, irritable, confused, racing heart. Below 70 mg/dL counts as low.","Stop and get the nurse","If they're awake and can swallow safely, follow your facility's plan. The usual one is 15 g of fast sugar, then check again in 15 minutes.","Never give food or drink to someone who's drowsy"]},
+    {k:"warn",t:"Stop, then tell the nurse and your OT",li:["Dizziness that doesn't settle after a minute of sitting","Blood pressure drops 20 or more on top, or 10 or more on the bottom, within 3 minutes of standing (orthostatic hypotension)","Vital signs outside the ordered limits","New or much worse pain","New swelling, redness or warmth in the calf","A fall, even without an injury"]}
+  ]},
+  {id:"gg",tab:"Help levels",h:"Help levels and Section GG",hint:"Your clinic may use its own percentages. Any task that takes two helpers scores 01 in Section GG, even if the patient does part of the work.",table:LOOK_LEVELS,
+   cards:[{t:"When the activity didn't happen (Section GG)",li:["07: patient refused","09: not applicable, they didn't do it before this illness or injury either","10: not attempted because of the environment, such as missing equipment","88: not attempted because of a medical condition or safety concern"]}]},
+  {id:"role",tab:"OTA and OT roles",h:"What's yours and what's the OT's",hint:"From AOTA's 2020 supervision guidelines. State law decides, so read your state's practice act.",cards:[
     {t:"You can",li:["Treat under your OT's supervision","Pick and adjust activities within the plan and your skills, in collaboration with your OT","Do assessments the OT delegates once you've shown you can, and report the results","Record how the client responds","Give input on the plan and goals","Train and directly supervise an aide"]},
     {t:"Only the OT",li:["Direct the evaluation and interpret the results","Take overall responsibility for the plan","Decide to continue, change or stop services, including discharge","Choose outcome measures and interpret them"]},
     {t:"Call your OT when",li:["The client needs more help than last time, or stops making progress","A goal is met or no longer fits","There's a new diagnosis, order, fall or hospital stay","You're asked to do something you haven't been checked off on"]},
     {t:"Before you hand a task to an aide",li:["The result is predictable","The client and setting are stable","The client has done it before","The steps are routine and need no judgment"]}
   ]},
-  {h:"Short forms",hint:"Use your facility's approved list, and spell each one out the first time.",abbr:[["ADL","activities of daily living"],["IADL","instrumental ADL, such as cooking or money"],["AE","adaptive equipment"],["AROM","active range of motion"],["AAROM","active-assisted range of motion"],["PROM","passive range of motion"],["BUE","both upper extremities"],["RUE / LUE","right / left upper extremity"],["UB / LB","upper body / lower body"],["EOB","edge of bed"],["HOB","head of bed"],["FMC / GMC","fine / gross motor coordination"],["RW","rolling walker"],["w/c","wheelchair"],["BSC","bedside commode"],["STG / LTG","short- / long-term goal"],["POC","plan of care"],["PLOF","prior level of function"],["HEP","home exercise program"],["WFL","within functional limits"],["WNL","within normal limits"],["THA / TKA","total hip / knee arthroplasty"],["CVA","stroke"],["TBI","traumatic brain injury"],["SOB","shortness of breath"],["IEP","individualized education program"],["VMI","visual-motor integration"]]}
+  {id:"abbr",tab:"Short forms",h:"Short forms",hint:"Use your facility's approved list, and spell each one out the first time.",abbr:[["ADL","activities of daily living"],["IADL","instrumental ADL, such as cooking or money"],["AE","adaptive equipment"],["AROM","active range of motion"],["AAROM","active-assisted range of motion"],["PROM","passive range of motion"],["BUE","both upper extremities"],["RUE / LUE","right / left upper extremity"],["UB / LB","upper body / lower body"],["EOB","edge of bed"],["HOB","head of bed"],["FMC / GMC","fine / gross motor coordination"],["RW","rolling walker"],["w/c","wheelchair"],["BSC","bedside commode"],["STG / LTG","short- / long-term goal"],["POC","plan of care"],["PLOF","prior level of function"],["HEP","home exercise program"],["WFL","within functional limits"],["WNL","within normal limits"],["THA / TKA","total hip / knee arthroplasty"],["CVA","stroke"],["TBI","traumatic brain injury"],["SOB","shortness of breath"],["IEP","individualized education program"],["VMI","visual-motor integration"]]}
 ];
 const SOURCES = [
   ["AOTA: Maximizing your clinical documentation","https://aota.org/-/media/corporate/files/practice/practice-essentials/quality/maximizing-your-clinical-documentation.pdf"],
   ["AOTA: Guidelines for supervision, roles and responsibilities (2020)","https://www.oregon.gov/otlb/Documents/AOTA%20Supervision%20Guidelines%20-%202020.pdf"],
+  ["NBCOT: Renewal","https://www.nbcot.org/certification/renew"],
   ["CMS: Claims Processing Manual, chapter 5","https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf"],
   ["CMS: Section GG coding decision tree","https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/IRF-Quality-Reporting/Downloads/GG-Self-Care-and-Mobility-Activities-Decision-Tree.pdf"],
+  ["Joint ranges: federal rating chart, 38 CFR 4.71","https://www.law.cornell.edu/cfr/text/38/4.71"],
+  ["Finger ranges: 38 CFR 4.71a","https://www.law.cornell.edu/cfr/text/38/4.71a"],
+  ["Wrist and finger goniometer method (CDC archive)","https://stacks.cdc.gov/view/cdc/186334"],
+  ["MedlinePlus: Moving a patient from bed to a wheelchair","https://medlineplus.gov/ency/patientinstructions/000428.htm"],
+  ["CDC and NIOSH: Safe patient handling testimony (35 lb limit)","https://archive.cdc.gov/www_cdc_gov/washington/testimony/2010/t20100511.htm"],
+  ["MedlinePlus: Bathroom safety for adults","https://medlineplus.gov/ency/patientinstructions/000021.htm"],
+  ["AAFP: Fitting canes and walkers","https://www.aafp.org/pubs/afp/issues/2011/0815/p405.html"],
+  ["UW Medicine: Daily activities with sternal precautions","https://healthonline.washington.edu/node/11528"],
   ["UW Medicine: Daily activities after spinal surgery","https://healthonline.washington.edu/sites/default/files/record_pdfs/Activities-Daily-Living-Spinal-Injury-Surgery-8-23_a11y.pdf"],
+  ["UW Medicine: Protecting your joints","https://healthonline.washington.edu/sites/default/files/record_pdfs/Protecting-Your-Joints.pdf"],
   ["Brigham and Women's: Total hip replacement protocol","https://www.brighamandwomens.org/assets/BWH/patients-and-families/rehabilitation-services/pdfs/tha-protocol.pdf"],
-  ["Open Exam Prep: Clinical precautions for the COTA exam","https://open-exam-prep.com/study-guides/nbcot-cota/ch14-safety-infection-control/clinical-precautions-emergency-protocols"]
+  ["CDC STEADI: Measuring orthostatic blood pressure","https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-MeasuringBP-508.pdf"],
+  ["MSKTC: Autonomic dysreflexia","https://msktc.org/sci/factsheets/autonomic-dysreflexia"],
+  ["CDC: Treating low blood sugar","https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html"],
+  ["Parkinson's Foundation: Freezing","https://www.parkinson.org/library/fact-sheets/freezing"],
+  ["StrokEngine: Shoulder pain after stroke","https://strokengine.ca/en/consequences/shoulder-pain/"],
+  ["Alzheimer's Association: Communication","https://www.alz.org/help-support/caregiving/daily-care/communications"],
+  ["MedlinePlus: Pursed-lip breathing","https://medlineplus.gov/ency/patientinstructions/000053.htm"],
+  ["MedlinePlus: Heart failure home monitoring","https://medlineplus.gov/ency/patientinstructions/000113.htm"],
+  ["National Cancer Institute: Lymphedema","https://www.cancer.gov/about-cancer/treatment/side-effects/lymphedema/lymphedema-pdq"],
+  ["AAP: Neck instability in Down syndrome","https://www.healthychildren.org/English/health-issues/conditions/developmental-disabilities/Pages/Atlantoaxial-Instability-in-Children-with-Down-Syndrome.aspx"],
+  ["Spina Bifida Association: Latex","https://www.spinabifidaassociation.org/blog/latex-and-latex-allergy-in-spina-bifida-guideline/"]
 ];
 const STARTERS = {
   adult:["Someone needs more help than last week. Should the plan change?","Can you watch me do a tub transfer?","Which of my notes would you change, and how?","Is this goal still the right one?"],
   kids:["A student isn't making progress. Should we change the approach?","Can you watch me run a handwriting group?","Which of my notes would you change, and how?","How should I share progress with parents?"]
 };
 const SKILLS = {
-  adult:[["a-transfers","Toilet and tub transfers"],["a-lifts","Lifts and two-person transfers"],["a-hemi","One-handed dressing"],["a-equip","Adaptive equipment training"],["a-prec","Hip, spine and sternal precautions"],["a-vitals","Taking vitals and reading limits"],["a-wc","Wheelchair positioning"],["a-splint","Splint checks and wear schedules"],["a-cog","Cognitive screens the OT delegates"],["a-care","Caregiver training"],["a-pams","Heat, cold and e-stim (check state rules)"],["a-data","Progress data for the OT's report"]],
+  adult:[["a-transfers","Toilet and tub transfers"],["a-lifts","Lifts and two-person transfers"],["a-hemi","One-handed dressing"],["a-equip","Adaptive equipment training"],["a-prec","Hip, spine and sternal precautions"],["a-gonio","Measuring joint angles"],["a-vitals","Taking vitals and reading limits"],["a-wc","Wheelchair positioning"],["a-splint","Splint checks and wear schedules"],["a-cog","Cognitive screens the OT delegates"],["a-care","Caregiver training"],["a-pams","Heat, cold and e-stim (check state rules)"],["a-data","Progress data for the OT's report"]],
   kids:[["k-write","Handwriting programs"],["k-sensory","Sensory strategies in the plan"],["k-feed","Feeding and mealtime support"],["k-seat","Classroom seating and positioning"],["k-behav","Behavior support in session"],["k-group","Running a small group"],["k-iep","Data for IEP goals"],["k-talk","Talking with teachers and parents"],["k-trans","Transitions and visual schedules"]]
 };
+/* Renewals */
+const CREDS = [
+  {id:"r-nbcot",name:"NBCOT certification (COTA)",years:3,need:36,hint:"NBCOT asks for 36 units every 3 years. Renewal runs January to March, and there's a late fee after March 31 of your renewal year. Your exact date is in your MyNBCOT account."},
+  {id:"r-state",name:"State license",years:2,need:"",hint:"This is separate from NBCOT. Credits and dates differ by state, so get both from your state board."},
+  {id:"r-cpr",name:"CPR card",years:2,need:"",hint:"Use the date on your card."}
+];
 
 /* ---------- state ---------- */
-const TABS = ["note","ideas","minutes","lookup","checkin"];
-let S = {tab:"note",pop:"adult",started:false,n:blank(),area:"",small:false,pick:"",
-  m:{hours:"8",target:"85",pts:"9",done:"150"},rows:[{c:"97535",m:"25"},{c:"97530",m:"13"}],look:"",dq:"",dw:""};
-try { const p = JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (p.pop==="kids") S.pop="kids"; if (p.hours) S.m.hours=p.hours; if (p.target) S.m.target=p.target; } catch(e){}
-function savePrefs(){ try { localStorage.setItem("gradeup:prefs",JSON.stringify({pop:S.pop,hours:S.m.hours,target:S.m.target})); } catch(e){} }
+const TABS = ["note","ideas","lookup","minutes","checkin"];
+const ROUTES = {note:["note","write","note"],goal:["note","write","goal"],checkin:["checkin","file","checkin"],renew:["checkin","file","renew"]};
+let S = {tab:"note",write:"note",file:"checkin",pop:"adult",started:false,n:blank(),gStarted:false,g:gBlank(),goal:"",small:false,pick:"",
+  m:{hours:"8",target:"85",pts:"9",done:"150"},rows:[{c:"97535",m:"25"},{c:"97530",m:"13"}],look:"",topic:"move",need:"",ready:[],
+  joint:"shf",rom:{side:"R",how:"AROM",finger:"index",start:"",end:"",last:""},edit:"",credit:{for:["r-nbcot","r-state"],date:""},dq:"",dw:""};
+try { const p = JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (p.pop==="kids") S.pop="kids"; if (p.hours) S.m.hours=p.hours; if (p.target) S.m.target=p.target; if (LOOK.some(g=>g.id===p.topic)) S.topic=p.topic; } catch(e){}
+function savePrefs(){ try { localStorage.setItem("gradeup:prefs",JSON.stringify({pop:S.pop,hours:S.m.hours,target:S.m.target,topic:S.topic})); } catch(e){} }
 
 /* ---------- note logic ---------- */
 function taskText(n,pop,ab){ if (tidy(n.own)) return tidy(n.own); const t=[...TASKS.adult,...TASKS.kids].find(x=>x.id===n.task); return t ? (ab?t.a:t.t) : ""; }
@@ -557,7 +962,7 @@ function noteChecks(n){
     [Object.keys(n.plan).some(k=>k!=="keep"),"Gives a specific next step","Name one specific next step"]
   ];
 }
-const PHI = [/\b(dob|mrn|ssn)\b/i,/\b(room|rm)\.?\s*#?\s*\d+/i,/\b(mr|mrs|ms|miss)\.?\s+[A-Z][a-z]+/,/\b\d{1,2}[\/-]\d{1,2}[\/-](19|20)?\d{2}\b/];
+const PHI = [/\b(dob|mrn|ssn)\b/i,/\b(room|rm)\.?\s*#\s*\d+|\b(room|rm)\.?\s+\d{2,4}\b(?!\s*(min|times|x\b|ft|feet|sec))/i,/\b([Mm]rs?|[Mm]s|[Mm]iss)\.?\s+[A-Z][a-z]+/,/\b(Pt|Patient|Resident|Client|Student|[Nn]amed)\s+[A-Z][a-z]{2,}/,/\b\d{1,2}[\/-]\d{1,2}[\/-](19|20)?\d{2}\b/];
 const hasPHI = t => PHI.some(r=>r.test(t));
 const WEAK = [
   [/tolerated\b.{0,20}\bwell/i,"“Tolerated well” can't be measured. Give minutes, rests or an effort rating."],
@@ -580,16 +985,16 @@ function noteNudges(n){
 
 /* ---------- note view ---------- */
 function touch(){ S.started = true; preview(); }
-function pickChips(prefix,opts,isOn,toggle,cls){
+function pickChips(prefix,opts,isOn,toggle,cls,after=touch){
   const box = el("div",{class:cls||"chips",role:"group"});
   opts.forEach(o=>{
-    const b = el("button",{type:"button",class:o.c?"rung":"chip",id:`${prefix}-${o.id}`,"aria-pressed":String(isOn(o.id)),p:o.c,onclick(){ toggle(o.id); [...box.children].forEach((k,i)=>k.setAttribute("aria-pressed",String(isOn(opts[i].id)))); touch(); }},o.s||o.l);
+    const b = el("button",{type:"button",class:o.c?"rung":"chip",id:`${prefix}-${o.id}`,"aria-pressed":String(isOn(o.id)),p:o.c,onclick(){ toggle(o.id); [...box.children].forEach((k,i)=>k.setAttribute("aria-pressed",String(isOn(opts[i].id)))); after(); }},o.s||o.l);
     box.append(b);
   });
   return box;
 }
-function field(id,label,ph,get,set,max){
-  const i = el("input",{class:"text",id,placeholder:ph,maxlength:max||160,oninput(){ set(i.value); touch(); }}); i.value = get();
+function field(id,label,ph,get,set,max,after=touch){
+  const i = el("input",{class:"text",id,placeholder:ph,maxlength:max||160,oninput(){ set(i.value); after(); }}); i.value = get();
   return el("div",{},el("label",{class:"lab",for:id},label),i);
 }
 function detailGroup(key,list){
@@ -610,7 +1015,8 @@ function renderForm(){
     q("What were they doing?",pickChips("task",TASKS[S.pop],...one("task")),
       field("n-own","Something else","Type a task",()=>n.own,v=>{n.own=v;}),
       sub("Where or how",pickChips("pos",POS[S.pop],...one("pos"))),
-      field("n-goal","Goal from the OT's plan",S.pop==="kids"?"Write first name legibly in 4 of 5 trials":"LB dressing with Mod I using equipment",()=>n.goal,v=>{n.goal=v;},220)),
+      field("n-goal","Goal from the OT's plan",S.pop==="kids"?"Write first name legibly in 4 of 5 trials":"LB dressing with Mod I using equipment",()=>n.goal,v=>{n.goal=v;},220),
+      el("div",{},el("button",{type:"button",class:"btn quiet",onclick(){ if (n.task||tidy(n.own)){ S.g.task=n.task; S.g.own=n.own; S.g.pos=n.pos; S.gStarted=true; renderGoal(); previewGoal(); } go("goal"); }},"Help me word a goal"))),
     q("How much help did they need?",sub("Today",pickChips("level",LEVELS,...one("level"),"ladder")),sub("Last session",pickChips("last",LEVELS,...one("last"),"ladder")),
       sub("Cues you gave",pickChips("cue",CUES.map(c=>({id:c,l:cap(c)})),...many("cues"))),sub("For how much of the task",pickChips("amt",CUEAMT,...one("amt"))),
       field("n-measure","A number, if you have one",S.pop==="kids"?"8 of 10 letters on the line":"12 minutes standing, 4 of 5 buttons",()=>n.measure,v=>{n.measure=v;})),
@@ -625,28 +1031,91 @@ const tick = ok => { const s=document.createElementNS("http://www.w3.org/2000/sv
   const c=document.createElementNS(s.namespaceURI,"circle"); c.setAttribute("cx",10); c.setAttribute("cy",10); c.setAttribute("r",8.5); c.setAttribute("fill",ok?"var(--good)":"none"); c.setAttribute("stroke",ok?"var(--good)":"var(--muted)"); c.setAttribute("stroke-width",1.6); s.append(c);
   if (ok){ const p=document.createElementNS(s.namespaceURI,"path"); p.setAttribute("d","M5.8 10.4l2.8 2.8 5.6-6"); p.setAttribute("fill","none"); p.setAttribute("stroke","var(--surface)"); p.setAttribute("stroke-width",2.2); p.setAttribute("stroke-linecap","round"); p.setAttribute("stroke-linejoin","round"); s.append(p); } return s; };
 function preview(){
-  const n = S.started ? S.n : EXAMPLE, b = buildNote(n,S.pop), ck = noteChecks(n), done = ck.filter(c=>c[0]).length;
+  const n = S.started ? S.n : EXAMPLE, b = buildNote(n,S.pop), ck = noteChecks(n);
   $("soap").replaceChildren(...["S","O","A","P"].flatMap(k=>[el("dt",{},k),el("dd",{class:b[k]?"":"none"},b[k]||(k==="S"?"Optional":"Nothing yet"))]));
   $("checks").replaceChildren(...ck.map(([ok,y,no])=>el("li",{class:ok?"ok":""},tick(ok),el("span",{},ok?y:no))));
   const nd = S.started ? noteNudges(n) : [];
   const box=$("nudges"), html=nd.map(x=>x.join("|")).join("\n");
   if (box.dataset.k!==html){ box.dataset.k=html; box.replaceChildren(...nd.map(([k,m])=>el("div",{class:"nudge "+k},m))); }
   $("ex-badge").hidden = $("ex-hint").hidden = S.started; $("note-actions").hidden = !S.started;
-  $("peek-text").textContent = S.started ? `${done} of 5 checks met` : "See a finished example";
+  setPeek();
 }
 function noteText(){ const b=buildNote(S.n,S.pop); return ["S","O","A","P"].filter(k=>b[k]).map(k=>`${k}: ${b[k]}`).join("\n"); }
 
+/* ---------- goal writer ---------- */
+function touchGoal(){ S.gStarted = true; previewGoal(); }
+function buildGoal(g,pop,who){
+  const ab = who==="Pt"?0:1, task = taskText(g,pop,!ab), pos=[...POS.adult,...POS.kids].find(p=>p.id===g.pos), all=(m)=>[...m.adult,...m.kids];
+  const by = tidy(g.byOwn) ? cap(tidy(g.byOwn)) : (all(BY).find(x=>x.id===g.by)||{}).t, meas = tidy(g.measOwn) || (all(MEAS).find(x=>x.id===g.meas)||{}).t;
+  const lvl = g.to ? LV[g.to].as[ab] : "", cue = (GCUES.find(c=>c.id===g.cues)||{}).t, why = tidy(g.whyOwn) || g.why;
+  if (!(task||lvl||cue||meas||by||why||tidy(g.using))) return "";
+  let help = lvl;
+  if (cue) help = !lvl ? "with "+cue : lvl.startsWith("with ") ? `${lvl} and ${cue}` : `${lvl} with ${cue}`;
+  const main = `${by?by+", ":""}${by?who.replace(/^(?!Pt)./,c=>c.toLowerCase()):who} will complete ${task||"the task"}${pos?" "+pos.t:""}${help?" "+help:""}`;
+  return `${g.type}: ${main}${tidy(g.using)?`, using ${tidy(g.using)}`:""}${meas?`, ${meas}`:""}${why?`, in order to ${why}`:""}.${g.now?` Current level: ${LV[g.now].s}.`:""}`;
+}
+function goalChecks(g){
+  return [
+    [!!(g.task||tidy(g.own)),"Names a daily task","Pick the daily task"],
+    [!!g.to,"Says how much help","Pick the help level you're aiming for"],
+    [!!(g.meas||tidy(g.measOwn)),"Can be measured","Add a number you can count"],
+    [!!(g.by||tidy(g.byOwn)),"Has a date","Say when"],
+    [!!(g.why||tidy(g.whyOwn)),"Says why it matters to them","Say why it matters to them"]
+  ];
+}
+function goalNudges(g){
+  const out=[], free=[g.own,g.using,g.measOwn,g.byOwn,g.whyOwn].join(" | ");
+  if (hasPHI(free)) out.push(["stop","Something here could identify a patient. Take out names, room numbers and dates."]);
+  if (g.to && g.now && LV[g.to].r<=LV[g.now].r) out.push(["","This isn't a step up from today. Aim higher, or ask your OT if it's a maintenance goal."]);
+  if (g.to && g.now && LV[g.to].r-LV[g.now].r>=3 && ["w1","w2"].includes(g.by) && !tidy(g.byOwn)) out.push(["","That's a jump of three or more levels in two weeks or less. Ask your OT if it's realistic."]);
+  if (["I","MI","SU"].includes(g.to) && g.cues && g.cues!=="none") out.push(["",`${LV[g.to].s==="Ind"?"Independent":LV[g.to].s} means no cues during the task. Drop the cues or pick supervision.`]);
+  if (/\b(strength|rom|range of motion|endurance|balance|tone|grip|coordination)\b/i.test(g.own)) out.push(["","That's a body skill. Name the daily task it will help with."]);
+  return out;
+}
+function renderGoal(){
+  const g=S.g, one=k=>[id=>g[k]===id,id=>{g[k]=g[k]===id?"":id;}];
+  const q=(t,...k)=>el("fieldset",{class:"q"},el("legend",{},t),...k), sub=(l,...k)=>el("div",{class:"sub"},el("span",{class:"lab",style:"margin:0"},l),...k);
+  const P=(pre,opts,k,cls)=>pickChips(pre,opts,...one(k),cls,touchGoal), F=(id,l,ph,k,max)=>field(id,l,ph,()=>g[k],v=>{g[k]=v;},max,touchGoal);
+  $("goal-form").replaceChildren(
+    q("What will they do?",P("gt",TASKS[S.pop],"task"),F("g-own","Something else","Type a daily task","own"),sub("Where or how",P("gp",POS[S.pop],"pos"))),
+    q("How much help?",sub("Now",P("gn",LEVELS,"now","ladder")),sub("The goal",P("go",LEVELS.filter(l=>l.id!=="Dep"),"to","ladder")),sub("Cues allowed",P("gc",GCUES,"cues")),
+      F("g-using","Equipment or technique",S.pop==="kids"?"a slant board":"a reacher and sock aid","using")),
+    q("How will you know?",P("gm",MEAS[S.pop],"meas"),F("g-meas","Your own measure","standing for 8 minutes","measOwn")),
+    q("By when?",P("gb",BY[S.pop],"by"),F("g-by","Another time frame","within 10 visits","byOwn")),
+    q("Why does it matter to them?",P("gw",WHY[S.pop].map(t=>({id:t,l:cap(t)})),"why"),F("g-why","In their words","get back to cooking on Sundays","whyOwn")),
+    q("Short-term or long-term?",P("gy",[O("STG","Short-term (STG)"),O("LTG","Long-term (LTG)")],"type"))
+  );
+}
+function previewGoal(){
+  const g=S.gStarted?S.g:G_EXAMPLE, ck=goalChecks(g), t=buildGoal(g,S.pop,S.n.who);
+  $("goal-text").textContent=t||"Tap an answer to start your goal."; $("goal-text").classList.toggle("none",!t);
+  $("goal-checks").replaceChildren(...ck.map(([ok,y,no])=>el("li",{class:ok?"ok":""},tick(ok),el("span",{},ok?y:no))));
+  $("goal-nudges").replaceChildren(...(S.gStarted?goalNudges(g):[]).map(([k,m])=>el("div",{class:"nudge "+k},m)));
+  $("goal-badge").hidden=$("goal-hint").hidden=S.gStarted; $("goal-actions").hidden=!S.gStarted;
+  setPeek();
+}
+/* The bar at the bottom of a phone screen: progress, plus a jump to the sheet */
+const seen={note:false,goal:false};
+function setPeek(){
+  const goal=S.write==="goal", on=goal?S.gStarted:S.started, ck=goal?goalChecks(S.g):noteChecks(S.n);
+  $("peek-text").textContent = on ? `${ck.filter(c=>c[0]).length} of 5 checks met` : "See a finished example";
+  $("peek-btn").textContent = goal?"See goal":"See note"; $("peek").hidden=seen[S.write];
+}
+
 /* ---------- ideas ---------- */
 function renderIdeas(){
-  $("idea-areas").replaceChildren(...["",...AREAS[S.pop]].map((a,i)=>el("button",{type:"button",class:"chip",id:"area-"+i,"aria-pressed":String(S.area===a),onclick(){ S.area=a; S.pick=""; renderIdeas(); $("area-"+i).focus(); }},a||"All")));
+  const goals=GOALS[S.pop]; if (!goals.some(g=>g[0]===S.goal)) S.goal=goals[0][0];
+  $("idea-goals").replaceChildren(...goals.map(([id,,l])=>el("button",{type:"button",class:"chip",id:"goal-"+id,"aria-pressed":String(!S.pick&&S.goal===id),onclick(){ S.goal=id; S.pick=""; renderIdeas(); $("goal-"+id).focus(); }},l)));
   $("idea-bed").setAttribute("aria-pressed",String(S.small)); $("idea-pick").setAttribute("aria-pressed",String(!!S.pick));
-  let list = IDEAS.filter(x=>x.pop===S.pop&&(!S.area||x.area===S.area)&&(!S.small||x.small));
-  if (S.pick) list = IDEAS.filter(x=>x.t===S.pick);
-  $("idea-list").replaceChildren(...(list.length?list:[null]).map(x=>!x?el("p",{class:"idea hint"},"Nothing here fits a small space. Turn that filter off or choose another area."):
-    el("article",{class:"idea"},el("div",{},el("h3",{},x.t),el("p",{class:"need"},x.need)),
+  const fit=x=>x.pop===S.pop&&x.g.includes(S.goal)&&(!S.small||x.small);
+  let list=IDEAS.filter(fit).sort((a,b)=>a.g.indexOf(S.goal)-b.g.indexOf(S.goal)); if (S.pick) list=IDEAS.filter(x=>x.t===S.pick);
+  const name=goals.find(g=>g[0]===S.goal)[1];
+  $("idea-list").replaceChildren(el("h3",{class:"goal-h"},S.pick?"Try this one":name),...(list.length?list:[null]).map(x=>!x?el("p",{class:"idea hint"},"Nothing here fits a small space. Turn that filter off or choose another goal."):
+    el("article",{class:"idea"},el("div",{},el("h4",{},x.t),el("p",{class:"need"},x.need)),
       el("div",{class:"grade"},el("div",{p:C.green},el("b",{},"Make it easier"),x.down),el("div",{p:C.red},el("b",{},"Make it harder"),x.up)),
       el("p",{class:"watch"},el("b",{},"Watch for"),x.watch),
-      el("div",{},el("button",{type:"button",class:"btn quiet",onclick(){ S.n.task=x.task; S.n.own=""; S.started=true; renderForm(); preview(); go("note"); toast("Task added to your note"); }},"Use in a note")))));
+      el("div",{class:"row"},el("button",{type:"button",class:"btn quiet",onclick(){ S.n.task=x.task; S.n.own=""; S.started=true; renderForm(); preview(); go("note"); toast("Task added to your note"); }},"Use in a note"),
+        el("button",{type:"button",class:"btn quiet",onclick(){ S.g.task=x.task; S.g.own=""; S.gStarted=true; renderGoal(); previewGoal(); go("goal"); toast("Task added to your goal"); }},"Write a goal")))));
 }
 
 /* ---------- minutes ---------- */
@@ -694,22 +1163,105 @@ function renderUnits(){
     r.tie?el("p",{class:"nudge"},"Two codes tie for the last unit. Medicare lets you choose either one."):null);
 }
 
-/* ---------- look up ---------- */
-function renderLook(){
-  const q=S.look.trim().toLowerCase(), hit=t=>!q||t.toLowerCase().includes(q); let n=0;
-  const groups=LOOK.map(g=>{
-    const all=q&&g.h.toLowerCase().includes(q), kids=[];
-    if (g.table){ const rows=g.table.filter(r=>all||hit(r[0]+" "+r[2]+" "+r[3])); if (rows.length){ n+=rows.length; kids.push(el("div",{class:"scroll"},el("table",{class:"tbl"},el("thead",{},el("tr",{},el("th",{},"Level"),el("th",{},"What the patient does"),el("th",{},"Section GG score"))),el("tbody",{},...rows.map(r=>el("tr",{},el("td",{},el("span",{class:"sw",p:r[1]}),el("b",{},r[0])),el("td",{},r[2]),el("td",{},r[3]))))))); } }
-    if (g.cards){ const cs=g.cards.filter(c=>all||hit(c.t+" "+c.li.join(" "))); if (cs.length){ n+=cs.length; kids.push(el("div",{class:"cards",style:kids.length?"margin-top:16px":null},...cs.map(c=>el("div",{class:"card "+(c.k||"")},el("h4",{},c.t),el("ul",{},...c.li.map(t=>el("li",{},t))))))); } }
-    if (g.abbr){ const as=g.abbr.filter(a=>all||hit(a.join(" "))); if (as.length){ n+=as.length; kids.push(el("dl",{class:"abbr"},...as.map(a=>el("div",{},el("dt",{},a[0]),el("dd",{},a[1]))))); } }
-    return kids.length?el("section",{class:"group"},el("h3",{},g.h),el("p",{class:"hint"},g.hint),...kids):null;
-  }).filter(Boolean);
-  if (!q) groups.push(el("section",{class:"group"},el("h3",{},"Where this comes from"),el("p",{class:"hint"},"Checked December 2026. Rules change, so go to the source when it counts."),el("ul",{class:"list"},...SOURCES.map(([t,u])=>el("li",{style:"padding:5px 0"},el("a",{href:u,target:"_blank",rel:"noopener"},t))))));
-  $("look-out").replaceChildren(...groups);
-  $("look-none").hidden=!!n; $("look-none").textContent=`Nothing matches “${S.look.trim()}”. Try a shorter word, or save it as a question on the Check-in tab.`;
+/* ---------- joint angles ---------- */
+function svg(tag,a,...kids){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag); for (const [k,v] of Object.entries(a||{})) if (v!=null) e.setAttribute(k,v); kids.flat().forEach(c=>{ if (c!=null) e.append(c); }); return e; }
+function gonioPic(j,deg){
+  const g=j.geo, cx=g.b==="front"?178:160, cy=g.b==="side"||g.b==="front"?134:130, at=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)], m=g.z+g.d*deg;
+  const line=(p,q,w,c,x)=>svg("line",{x1:p[0].toFixed(1),y1:p[1].toFixed(1),x2:q[0].toFixed(1),y2:q[1].toFixed(1),stroke:c,"stroke-width":w,"stroke-linecap":"round",...x});
+  const limb=(a,len,w)=>w?[line([cx,cy],at(a,len),w+4,"var(--muted)"),line([cx,cy],at(a,len),w,"var(--cotton)")]:[];
+  const out=[], body=(x,w)=>out.push(svg("circle",{cx:x,cy:cy-62,r:23,fill:"var(--sunk)",stroke:"var(--muted)","stroke-width":2}),svg("rect",{x:x-w/2,y:cy-26,width:w,height:134,rx:22,fill:"var(--sunk)",stroke:"var(--muted)","stroke-width":2}));
+  if (g.b==="side") body(cx,58); if (g.b==="front") body(cx-46,86);
+  out.push(...limb(g.s,g.l[0],g.w[0]),...limb(m,g.l[1],g.w[1]));
+  if (g.b==="end") out.push(svg("circle",{cx,cy,r:21,fill:"var(--cotton)",stroke:"var(--muted)","stroke-width":2}));
+  const straight=((g.s-g.z)%360+360)%360, pts=[]; for (let t=0;t<=deg;t+=Math.max(1,deg/40)) pts.push(at(g.z+g.d*t,48).map(v=>v.toFixed(1)).join(","));
+  if (straight && deg>=20){ const p=at(g.z,86); out.push(line([cx,cy],at(g.z,72),2,"var(--muted)",{"stroke-dasharray":"2 7"}),svg("text",{x:p[0],y:p[1]+5,class:"zero"},"0°")); }
+  const near=!straight&&deg<28, mv=near?66:104, S2=at(g.s,112), M2=at(m,mv);
+  out.push(line([cx,cy],S2,9,"var(--steel)"),line([cx,cy],M2,9,"var(--accent)"));
+  if (deg>1) out.push(svg("polyline",{points:pts.join(" "),fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-dasharray":"1 6","stroke-linecap":"round"}));
+  out.push(svg("circle",{cx,cy,r:19,fill:"var(--surface)",stroke:"var(--steel)","stroke-width":4}));
+  for (let t=0;t<360;t+=30) out.push(line([cx+15*Math.cos(t*Math.PI/180),cy-15*Math.sin(t*Math.PI/180)],[cx+18*Math.cos(t*Math.PI/180),cy-18*Math.sin(t*Math.PI/180)],1.5,"var(--steel)"));
+  const tag=(p,n,c,f)=>out.push(svg("circle",{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:12,fill:c}),svg("text",{x:p[0].toFixed(1),y:(p[1]+5.5).toFixed(1),class:"tag-n",fill:f},String(n)));
+  tag(S2,2,"var(--steel)","var(--steel-ink)"); tag(M2,3,"var(--accent)","var(--on-accent)"); tag([cx,cy],1,"var(--ink)","var(--bg)");
+  return svg("svg",{viewBox:"0 0 320 264",role:"img","aria-label":`${j.t} at ${deg} degrees. 1 is the center, 2 is the still arm, 3 is the moving arm.`},...out);
+}
+const num=v=>{ const n=Number(v); return String(v).trim()!==""&&Number.isFinite(n)?Math.max(0,Math.min(360,Math.round(n))):null; };
+function romLine(j,r){
+  const end=num(r.end); if (end===null) return "";
+  const s=num(r.start)||0, last=num(r.last), nm=(j.g==="Fingers"?j.t.replace("Finger",r.finger+" finger"):j.t.toLowerCase()).replace(/\b(mcp|pip|dip)\b/gi,x=>x.toUpperCase()), ch=last===null?null:end-last;
+  return `${r.side} ${nm} ${r.how}: ${s}–${end}°${last===null?"":ch===0?` (same as last time)`:` (${ch>0?"up":"down"} ${Math.abs(ch)}° from ${last}°)`}`;
+}
+function jointView(){
+  const j=JOINTS.find(x=>x.id===S.joint)||JOINTS[0], r=S.rom, box=el("div",{});
+  const pick=(id)=>{ S.joint=id; r.start=r.end=r.last=""; redraw(); };
+  const redraw=(focus)=>{ const n=jointView(); box.replaceWith(n); const f=focus&&$(focus); if (f) f.focus(); };
+  const pic=el("div",{class:"pic"}), capt=el("p",{class:"hint pic-cap"}), out=el("p",{class:"rom-out",id:"rom-out","aria-live":"polite"}), warn=el("div",{class:"nudges"}), acts=el("div",{class:"row"});
+  const update=()=>{
+    const e=num(r.end), deg=e===null?j.end:Math.min(e,200), t=romLine(j,r), w=[];
+    pic.replaceChildren(gonioPic(j,deg)); capt.textContent=e===null?`Drawn at ${j.end}°, the usual end. Usual range: 0° to ${j.norm}`:`Drawn at your ${deg}°. Usual range: 0° to ${j.norm}`;
+    out.textContent=t||"Enter the end angle and your note line shows up here."; out.classList.toggle("none",!t); acts.hidden=!t;
+    if (e!==null){ if ((num(r.start)||0)>=e) w.push("The start should be smaller than the end."); if (e>j.end+20) w.push(`That's well past the usual ${j.end}°. Check that you read the right scale.`);
+      const l=num(r.last); if (l!==null&&l!==e&&Math.abs(e-l)<=5) w.push("A change of 5° or less can be measuring error. Don't call it progress on its own."); }
+    warn.replaceChildren(...w.map(m=>el("div",{class:"nudge"},m)));
+  };
+  const inp=(k,l,ph)=>{ const i=el("input",{class:"text num",id:"rom-"+k,type:"number",inputmode:"numeric",min:0,max:360,placeholder:ph,oninput(){ r[k]=i.value; update(); }}); i.value=r[k]; return el("div",{},el("label",{class:"lab",for:"rom-"+k},l),i); };
+  const seg=(k,opts,label)=>el("div",{class:"seg",role:"group","aria-label":label},...opts.map(o=>el("button",{type:"button","aria-pressed":String(r[k]===o),onclick(e){ r[k]=o; [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget))); update(); }},o)));
+  const place=(n,l,t)=>el("li",{},n?el("i",{class:"n n"+n},String(n)):el("i",{class:"n n0"}),el("div",{},el("b",{},l),t));
+  box.append(
+    el("div",{class:"seg wrapseg",role:"group","aria-label":"Joint"},...JGROUPS.map((g,i)=>el("button",{type:"button",id:"jg-"+i,"aria-pressed":String(j.g===g),onclick(){ S.joint=JOINTS.find(x=>x.g===g).id; r.start=r.end=r.last=""; redraw("jg-"+i); }},g))),
+    el("div",{class:"chips",role:"group","aria-label":"Motion",style:"margin:12px 0 20px"},...JOINTS.filter(x=>x.g===j.g).map(x=>el("button",{type:"button",class:"chip",id:"j-"+x.id,"aria-pressed":String(x.id===j.id),onclick(){ pick(x.id); const f=$("j-"+x.id); if (f) f.focus(); }},cap(x.t.replace(/^(Shoulder|Elbow|Forearm|Wrist|Finger) /,""))))),
+    el("div",{class:"joint"},
+      el("div",{class:"joint-pic"},pic,capt),
+      el("div",{},el("h4",{class:"joint-h"},j.t),el("ul",{class:"place"},place(0,"Set them up",j.set),place(1,"Center on",j.ax),place(2,"Still arm",j.still),place(3,"Moving arm",j.move),place(0,"Watch for",j.watch)))),
+    el("div",{class:"out rom"},el("h4",{},"Write it down"),
+      el("div",{class:"row"},seg("side",["R","L"],"Side"),seg("how",["AROM","PROM"],"Who moves it"),j.g==="Fingers"?seg("finger",["index","middle","ring","little"],"Finger"):null),
+      el("div",{class:"fields"},inp("start","Start °","0"),inp("end","End °",String(j.end)),inp("last","End last time °","")),
+      out,warn,acts),
+    el("div",{class:"cards",style:"margin-top:16px"},el("div",{class:"card"},el("h4",{},"Every time you measure"),el("ul",{},...JTIPS.map(t=>el("li",{},t)))))
+  );
+  acts.append(el("button",{type:"button",class:"btn",onclick(){ copy(romLine(j,r),"Copied"); }},"Copy"),
+    el("button",{type:"button",class:"btn quiet",onclick(){ const t=romLine(j,r); S.n.measure=[tidy(S.n.measure),t].filter(Boolean).join("; "); S.started=true; renderForm(); preview(); go("note"); toast("Angle added to your note"); }},"Use in a note"));
+  update(); return box;
 }
 
-/* ---------- saved list: kept in this browser, never sent anywhere ---------- */
+/* ---------- look up ---------- */
+const dxText=d=>[d.t,d.short,d.what,...d.see,...d.work,...d.safe].join(" "), eqText=e=>[e.t,e.what,e.fit,e.teach,e.watch].join(" "), jText=j=>["goniometer",j.t,j.set,j.ax,j.still,j.move].join(" ");
+function dxRow(d,open){
+  const col=(h,l,k)=>el("div",{class:k||""},el("b",{},h),el("ul",{},...l.map(t=>el("li",{},t))));
+  return el("details",{class:"dx",open:open},el("summary",{},el("span",{},d.t),d.short?el("span",{class:"hint"},d.short):null),el("p",{class:"what"},d.what),el("div",{class:"dx-in"},col("You may see",d.see),col("Work on",d.work,"do"),col("Keep them safe",d.safe,"safe")));
+}
+const eqCard=e=>el("div",{class:"card"},el("h4",{},e.t),el("p",{},e.what),el("dl",{class:"eq"},...[["Fit",e.fit],["Teach",e.teach],["Watch",e.watch]].flatMap(([a,b])=>[el("dt",{},a),el("dd",{},b)])));
+const listCard=c=>el("div",{class:"card "+(c.k||"")},el("h4",{},c.t),c.ol?el("ol",{},...c.ol.map(t=>el("li",{},t))):el("ul",{},...c.li.map(t=>el("li",{},t))));
+function checkCard(list){
+  const count=el("span",{class:"status num"}), box=el("div",{class:"card check"});
+  const draw=()=>{ count.textContent=`${S.ready.length} of ${list.length} done`; };
+  const rows=list.map((t,i)=>{ const c=el("input",{type:"checkbox",id:"rdy-"+i,onchange(){ S.ready=c.checked?[...S.ready,i]:S.ready.filter(x=>x!==i); draw(); }}); c.checked=S.ready.includes(i); return el("li",{},el("label",{for:"rdy-"+i},c,el("span",{},t))); });
+  box.append(el("div",{class:"sheet-head"},el("h4",{},"Before you move anyone"),count),el("ul",{},...rows),el("div",{class:"row",style:"margin-top:12px"},el("button",{type:"button",class:"btn quiet",onclick(){ S.ready=[]; rows.forEach(r=>{ r.querySelector("input").checked=false; }); draw(); }},"Clear for the next person")));
+  draw(); return box;
+}
+function renderLook(){
+  const q=S.look.trim().toLowerCase(), words=q.split(/\s+/).map(w=>w.length>4?w.replace(/(iness|ies|es|s|y)$/,""):w), hit=t=>{ const x=t.toLowerCase(); return words.every(w=>x.includes(w)); }; let n=0;
+  $("look-tabs").replaceChildren(...LOOK.map(g=>el("button",{type:"button",class:"chip",id:"lk-"+g.id,"aria-pressed":String(!q&&S.topic===g.id),onclick(){ S.topic=g.id; S.look=$("look-q").value=""; renderLook(); $("lk-"+g.id).focus(); savePrefs(); }},g.tab)));
+  const table=rows=>el("div",{class:"scroll"},el("table",{class:"tbl"},el("thead",{},el("tr",{},el("th",{},"Level"),el("th",{},"What the patient does"),el("th",{},"Section GG score"))),el("tbody",{},...rows.map(r=>el("tr",{},el("td",{},el("span",{class:"sw",p:r[1]}),el("b",{},r[0])),el("td",{},r[2]),el("td",{},r[3]))))));
+  const groups=LOOK.filter(g=>q||g.id===S.topic).map(g=>{
+    const name=" "+g.h+" "+g.tab, all=!q||hit(name), kids=[], keep=(l,f)=>all?l:l.filter(x=>hit(f(x)+name)), add=(l,node)=>{ if (l.length){ n+=l.length; kids.push(node(l)); } };
+    if (g.check) add(keep(g.check,x=>x),()=>checkCard(g.check));
+    if (g.table) add(keep(g.table,r=>r[0]+" "+r[2]+" "+r[3]),table);
+    if (g.dx) add((q?DX:DX.filter(d=>d.pop===S.pop)).filter(d=>all||hit(dxText(d)+name)),l=>el("div",{class:"dxs"},...l.map(d=>dxRow(d,!!q&&l.length<=3))));
+    if (g.rom){ if (q) add(keep(JOINTS,jText),l=>el("div",{class:"chips"},...l.map(j=>el("button",{type:"button",class:"chip",onclick(){ S.joint=j.id; S.topic="rom"; S.look=$("look-q").value=""; renderLook(); scrollTo(0,0); }},j.t)))); else { n++; kids.push(jointView()); } }
+    if (g.equip){
+      if (!q){ const opts=NEEDS[S.pop]; if (!opts.some(o=>o[0]===S.need)) S.need="";
+        kids.push(el("div",{class:"chips",role:"group","aria-label":"What's hard",style:"margin-bottom:16px"},...[["","Everything"],...opts].map(([id,l])=>el("button",{type:"button",class:"chip",id:"need-"+(id||"all"),"aria-pressed":String(S.need===id),onclick(){ S.need=id; renderLook(); $("need-"+(id||"all")).focus(); }},l)))); }
+      add(q?keep(EQUIP,eqText):EQUIP.filter(e=>e.pop===S.pop&&(!S.need||e.n.includes(S.need))),l=>el("div",{class:"cards"},...l.map(eqCard))); }
+    if (g.cards) add(keep(g.cards,c=>c.t+" "+(c.li||c.ol).join(" ")),l=>el("div",{class:"cards"},...l.map(listCard)));
+    if (g.abbr) add(keep(g.abbr,a=>a.join(" ")),l=>el("dl",{class:"abbr"},...l.map(a=>el("div",{},el("dt",{},a[0]),el("dd",{},a[1])))));
+    return n&&kids.length?el("section",{class:"group"},el("h3",{},g.h),el("p",{class:"hint"},g.hint),...kids):null;
+  }).filter(Boolean);
+  if (!q) groups.push(el("details",{class:"dx src"},el("summary",{},"Where this comes from"),el("p",{class:"hint",style:"max-width:65ch"},"Checked December 2026. The linked pages back the numbers and warnings. Teaching tips, equipment tips and steps without a source are common practice, so check them against how your workplace does it."),el("ul",{class:"list"},...SOURCES.map(([t,u])=>el("li",{style:"padding:5px 0"},el("a",{href:u,target:"_blank",rel:"noopener"},t))))));
+  $("look-out").replaceChildren(...groups);
+  $("look-none").hidden=!!n; $("look-none").textContent=`Nothing matches “${S.look.trim()}”. Try a shorter word, or save it as a question in My file.`;
+}
+
+/* ---------- saved items: kept in this browser, never sent anywhere ---------- */
 const Store = {
   items:new Map(), mode:"device", KEY:"gradeup:items",
   init(){ try { for (const x of JSON.parse(localStorage.getItem(this.KEY)||"[]")) if (x&&x.id) this.items.set(x.id,x); } catch(e){ this.mode="none"; } renderSaved(); },
@@ -718,6 +1270,9 @@ const Store = {
   del(id){ this.items.delete(id); this.save(); },
   of(k){ return [...this.items.values()].filter(x=>x.k===k).sort((a,b)=>(b.made||0)-(a.made||0)); }
 };
+/* ---------- files you save: calendar reminders and backups ---------- */
+function saveFile(name,text,type){ const a=el("a",{href:URL.createObjectURL(new Blob([text],{type})),download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); }
+
 const newId = k => k+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const day = t => new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"});
 function renderSaved(){
@@ -727,7 +1282,8 @@ function renderSaved(){
   $("list-q").replaceChildren(...qs.map(x=>{ const c=el("input",{type:"checkbox",id:"ck-"+x.id,onchange(){ Store.put({...x,done:c.checked}); }}); c.checked=!!x.done; return el("li",{class:"item"},el("label",{for:"ck-"+x.id},c,el("span",{class:x.done?"done-t":""},x.text)),rm(x)); }));
   $("list-w").replaceChildren(...Store.of("w").map(x=>el("li",{class:"item"},el("div",{style:"overflow-wrap:anywhere"},x.text,el("time",{},day(x.made))),rm(x))));
   document.querySelectorAll("#skills [data-s]").forEach(b=>{ const it=Store.items.get("s-"+b.dataset.s); b.setAttribute("aria-pressed",String(!!it&&String(it.level)===b.dataset.l)); });
-  $("save-status").textContent={device:"Saved in this browser only. Copy your list now and then as a backup.",none:"This browser isn't saving. Copy your list before you close."}[Store.mode];
+  const st={device:"Saved in this browser only. Save a backup now and then.",none:"This browser isn't saving. Copy what you need before you close."}[Store.mode]; document.querySelectorAll(".save-status").forEach(e=>{ e.textContent=st; });
+  renderRenew(!!S.edit);
   if (act&&document.activeElement.id!==act){ const e=$(act); if (e) e.focus(); }
 }
 function renderCheckin(){
@@ -747,34 +1303,125 @@ function checkinText(){
   return [["Questions",q],["Please show me",at(1)],["Please watch me do",at(2)],["Going well",w]].filter(x=>x[1].length).map(([h,l])=>h+"\n"+l.join("\n")).join("\n\n");
 }
 
+/* ---------- renewals ---------- */
+const parseD=s=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); if (!m) return null; const d=new Date(+m[1],m[2]-1,+m[3]); return d.getMonth()===m[2]-1?d:null; };
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const showD=s=>{ const d=parseD(s); return d?d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):""; };
+const addYears=(d,n)=>{ const x=new Date(d); const m=x.getMonth(); x.setFullYear(x.getFullYear()+n); if (x.getMonth()!==m) x.setDate(0); return x; };
+const today0=()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; };
+const tidyN=v=>String(Math.round(v*100)/100);
+function creds(){ const saved=Store.of("r"); return [...CREDS.map(c=>({...c,...(Store.items.get(c.id)||{}),hint:c.hint,set:Store.items.has(c.id)})),...saved.filter(r=>!CREDS.some(c=>c.id===r.id)).sort((a,b)=>(a.made||0)-(b.made||0)).map(r=>({...r,set:true}))]; }
+function credMath(r,credits){
+  const due=parseD(r.due); if (!due) return null;
+  const from=addYears(due,-(Number(r.years)||1)), mine=credits.filter(c=>(c.for||[]).includes(r.id)&&parseD(c.date)>from&&parseD(c.date)<=due);
+  const got=mine.reduce((t,c)=>t+(Number(c.units)||0),0), need=Number(r.need)||0, days=Math.round((due-today0())/864e5), left=Math.max(0,need-got);
+  return {due,from,got,need,left,days,months:Math.max(1,days/30.4),noProof:mine.filter(c=>!c.proof).length};
+}
+const span=d=>d>=60?`${Math.floor(d/30.4)} months`:d===1?"1 day":`${d} days`;
+function credForm(c,done){
+  const id="cf-"+c.id, inp=(k,l,a,v)=>{ const i=el("input",{class:"text",id:id+k,...a}); i.value=v??""; return [i,el("div",{},el("label",{class:"lab",for:id+k},l),i)]; };
+  const [nm,nmB]=inp("n","Name",{maxlength:80,placeholder:"Such as a second state license"},c.name), [du,duB]=inp("d","Renew by",{type:"date"},c.due), [ne,neB]=inp("c","Credits needed",{type:"number",min:0,max:500,step:"0.25",inputmode:"decimal",placeholder:"None"},c.need);
+  const yr=el("select",{class:"text",id:id+"y"},...[1,2,3,4,5].map(n=>el("option",{value:n},n===1?"Every year":`Every ${n} years`))); yr.value=String(c.years||2);
+  const err=el("div",{class:"nudge stop",role:"alert",hidden:true});
+  return el("form",{class:"cred-form",onsubmit(e){ e.preventDefault(); const bad=!nm.value.trim()?"Give it a name.":!parseD(du.value)?"Pick the date it has to be renewed by.":""; if (bad){ err.textContent=bad; err.hidden=false; return; }
+      const made=(Store.items.get(c.id)||{}).made||Date.now(); S.edit=""; Store.put({id:c.id,k:"r",name:nm.value.trim(),due:du.value,years:Number(yr.value),need:ne.value===""?"":Math.max(0,Number(ne.value)||0),made}); done&&done(); }},
+    c.hint?null:nmB,el("div",{class:"fields"},duB,el("div",{},el("label",{class:"lab",for:id+"y"},"Renews"),yr),neB),err,
+    el("div",{class:"row"},el("button",{type:"submit",class:"btn"},"Save"),el("button",{type:"button",class:"btn quiet",onclick(){ S.edit=""; renderRenew(); }},"Cancel")));
+}
+function credCard(c,credits){
+  const m=c.set?credMath(c,credits):null, card=el("div",{class:"card cred"}), edit=S.edit===c.id;
+  const late=m&&m.days<0, soon=m&&!late&&m.days<=90;
+  card.append(el("div",{class:"sheet-head"},el("h4",{},c.name),m&&!edit?el("span",{class:"badge "+(late?"bad":soon?"":"ok")},late?`${span(-m.days)} late`:m.days===0?"Due today":`${span(m.days)} left`):null));
+  if (edit){ if (c.hint) card.append(el("p",{class:"hint"},c.hint)); card.append(credForm(c)); return card; }
+  if (!m){ card.append(el("p",{class:"hint"},c.hint||""),el("div",{class:"row"},el("button",{type:"button",class:"btn quiet",id:"set-"+c.id,onclick(){ S.edit=c.id; renderRenew(); $("cf-"+c.id+"d").focus(); }},"Set the date"))); return card; }
+  card.append(el("p",{},`Renew by ${showD(c.due)}`));
+  if (late) card.append(el("div",{class:"nudge stop"},"This date has passed. If you haven't renewed, call your manager and the board before you treat."));
+  if (m.need){ const pc=Math.min(100,100*m.got/m.need);
+    card.append(el("div",{class:"bar",role:"img","aria-label":`${tidyN(m.got)} of ${tidyN(m.need)} credits`},el("span",{class:"done",style:`width:${pc}%`})),
+      el("p",{class:"num"},el("b",{},`${tidyN(m.got)} of ${tidyN(m.need)} credits`),m.left?late?`, ${tidyN(m.left)} short`:`, ${tidyN(m.left)} to go`+(m.days>60?`. That's about ${tidyN(Math.ceil(10*m.left/m.months)/10)} a month.`:"."):". You have enough."),
+      el("p",{class:"hint"},`Counts credits dated after ${showD(isoD(m.from))}.`)); }
+  if (m.noProof) card.append(el("div",{class:"nudge"},`${m.noProof} ${m.noProof===1?"credit has":"credits have"} no proof saved yet.`));
+  card.append(el("div",{class:"row"},
+    el("button",{type:"button",class:"btn quiet",onclick(){ S.edit=c.id; renderRenew(); }},"Edit"),
+    el("button",{type:"button",class:"btn quiet",onclick(){ saveFile("renewal-reminder.ics",icsFor(c),"text/calendar"); }},"Add to calendar"),
+    el("button",{type:"button",class:"btn quiet",onclick(){ const old=Store.items.get(c.id); Store.put({...old,due:isoD(addYears(m.due,Number(c.years)||1))}); toast(`Next date set to ${showD(isoD(addYears(m.due,Number(c.years)||1)))}`,()=>Store.put(old)); }},"I renewed it"),
+    el("button",{type:"button",class:"btn quiet",onclick(){ const old=Store.items.get(c.id); Store.del(c.id); toast("Removed",()=>Store.put(old)); }},"Remove")));
+  return card;
+}
+function icsFor(c){
+  const d=parseD(c.due), stamp=x=>isoD(x).replace(/-/g,""), next=new Date(d); next.setDate(next.getDate()+1);
+  const esc=t=>t.replace(/\\/g,"\\\\").replace(/([,;])/g,"\\$1").replace(/\r?\n/g,"\\n"), alarm=n=>["BEGIN:VALARM","ACTION:DISPLAY",`TRIGGER:-P${n}D`,`DESCRIPTION:${esc("Renew "+c.name+" in "+n+" days")}`,"END:VALARM"];
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Grade Up//Renewals//EN","BEGIN:VEVENT",`UID:${c.id}-${stamp(d)}@gradeup.invalid`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,"")}`,`DTSTART;VALUE=DATE:${stamp(d)}`,`DTEND;VALUE=DATE:${stamp(next)}`,`SUMMARY:${esc("Renew "+c.name)}`,...alarm(90),...alarm(30),...alarm(7),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
+}
+function renderRenew(keepCards){
+  const list=creds(), credits=Store.of("c").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.made||0)-(a.made||0));
+  const adding=S.edit==="new"?el("div",{class:"card cred"},el("div",{class:"sheet-head"},el("h4",{},"Something else to renew")),credForm({id:newId("r"),years:2})):null;
+  if (!keepCards){ $("cred-list").replaceChildren(...list.map(c=>credCard(c,credits)),...(adding?[adding]:[])); $("add-cred").hidden=!!adding; }
+  const f=S.credit; f.for=f.for.filter(id=>list.some(c=>c.id===id));
+  $("credit-for").replaceChildren(...list.filter(c=>c.id!=="r-cpr").map(c=>el("button",{type:"button",class:"chip",id:"cfor-"+c.id,"aria-pressed":String(f.for.includes(c.id)),onclick(e){ f.for=f.for.includes(c.id)?f.for.filter(x=>x!==c.id):[...f.for,c.id]; e.currentTarget.setAttribute("aria-pressed",String(f.for.includes(c.id))); }},c.name)));
+  const nm=id=>(list.find(c=>c.id===id)||{}).name;
+  $("credit-list").replaceChildren(...(credits.length?credits:[null]).map(x=>{ if (!x) return el("li",{class:"hint",style:"padding:10px 0"},"No credits logged yet.");
+    const c=el("input",{type:"checkbox",id:"pf-"+x.id,onchange(){ Store.put({...x,proof:c.checked}); }}); c.checked=!!x.proof;
+    return el("li",{class:"item credit"},el("div",{style:"overflow-wrap:anywhere"},el("b",{},x.text),el("span",{class:"hint num",style:"display:block"},`${showD(x.date)}, ${tidyN(Number(x.units)||0)} ${Number(x.units)===1?"credit":"credits"}`+((x.for||[]).map(nm).filter(Boolean).length?`. Counts for ${andList(x.for.map(nm).filter(Boolean))}.`:". Not counted anywhere yet.")),el("label",{for:"pf-"+x.id},c,el("span",{},"Proof saved"))),
+      el("button",{type:"button",class:"x",id:"rm-"+x.id,"aria-label":"Delete: "+x.text,onclick(){ Store.del(x.id); toast("Deleted",()=>Store.put(x)); }},"×")); }));
+}
+function renewText(){
+  const credits=Store.of("c"), out=creds().filter(c=>c.set).map(c=>{ const m=credMath(c,credits); return `${c.name}: renew by ${showD(c.due)}`+(m&&m.need?`, ${tidyN(m.got)} of ${tidyN(m.need)} credits`:""); });
+  const rows=credits.sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(x=>`${x.date}  ${tidyN(Number(x.units)||0)}  ${x.text}${x.proof?"":" (no proof saved)"}`);
+  return [out.join("\n"),rows.length?"Credits\n"+rows.join("\n"):""].filter(Boolean).join("\n\n");
+}
+function wireRenew(){
+  const f=S.credit; $("cr-date").value=f.date||isoD(today0());
+  $("form-c").addEventListener("submit",e=>{ e.preventDefault(); const t=$("cr-title").value.trim(), u=Number($("cr-units").value), d=$("cr-date").value;
+    const bad=!t?"Say what it was.":!parseD(d)?"Pick the date you finished it.":!(u>0&&u<=200)?"Enter how many credits it was worth.":"";
+    $("err-c").textContent=bad; $("err-c").hidden=!bad; if (bad) return;
+    Store.put({id:newId("c"),k:"c",text:t,date:d,units:Math.round(u*100)/100,for:[...f.for],proof:$("cr-proof").checked,made:Date.now()});
+    $("cr-title").value=$("cr-units").value=""; $("cr-proof").checked=false; toast("Credit logged"); });
+  $("add-cred").addEventListener("click",()=>{ S.edit="new"; renderRenew(); const i=$("cred-list").querySelector(".cred:last-child input"); if (i) i.focus(); });
+  $("copy-renew").addEventListener("click",()=>copy(renewText(),"Log copied"));
+  $("save-backup").addEventListener("click",()=>saveFile("grade-up-backup.json",JSON.stringify({app:"grade-up",v:1,items:[...Store.items.values()].map(({synced,...x})=>x)},null,1),"application/json"));
+  $("load-backup").addEventListener("change",async e=>{ const file=e.target.files[0]; e.target.value=""; if (!file) return;
+    try { const j=JSON.parse(await file.text()), ok=(j.app==="grade-up"&&Array.isArray(j.items)?j.items:[]).filter(x=>x&&typeof x.id==="string"&&/^[a-z]-[\w-]{1,60}$/.test(x.id)&&["q","w","s","r","c"].includes(x.k)); if (!ok.length) return toast("That file isn't a Grade Up backup");
+      ok.forEach(x=>Store.put(x)); toast(`Loaded ${ok.length} ${ok.length===1?"item":"items"}`); } catch(_){ toast("That file couldn't be read"); } });
+}
+
 /* ---------- shell ---------- */
 let toastT;
 function toast(msg,undo){ clearTimeout(toastT); $("toast-t").textContent=msg; $("toast-b").hidden=!undo; $("toast-b").onclick=()=>{ $("toast").hidden=true; undo&&undo(); }; $("toast").hidden=false; toastT=setTimeout(()=>{ $("toast").hidden=true; },undo?7000:2600); }
 async function copy(text,ok){ if (!text) return toast("Nothing to copy yet"); try { await navigator.clipboard.writeText(text); toast(ok); } catch(e){ toast("Copying is blocked here. Select the text and copy it by hand."); } }
-function show(tab){
-  S.tab=TABS.includes(tab)?tab:"note";
+const press=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
+function show(r){
+  const m=ROUTES[r]; if (m) S[m[1]]=m[2]; S.tab=m?m[0]:TABS.includes(r)?r:"note";
   TABS.forEach((t,i)=>{ $("view-"+t).hidden=t!==S.tab; const b=$("tab-"+t); if (t===S.tab){ b.setAttribute("aria-current","page"); document.querySelector(".belt-in").style.setProperty("--i",i); } else b.removeAttribute("aria-current"); });
+  for (const x of ["note","goal"]){ $("pane-"+x).hidden=S.write!==x; press("mode-"+x,S.write===x); }
+  for (const x of ["checkin","renew"]){ $("pane-"+x).hidden=S.file!==x; press("mode-"+x,S.file===x); }
+  setPeek();
 }
-function go(tab){ if (location.hash!=="#"+tab) location.hash=tab; show(tab); scrollTo(0,0); }
-function setPop(p){ S.pop=p; S.area=""; S.pick=""; $("pop-adult").setAttribute("aria-pressed",String(p==="adult")); $("pop-kids").setAttribute("aria-pressed",String(p==="kids")); renderForm(); preview(); renderIdeas(); renderCheckin(); }
+function go(r){ if (location.hash!=="#"+r) location.hash=r; show(r); scrollTo(0,0); }
+function setPop(p){ S.pop=p; S.goal=S.pick=S.need=""; press("pop-adult",p==="adult"); press("pop-kids",p==="kids"); renderForm(); preview(); renderGoal(); previewGoal(); renderIdeas(); renderLook(); renderCheckin(); }
+const blocked=l=>l.some(x=>x[0]==="stop")&&(toast("Take out the name, room number or date first"),true);
 
 function start(){
-  setPop(S.pop); renderCodes(); renderDay(); renderLook();
+  $("look-q").value=S.look; setPop(S.pop); renderCodes(); renderDay();
   for (const [id,k] of [["m-hours","hours"],["m-target","target"],["m-pts","pts"],["m-done","done"]]){ $(id).value=S.m[k]; $(id).addEventListener("input",()=>{ S.m[k]=$(id).value; renderDay(); savePrefs(); }); }
-  $("look-q").value=S.look; $("in-q").value=S.dq; $("in-w").value=S.dw;
+  $("in-q").value=S.dq; $("in-w").value=S.dw;
   $("look-q").addEventListener("input",()=>{ S.look=$("look-q").value; renderLook(); });
-  TABS.forEach(t=>$("tab-"+t).addEventListener("click",()=>go(t)));
+  TABS.forEach(t=>$("tab-"+t).addEventListener("click",()=>go(t==="note"?S.write:t==="checkin"?S.file:t)));
+  ["note","goal","checkin","renew"].forEach(m=>$("mode-"+m).addEventListener("click",()=>go(m)));
   $("pop-adult").addEventListener("click",()=>{ setPop("adult"); savePrefs(); }); $("pop-kids").addEventListener("click",()=>{ setPop("kids"); savePrefs(); });
-  $("note-form").addEventListener("submit",e=>e.preventDefault());
-  $("copy-note").addEventListener("click",()=>copy(noteText(),"Note copied. Read it once more before you sign."));
+  $("note-form").addEventListener("submit",e=>e.preventDefault()); $("goal-form").addEventListener("submit",e=>e.preventDefault());
+  $("copy-note").addEventListener("click",()=>{ if (!blocked(noteNudges(S.n))) copy(noteText(),"Note copied. Read it once more before you sign."); });
   $("clear-note").addEventListener("click",()=>{ const old=S.n; S.n=blank(); S.n.who=old.who; S.started=false; renderForm(); preview(); toast("Note cleared",()=>{ S.n=old; S.started=true; renderForm(); preview(); }); });
-  $("peek-btn").addEventListener("click",()=>$("sheet").scrollIntoView({block:"start"}));
-  if ("IntersectionObserver" in window) new IntersectionObserver(es=>{ $("peek").hidden=es[0].isIntersecting; },{threshold:.15}).observe($("sheet"));
+  $("copy-goal").addEventListener("click",()=>{ if (!blocked(goalNudges(S.g))) copy(buildGoal(S.g,S.pop,S.n.who),"Goal copied. Go over it with your OT."); });
+  $("goal-to-note").addEventListener("click",()=>{ if (blocked(goalNudges(S.g))) return; const t=buildGoal({...S.g,now:""},S.pop,S.n.who); if (!t) return toast("Nothing to use yet"); S.n.goal=tidy(t.replace(/^[SL]TG: /,"")); if (!S.n.task&&!S.n.own){ S.n.task=S.g.task; S.n.own=S.g.own; } S.started=true; renderForm(); preview(); go("note"); toast("Goal added to your note"); });
+  $("clear-goal").addEventListener("click",()=>{ const old=S.g; S.g=gBlank(); S.gStarted=false; renderGoal(); previewGoal(); toast("Goal cleared",()=>{ S.g=old; S.gStarted=true; renderGoal(); previewGoal(); }); });
+  $("peek-btn").addEventListener("click",()=>$(S.write==="goal"?"goal-sheet":"sheet").scrollIntoView({block:"start"}));
+  if ("IntersectionObserver" in window) for (const [k,id] of [["note","sheet"],["goal","goal-sheet"]]) new IntersectionObserver(es=>{ seen[k]=es[es.length-1].isIntersecting; setPeek(); },{threshold:.15}).observe($(id));
   $("idea-bed").addEventListener("click",()=>{ S.small=!S.small; S.pick=""; renderIdeas(); });
-  $("idea-pick").addEventListener("click",()=>{ const l=IDEAS.filter(x=>x.pop===S.pop&&(!S.area||x.area===S.area)&&(!S.small||x.small)&&x.t!==S.pick); if (l.length) S.pick=l[Math.floor(Math.random()*l.length)].t; renderIdeas(); });
+  $("idea-pick").addEventListener("click",()=>{ const l=IDEAS.filter(x=>x.pop===S.pop&&x.g.includes(S.goal)&&(!S.small||x.small)&&x.t!==S.pick); if (l.length) S.pick=l[Math.floor(Math.random()*l.length)].t; renderIdeas(); });
   $("add-code").addEventListener("click",()=>{ S.rows.push({c:(CODES.find(c=>!S.rows.some(r=>r.c===c[0]))||CODES[0])[0],m:""}); renderCodes(); $("mins-"+(S.rows.length-1)).focus(); });
   $("copy-checkin").addEventListener("click",()=>copy(checkinText(),"List copied"));
-  wireAdd("form-q","in-q","err-q","q"); wireAdd("form-w","in-w","err-w","w");
+  wireAdd("form-q","in-q","err-q","q"); wireAdd("form-w","in-w","err-w","w"); wireRenew();
   addEventListener("hashchange",()=>show(location.hash.slice(1)));
   show(location.hash.slice(1)||S.tab);
   Store.init();
