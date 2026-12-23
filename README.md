@@ -4,12 +4,14 @@ Free on-the-job help for occupational therapy assistants (OTAs). It works best o
 
 - **Note**: tap what happened in a visit and get a SOAP note for up to five tasks, word a measurable goal, or write a quick message about a missed visit, to the nurse or to the OT
 - **Ideas**: treatment ideas sorted by goal, with easier and harder versions, saved favorites and your own ideas, plus plain-language handouts to print, share or copy
-- **Look up**: transfers and safety, common diagnoses, joint angles, blood pressure, grip and weight-bearing math, adaptive equipment, precautions, stop signs, what to say in hard moments, help levels, roles and short forms
+- **Look up**: transfers and safety, common diagnoses, joint angles, blood pressure, grip and weight-bearing math, adaptive equipment, precautions, stop signs, what to say in hard moments, help levels, roles, New Jersey rules and short forms
 - **Today**: a visit timer, billing units counted two ways, notes still to write, and productivity math
-- **My file**: questions and wins for supervision, a supervision log, and renewal dates and credits for certification and licenses
+- **My file**: questions and wins for supervision, the supervision record New Jersey requires, and renewal dates and credits for certification and licenses
 
 There is no build step. `index.html` is the whole app, `sw.js` keeps a copy on the device for use without a signal, and the manifest and icons let it sit on a home screen.
 
 What you type stays in your browser. A note draft lasts only until the app is closed. Don't enter anything that could identify a patient.
 
 Grade Up is a work aid. It doesn't replace a supervising OT, facility policy, medical orders or state law. Sources are listed at the bottom of the Look up tab.
+
+License, supervision and record-keeping details are for New Jersey (N.J.A.C. 13:44K and P.L. 2026, c. 65), checked in December 2026. Other states differ.

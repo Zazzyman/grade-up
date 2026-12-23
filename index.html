@@ -408,6 +408,12 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
 @media (min-width:900px){.hand-grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.hand-side{position:sticky;top:90px}.tools{grid-template-columns:1fr 1fr;align-items:start}}
 .toast{width:max-content}
 @media (max-width:420px){#msg-kind button{padding:8px 11px}}
+
+/* supervision record */
+.item.log{align-items:start;padding:12px 0}
+.item.log .btn{padding:7px 12px;margin-top:8px}
+.item.log .gap{display:block;color:var(--warn);font-weight:700}
+#log-due{margin:10px 0}
 </style>
 </head>
 <body>
@@ -450,6 +456,7 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
               <button type="button" class="btn quiet" id="clear-note">Start over</button>
             </div>
             <p class="hint" id="ex-hint">This is a sample. Tap any answer to start your own.</p>
+            <p class="hint">New Jersey also wants your name as it is on your license, your license number and your supervising OT on the page. Add those in the chart, not here. Your OT countersigns.</p>
           </div>
         </aside>
       </div>
@@ -544,7 +551,7 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
 
   <section class="view" id="view-lookup" hidden>
     <h2>Look it up between patients</h2>
-    <p class="lede">General reminders, plus a search that covers the ideas and handouts too. The medical orders, your facility's policy and your state's rules always win.</p>
+    <p class="lede">General reminders, plus a search that covers the ideas and handouts too. The medical orders, your facility's policy and New Jersey's rules always win.</p>
     <label class="lab" for="look-q">Search everything</label>
     <input class="text" id="look-q" type="search" placeholder="Try stroke, sock, grip or dizzy" style="max-width:460px">
     <div class="chips" id="look-tabs" role="group" aria-label="Topic" style="margin-top:14px"></div>
@@ -619,21 +626,24 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
     </div>
     <div id="pane-log" hidden>
       <h2>Log your supervision</h2>
-      <p class="lede">Many states want a record of the time you spend with your supervising OT, and some check it. Look up your state's rule for how much, what kind, and how long to keep it.</p>
+      <p class="lede">New Jersey requires you to keep this record: your supervising OT's name and license number, each date, and the type of supervision. The rest is optional.</p>
       <div class="cols">
         <div class="panel">
-          <h3>Add a contact</h3>
+          <h3 id="lg-title">Add a contact</h3>
           <form id="form-v" class="credit-form" autocomplete="off">
-            <div class="fields"><div><label class="lab" for="lg-date">Date</label><input class="text" id="lg-date" type="date"></div><div><label class="lab" for="lg-min">Minutes</label><input class="text num" id="lg-min" type="number" inputmode="numeric" min="1" max="600" placeholder="30"></div></div>
+            <div class="fields"><div><label class="lab" for="lg-date">Date</label><input class="text" id="lg-date" type="date"></div><div><label class="lab" for="lg-min">Minutes (optional)</label><input class="text num" id="lg-min" type="number" inputmode="numeric" min="1" max="600" placeholder="30"></div></div>
+            <div><span class="lab" id="lg-lvl-l">Type of supervision</span><div class="chips" id="log-lvl" role="group" aria-labelledby="lg-lvl-l"></div><p class="hint" id="lvl-hint" aria-live="polite" style="margin-top:8px"></p></div>
+            <div class="fields"><div><label class="lab" for="lg-ot">Supervising OT</label><input class="text" id="lg-ot" maxlength="80" placeholder="Their full name"></div><div><label class="lab" for="lg-lic">OT's license number</label><input class="text" id="lg-lic" maxlength="30" placeholder="From their license"></div></div>
             <div><span class="lab" id="lg-how-l">How</span><div class="chips" id="log-how" role="group" aria-labelledby="lg-how-l"></div></div>
-            <div><label class="lab" for="lg-text">What you covered</label><input class="text" id="lg-text" maxlength="300" placeholder="Watched a tub transfer, reviewed two goals"></div>
+            <div><label class="lab" for="lg-text">What you covered (optional)</label><input class="text" id="lg-text" maxlength="300" placeholder="Watched a tub transfer, reviewed two goals"></div>
             <div class="nudge stop" id="err-v" role="alert" hidden></div>
-            <div><button type="submit" class="btn">Log it</button></div>
+            <div class="row"><button type="submit" class="btn" id="lg-save">Log it</button><button type="button" class="btn quiet" id="lg-cancel" hidden>Cancel</button></div>
           </form>
         </div>
         <div class="panel">
           <h3>Your log</h3>
           <p class="hint" id="log-sum"></p>
+          <div class="nudge" id="log-due" hidden></div>
           <ul class="list" id="log-list"></ul>
           <div class="row" style="margin-top:14px"><button type="button" class="btn quiet" id="copy-log">Copy my log</button><span class="status save-status" role="status"></span></div>
         </div>
@@ -658,7 +668,7 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
             <div class="nudge stop" id="err-c" role="alert" hidden></div>
             <div><button type="submit" class="btn">Log it</button></div>
           </form>
-          <p class="hint" style="margin-top:12px">NBCOT counts 1 contact hour as 1 unit, and 0.1 CEU as 1 unit. New-hire orientation and yearly mandatory training don't count. Keep your proof for a full year after you renew, in case you're audited.</p>
+          <p class="hint" style="margin-top:12px">NBCOT counts 1 contact hour as 1 unit, and 0.1 CEU as 1 unit. New-hire orientation and yearly mandatory training don't count. Keep your proof for a full year after you renew, in case you're audited. New Jersey hasn't said what will count yet.</p>
           <h3 style="margin-top:30px">Credits so far</h3>
           <ul class="list" id="credit-list"></ul>
         </div>
@@ -676,7 +686,7 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
     </div>
   </section>
 
-  <footer id="foot">Grade Up is a work aid. It doesn't replace your supervising OT, your facility's policy, medical orders or state law. Read every note before it goes in a chart: you sign it.</footer>
+  <footer id="foot">Grade Up is a work aid. It doesn't replace your supervising OT, your facility's policy, medical orders or state law. Read every note before it goes in a chart: you sign it, and your OT countersigns it.</footer>
 </main>
 <div id="print"></div>
 <div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="toast-b" hidden>Undo</button></div>
@@ -1107,11 +1117,21 @@ const LOOK = [
   {id:"say",tab:"What to say",h:"What to say when it gets hard",hint:"Starting points. Change the words so they sound like you.",say:true,cards:[]},
   {id:"gg",tab:"Help levels",h:"Help levels and Section GG",hint:"Your clinic may use its own percentages. Any task that takes two helpers scores 01 in Section GG, even if the patient does part of the work.",table:LOOK_LEVELS,
    cards:[{t:"When the activity didn't happen (Section GG)",li:["07: patient refused","09: not applicable, they didn't do it before this illness or injury either","10: not attempted because of the environment, such as missing equipment","88: not attempted because of a medical condition or safety concern"]}]},
-  {id:"role",tab:"OTA and OT roles",h:"What's yours and what's the OT's",hint:"From AOTA's 2020 supervision guidelines. State law decides, so read your state's practice act.",cards:[
-    {t:"You can",li:["Treat under your OT's supervision","Pick and adjust activities within the plan and your skills, in collaboration with your OT","Do assessments the OT delegates once you've shown you can, and report the results","Record how the client responds","Give input on the plan and goals","Train and directly supervise an aide"]},
+  {id:"role",tab:"OTA and OT roles",h:"What's yours and what's the OT's",hint:"From AOTA's 2020 supervision guidelines and New Jersey's rules. For supervision levels, aides and records, open New Jersey rules.",cards:[
+    {t:"You can",li:["Treat under your OT's supervision","Pick and adjust activities within the plan and your skills, in collaboration with your OT","Do assessments the OT delegates once you've shown you can, and report the results","Record how the client responds","Give input on the plan and goals"]},
     {t:"Only the OT",li:["Direct the evaluation and interpret the results","Take overall responsibility for the plan","Decide to continue, change or stop services, including discharge","Choose outcome measures and interpret them"]},
-    {t:"Call your OT when",li:["The client needs more help than last time, or stops making progress","A goal is met or no longer fits","There's a new diagnosis, order, fall or hospital stay","You're asked to do something you haven't been checked off on"]},
-    {t:"Before you hand a task to an aide",li:["The result is predictable","The client and setting are stable","The client has done it before","The steps are routine and need no judgment"]}
+    {t:"Call your OT when",li:["The client needs more help than last time, or stops making progress","A goal is met or no longer fits","There's a new diagnosis, order, fall or hospital stay","You're asked to do something you haven't been checked off on"]}
+  ]},
+  {id:"nj",tab:"New Jersey rules",h:"New Jersey rules for OTAs",hint:"From the state's occupational therapy rules (N.J.A.C. 13:44K) and the law signed in August 2026. Checked December 2026. Rules change, so check the state's page before you act on a date or a number: njconsumeraffairs.gov/ot.",cards:[
+    {t:"How much supervision",li:["Close: your OT sees you in person every day, where you treat, and watches you work often","Routine: in person at least once a week, watching you treat","General: in person at least once every two weeks, watching you treat","Your OT picks the level, based on the client, the task and your training","Close is required until you have 1,200 hours of practice. No more than 30 hours a week count, so that takes at least 40 weeks","Calls and messages are extra. They don't replace being seen in person"]},
+    {t:"The record you have to keep",li:["Your supervising OT's name and license number","Each date you were supervised","The type of supervision: close, routine or general","Log it in My file, under Supervision. The rule doesn't say when you can throw it out, so keep it all"]},
+    {t:"If your OT is away",li:["Don't treat without current direction from your supervising OT","Close supervision: if they're out more than one day, they have to arrange another licensed OT","Routine or general: the same once they'd miss two contacts","For close supervision, your OT can hand the daily contact to an OTA with 3,600 hours in that practice area within five years. Your OT is still responsible"]},
+    {t:"In the chart",li:["A note for each day you treat, with the date, what you did and how the client is doing, even if nothing changed","On each page: your name as it is on your license, OTA, your license number and your supervising OT","Your supervising OT countersigns your progress notes","To correct a signed note, add a new one with the date, time and your signature"]},
+    {k:"warn",t:"E-stim, ultrasound and laser need training first",li:["This covers TENS, NMES, high-volt and microcurrent, ultrasound, iontophoresis, phonophoresis, diathermy and cold laser","You need a course that meets the state's rules: at least 30 hours, with hands-on practice in person. Keep the certificate and syllabus","Your supervising OT has to be qualified in them too, and has to watch you use each type on patients at least five times","Using them without all of that is professional misconduct","Hot and cold packs, paraffin, whirlpool, fluidotherapy and CPM don't need the course. Your OT can delegate those to you"]},
+    {k:"warn",t:"Aides can't treat",li:["OT services can go only to licensed OTs and OTAs, temporary license holders and fieldwork students","Don't hand an aide any part of the treatment, even a routine part","Ask your OT what aides may do where you work, such as setup and cleaning","Helping someone practice without a license is misconduct for you too"]},
+    {t:"Renewing your license",li:["Every OTA license expires on September 30 of odd years. The next date is September 30, 2027","The renewal fee is $100. The state sends a notice at least 60 days before","For 30 days after that date your license is still valid, but you pay a late fee. After that it's suspended and you can't work as an OTA","New: renewals the state receives on or after September 1, 2027 need proof of continuing education. The number of credits wasn't out as of December 2026","One credit will be one hour of class. Expect some on ethics and New Jersey law"]},
+    {t:"Tell the state within 30 days",li:["A new address","A legal name change, by certified mail","Discipline in another state, or an employer's action that affects your right to practice"]},
+    {t:"Also required",li:["Show your license to any client who asks","Report a colleague whose impairment or actions are a clear and immediate danger to the public"]}
   ]},
   {id:"abbr",tab:"Short forms",h:"Short forms",hint:"Use your facility's approved list, and spell each one out the first time.",abbr:[["ADL","activities of daily living"],["IADL","instrumental ADL, such as cooking or money"],["AE","adaptive equipment"],["AROM","active range of motion"],["AAROM","active-assisted range of motion"],["PROM","passive range of motion"],["BUE","both upper extremities"],["RUE / LUE","right / left upper extremity"],["UB / LB","upper body / lower body"],["EOB","edge of bed"],["HOB","head of bed"],["FMC / GMC","fine / gross motor coordination"],["RW","rolling walker"],["w/c","wheelchair"],["BSC","bedside commode"],["STG / LTG","short- / long-term goal"],["POC","plan of care"],["PLOF","prior level of function"],["HEP","home exercise program"],["WFL","within functional limits"],["WNL","within normal limits"],["THA / TKA","total hip / knee arthroplasty"],["CVA","stroke"],["TBI","traumatic brain injury"],["SOB","shortness of breath"],["IEP","individualized education program"],["VMI","visual-motor integration"],["A&O","alert and oriented"],["c/o","complains of"],["D/C","discharge, or stop. Spell it out."],["DME","durable medical equipment"],["Hx / Dx","history / diagnosis"],["LOB","loss of balance"],["MMT","manual muscle test"],["OOB","out of bed"],["PRN","as needed"],["RCR / TSA","rotator cuff repair / total shoulder arthroplasty"],["SLP","speech-language pathologist"],["SpO2","oxygen level by finger clip"],["s/p","status post, meaning after"],["ESY","extended school year"]]}
 ];
@@ -1130,7 +1150,16 @@ const SOURCES = [
   ["CDC: Check for safety, home checklist","https://www.cdc.gov/steadi/pdf/steadi_checkforsafety_brochure-print.pdf"],
   ["Alzheimer's Association: Dressing and grooming","https://www.alz.org/help-support/caregiving/daily-care/dressing-grooming"],
   ["Alzheimer's Association: Bathing","https://www.alz.org/help-support/caregiving/daily-care/bathing"],
-  ["Kentucky: OTA supervision and logs, one state's rule","https://apps.legislature.ky.gov/law/kar/titles/201/028/130/"],
+  ["New Jersey: orientation for OTs and OTAs, with the expiry date","https://www.nj.gov/lps/ca2/OT/OTJ/index.html"],
+  ["New Jersey: law signed August 6, 2026 (chapter 65)","https://pub.njleg.gov/Bills/2026/AL26/65_.HTM"],
+  ["New Jersey: all occupational therapy rules, 13:44K","https://www.law.cornell.edu/regulations/new-jersey/title-13/chapter-44K"],
+  ["New Jersey: close, routine and general supervision, 13:44K-1.2","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-13-44K-1-2"],
+  ["New Jersey: who can be given OT tasks, 13:44K-5.3","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-13-44K-5-3"],
+  ["New Jersey: e-stim, ultrasound and other modalities, 13:44K-5.5","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-13-44K-5-5"],
+  ["New Jersey: your supervisor's duties, 13:44K-6.3","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-13-44K-6-3"],
+  ["New Jersey: the supervision record you keep, 13:44K-6.5","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-13-44K-6-5"],
+  ["New Jersey: license renewal, 13:44K-8.6","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-13-44K-8-6"],
+  ["New Jersey: client records, 13:44K-10.1","https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-13-44K-10-1"],
   ["AOTA: Maximizing your clinical documentation","https://aota.org/-/media/corporate/files/practice/practice-essentials/quality/maximizing-your-clinical-documentation.pdf"],
   ["AOTA: Guidelines for supervision, roles and responsibilities (2020)","https://www.oregon.gov/otlb/Documents/AOTA%20Supervision%20Guidelines%20-%202020.pdf"],
   ["NBCOT: Renewal","https://www.nbcot.org/certification/renew"],
@@ -1164,13 +1193,13 @@ const STARTERS = {
   kids:["A student isn't making progress. Should we change the approach?","Can you watch me run a handwriting group?","Which of my notes would you change, and how?","How should I share progress with parents?"]
 };
 const SKILLS = {
-  adult:[["a-transfers","Toilet and tub transfers"],["a-lifts","Lifts and two-person transfers"],["a-hemi","One-handed dressing"],["a-equip","Adaptive equipment training"],["a-prec","Hip, spine and sternal precautions"],["a-gonio","Measuring joint angles"],["a-vitals","Taking vitals and reading limits"],["a-wc","Wheelchair positioning"],["a-splint","Splint checks and wear schedules"],["a-cog","Cognitive screens the OT delegates"],["a-care","Caregiver training"],["a-pams","Heat, cold and e-stim (check state rules)"],["a-data","Progress data for the OT's report"]],
+  adult:[["a-transfers","Toilet and tub transfers"],["a-lifts","Lifts and two-person transfers"],["a-hemi","One-handed dressing"],["a-equip","Adaptive equipment training"],["a-prec","Hip, spine and sternal precautions"],["a-gonio","Measuring joint angles"],["a-vitals","Taking vitals and reading limits"],["a-wc","Wheelchair positioning"],["a-splint","Splint checks and wear schedules"],["a-cog","Cognitive screens the OT delegates"],["a-care","Caregiver training"],["a-pams","Heat and cold (e-stim and ultrasound need a course first)"],["a-data","Progress data for the OT's report"]],
   kids:[["k-write","Handwriting programs"],["k-sensory","Sensory strategies in the plan"],["k-feed","Feeding and mealtime support"],["k-seat","Classroom seating and positioning"],["k-behav","Behavior support in session"],["k-group","Running a small group"],["k-iep","Data for IEP goals"],["k-talk","Talking with teachers and parents"],["k-trans","Transitions and visual schedules"]]
 };
 /* Renewals */
 const CREDS = [
   {id:"r-nbcot",name:"NBCOT certification (COTA)",years:3,need:36,hint:"NBCOT asks for 36 units every 3 years. Renewal runs January to March, and there's a late fee after March 31 of your renewal year. Your exact date is in your MyNBCOT account."},
-  {id:"r-state",name:"State license",years:2,need:"",hint:"This is separate from NBCOT. Credits and dates differ by state, so get both from your state board."},
+  {id:"r-state",name:"New Jersey OTA license",years:2,need:"",due:"2027-09-30",hint:"Every New Jersey OTA license expires on September 30 of odd years. It's separate from NBCOT, so renewing one doesn't renew the other."},
   {id:"r-cpr",name:"CPR card",years:2,need:"",hint:"Use the date on your card."}
 ];
 
@@ -1757,23 +1786,48 @@ function wireDay(){
   document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible"){ Day.load(); renderCodes(); renderDay(); } });
 }
 
-/* ---------- supervision log ---------- */
+/* ---------- supervision record: New Jersey asks for the OT's name and license number, the date and the type ---------- */
 const HOWS = ["In person","Video","Phone","Message"];
+const SUPER = [["Close","every day you work",0],["Routine","at least once a week",7],["General","at least once every two weeks",14]];
+const logs=()=>Store.of("v").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.made||0)-(a.made||0));
+const logLine=x=>[x.lvl,(x.how||"").toLowerCase(),x.min?`${x.min} min`:""].filter(Boolean).join(", ");
+const logOT=x=>[x.ot,x.lic?`license ${x.lic}`:""].filter(Boolean).join(", ");
+const lastLog=()=>{ const l=logs(), o=l.find(y=>y.ot||y.lic)||{}; return {ot:o.ot||"",lic:o.lic||"",lvl:(l.find(y=>y.lvl)||{}).lvl||""}; };
+const logGaps=x=>[x.lvl?"":"type",x.ot?"":"OT's name",x.lic?"":"OT's license number"].filter(Boolean);
+function pressLog(){
+  const draw=(box,l,k)=>$(box).replaceChildren(...l.map(h=>el("button",{type:"button",class:"chip","aria-pressed":String(S[k]===h),onclick(e){ S[k]=h; [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget))); if (k==="lvl") lvlHint(); }},h)));
+  draw("log-how",HOWS,"how"); draw("log-lvl",SUPER.map(l=>l[0]),"lvl"); lvlHint();
+}
+function lvlHint(){ const l=SUPER.find(x=>x[0]===S.lvl); $("lvl-hint").textContent=l?`${l[0]}: your OT sees you treat in person ${l[1]}.`+(l[2]?"":" Required until you have 1,200 hours of practice."):"Your OT decides this. Ask if you aren't sure."; }
+function editLog(x){
+  S.logId=x?x.id:""; const last=x&&(x.ot||x.lic||x.lvl)?x:lastLog();
+  $("lg-date").value=x?x.date:isoD(today0()); $("lg-min").value=x&&x.min||""; $("lg-text").value=x?x.text||"":""; $("lg-ot").value=last.ot||""; $("lg-lic").value=last.lic||"";
+  S.lvl=last.lvl||""; S.how=x&&x.how||"In person"; pressLog();
+  $("lg-title").textContent=x?"Change this contact":"Add a contact"; $("lg-save").textContent=x?"Save changes":"Log it"; $("lg-cancel").hidden=!x; $("err-v").hidden=true;
+}
 function renderLog(){
-  const all=Store.of("v").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.made||0)-(a.made||0)), ym=isoD(today0()).slice(0,7), now=all.filter(x=>(x.date||"").startsWith(ym)), sum=l=>l.reduce((t,x)=>t+(Number(x.min)||0),0), face=now.filter(x=>x.how==="In person");
-  $("log-sum").textContent=now.length?`This month: ${now.length} ${now.length===1?"contact":"contacts"}, ${sum(now)} minutes. In person: ${sum(face)} minutes.`:"Nothing logged this month yet.";
-  $("log-list").replaceChildren(...all.map(x=>el("li",{class:"item"},el("div",{style:"overflow-wrap:anywhere"},x.text||"Supervision",el("span",{class:"hint num",style:"display:block"},`${showD(x.date)}, ${x.how}, ${x.min} min`)),el("button",{type:"button",class:"x",id:"rm-"+x.id,"aria-label":`Delete: ${showD(x.date)}`,onclick(){ Store.del(x.id); toast("Deleted",()=>Store.put(x)); }},"×"))));
+  const all=logs(), ym=isoD(today0()).slice(0,7), now=all.filter(x=>(x.date||"").startsWith(ym)), face=now.filter(x=>x.how==="In person"), mins=now.reduce((t,x)=>t+(Number(x.min)||0),0);
+  if (S.logId&&!Store.items.has(S.logId)) editLog();
+  else if (!S.logId&&all.length&&!$("lg-ot").value&&!$("lg-lic").value&&!S.lvl){ const l=lastLog(); if (l.ot||l.lic||l.lvl){ $("lg-ot").value=l.ot; $("lg-lic").value=l.lic; S.lvl=l.lvl; pressLog(); } }
+  $("log-sum").textContent=now.length?`This month: ${now.length} ${now.length===1?"contact":"contacts"}, ${face.length} in person`+(mins?`, ${mins} minutes.`:"."):"Nothing logged this month yet.";
+  const seen=all.find(x=>x.how==="In person"), lv=SUPER.find(l=>l[0]===(all.find(x=>x.lvl)||{}).lvl), gap=seen&&parseD(seen.date)?Math.round((today0()-parseD(seen.date))/864e5):0, over=!!(lv&&lv[2]&&gap>lv[2]);
+  $("log-due").hidden=!over; $("log-due").textContent=over?`Your last in-person contact here is ${showD(seen.date)}. ${lv[0]} supervision means ${lv[1]}, so ask your OT.`:"";
+  $("log-list").replaceChildren(...all.map(x=>{ const gaps=logGaps(x);
+    return el("li",{class:"item log"},el("div",{style:"overflow-wrap:anywhere"},el("b",{},showD(x.date)),el("span",{class:"hint num",style:"display:block"},logLine(x)),logOT(x)?el("span",{class:"hint",style:"display:block"},"OT: "+logOT(x)):null,x.text?el("span",{style:"display:block"},x.text):null,gaps.length?el("span",{class:"gap"},"Missing: "+andList(gaps)):null,
+      el("button",{type:"button",class:"btn quiet",id:"ed-"+x.id,"aria-label":`Edit: ${showD(x.date)}`,onclick(){ editLog(x); $("lg-title").scrollIntoView({block:"center"}); $(gaps.length&&x.lvl&&!x.ot?"lg-ot":"lg-date").focus({preventScroll:true}); }},"Edit")),
+      el("button",{type:"button",class:"x",id:"rm-"+x.id,"aria-label":`Delete: ${showD(x.date)}`,onclick(){ Store.del(x.id); toast("Deleted",()=>Store.put(x)); }},"×")); }));
   $("copy-log").hidden=!all.length;
 }
-function logText(){ return ["Supervision log",...Store.of("v").sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(x=>`${x.date}  ${x.how}  ${x.min} min  ${x.text||""}`.trimEnd())].join("\n"); }
+function logText(){ return ["Supervision record",...logs().reverse().map(x=>[x.date,logLine(x),logOT(x)?"OT: "+logOT(x):"",x.text||""].filter(Boolean).join("  "))].join("\n"); }
 function wireLog(){
-  const how=()=>$("log-how").replaceChildren(...HOWS.map(h=>el("button",{type:"button",class:"chip","aria-pressed":String(S.how===h),onclick(e){ S.how=h; [...e.currentTarget.parentNode.children].forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget))); }},h))); how();
-  $("lg-date").value=isoD(today0());
-  $("form-v").addEventListener("submit",e=>{ e.preventDefault(); const t=$("lg-text").value.trim(), m=Math.round(Number($("lg-min").value)), d=$("lg-date").value;
-    const bad=!parseD(d)?"Pick the date.":!(m>0&&m<=600)?"Enter how many minutes.":hasPHI(t)?"This could identify a patient. Take out the name, room number or date.":"";
+  editLog();
+  $("form-v").addEventListener("submit",e=>{ e.preventDefault(); const v=k=>$(k).value.trim(), t=v("lg-text"), raw=v("lg-min"), m=Math.round(Number(raw)), d=$("lg-date").value;
+    const bad=!parseD(d)?"Pick the date.":!S.lvl?"Pick the type of supervision.":raw&&!(m>0&&m<=600)?"Minutes should be between 1 and 600, or blank.":hasPHI(t)?"This could identify a patient. Take out the name, room number or date.":"";
     $("err-v").textContent=bad; $("err-v").hidden=!bad; if (bad) return;
-    Store.put({id:newId("v"),k:"v",text:t,date:d,min:m,how:S.how,made:Date.now()}); $("lg-text").value=$("lg-min").value=""; toast("Logged"); });
-  $("copy-log").addEventListener("click",()=>copy(logText(),"Log copied"));
+    const old=Store.items.get(S.logId), {synced,...keep}=old||{}, x={...keep,id:old?old.id:newId("v"),k:"v",text:t,date:d,min:raw?m:0,how:S.how,lvl:S.lvl,ot:v("lg-ot"),lic:v("lg-lic"),made:old&&old.made||Date.now()}, gaps=logGaps(x);
+    S.logId=""; Store.put(x); editLog(); toast(gaps.length?`Logged. Still missing: ${andList(gaps)}`:old?"Saved":"Logged"); });
+  $("lg-cancel").addEventListener("click",()=>editLog());
+  $("copy-log").addEventListener("click",()=>copy(logText(),"Record copied"));
 }
 
 /* ---------- joint angles ---------- */
@@ -1930,14 +1984,14 @@ const showD=s=>{ const d=parseD(s); return d?d.toLocaleDateString(undefined,{yea
 const addYears=(d,n)=>{ const x=new Date(d); const m=x.getMonth(); x.setFullYear(x.getFullYear()+n); if (x.getMonth()!==m) x.setDate(0); return x; };
 const today0=()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; };
 const tidyN=v=>String(Math.round(v*100)/100);
-function creds(){ const saved=Store.of("r"); return [...CREDS.map(c=>({...c,...(Store.items.get(c.id)||{}),hint:c.hint,set:Store.items.has(c.id)})),...saved.filter(r=>!CREDS.some(c=>c.id===r.id)).sort((a,b)=>(a.made||0)-(b.made||0)).map(r=>({...r,set:true}))]; }
+function creds(){ const saved=Store.of("r"); return [...CREDS.map(c=>({...c,...(Store.items.get(c.id)||{}),name:c.name,hint:c.hint,set:!!c.due||Store.items.has(c.id)})),...saved.filter(r=>!CREDS.some(c=>c.id===r.id)).sort((a,b)=>(a.made||0)-(b.made||0)).map(r=>({...r,set:true}))]; }
 function credMath(r,credits){
   const due=parseD(r.due); if (!due) return null;
   const from=addYears(due,-(Number(r.years)||1)), mine=credits.filter(c=>(c.for||[]).includes(r.id)&&parseD(c.date)>from&&parseD(c.date)<=due);
   const got=mine.reduce((t,c)=>t+(Number(c.units)||0),0), need=Number(r.need)||0, days=Math.round((due-today0())/864e5), left=Math.max(0,need-got);
   return {due,from,got,need,left,days,months:Math.max(1,days/30.4),noProof:mine.filter(c=>!c.proof).length};
 }
-const span=d=>d>=60?`${Math.floor(d/30.4)} months`:d===1?"1 day":`${d} days`;
+const span=d=>d>=61?`${Math.floor(d/30.4)} months`:d===1?"1 day":`${d} days`;
 function credForm(c,done){
   const id="cf-"+c.id, inp=(k,l,a,v)=>{ const i=el("input",{class:"text",id:id+k,...a}); i.value=v??""; return [i,el("div",{},el("label",{class:"lab",for:id+k},l),i)]; };
   const [nm,nmB]=inp("n","Name",{maxlength:80,placeholder:"Such as a second state license"},c.name), [du,duB]=inp("d","Renew by",{type:"date"},c.due), [ne,neB]=inp("c","Credits needed",{type:"number",min:0,max:500,step:"0.25",inputmode:"decimal",placeholder:"None"},c.need);
@@ -1955,7 +2009,11 @@ function credCard(c,credits){
   if (edit){ if (c.hint) card.append(el("p",{class:"hint"},c.hint)); card.append(credForm(c)); return card; }
   if (!m){ card.append(el("p",{class:"hint"},c.hint||""),el("div",{class:"row"},el("button",{type:"button",class:"btn quiet",id:"set-"+c.id,onclick(){ S.edit=c.id; renderRenew(); $("cf-"+c.id+"d").focus(); }},"Set the date"))); return card; }
   card.append(el("p",{},`Renew by ${showD(c.due)}`));
-  if (late) card.append(el("div",{class:"nudge stop"},"This date has passed. If you haven't renewed, call your manager and the board before you treat."));
+  const nj=c.id==="r-state", kept=Store.items.get(c.id);
+  if (late){ const last=new Date(m.due); last.setDate(last.getDate()+30);
+    card.append(el("div",{class:"nudge stop"},!nj?"This date has passed. If you haven't renewed, call your manager and the board before you treat.":-m.days<=30?`This date has passed. Your license is still valid through ${showD(isoD(last))}, but renew now and pay the late fee. After that it's suspended.`:"If you haven't renewed, your license is suspended. Don't treat. Call your manager, and apply to the state to reinstate it.")); }
+  if (nj){ if (!/^\d{3}[13579]-09-30$/.test(c.due)) card.append(el("div",{class:"nudge"},"New Jersey licenses expire on September 30 of odd years, so check this date."));
+    card.append(el("p",{class:"hint"},c.due<"2028"?"The fee is $100, and the state sends a notice at least 60 days before. A new law asks for continuing education with any renewal the state receives on or after September 1, 2027. The number of credits wasn't out as of December 2026, so log your courses and save the certificates now.":"New Jersey asks for continuing education with each renewal. Get the number from njconsumeraffairs.gov/ot, then add it under Edit.")); }
   if (m.need){ const pc=Math.min(100,100*m.got/m.need);
     card.append(el("div",{class:"bar",role:"img","aria-label":`${tidyN(m.got)} of ${tidyN(m.need)} credits`},el("span",{class:"done",style:`width:${pc}%`})),
       el("p",{class:"num"},el("b",{},`${tidyN(m.got)} of ${tidyN(m.need)} credits`),m.left?late?`, ${tidyN(m.left)} short`:`, ${tidyN(m.left)} to go`+(m.days>60?`. That's about ${tidyN(Math.ceil(10*m.left/m.months)/10)} a month.`:"."):". You have enough."),
@@ -1964,8 +2022,8 @@ function credCard(c,credits){
   card.append(el("div",{class:"row"},
     el("button",{type:"button",class:"btn quiet",onclick(){ S.edit=c.id; renderRenew(); }},"Edit"),
     el("button",{type:"button",class:"btn quiet",onclick(){ saveFile("renewal-reminder.ics",icsFor(c),"text/calendar"); }},"Add to calendar"),
-    el("button",{type:"button",class:"btn quiet",onclick(){ const old=Store.items.get(c.id); Store.put({...old,due:isoD(addYears(m.due,Number(c.years)||1))}); toast(`Next date set to ${showD(isoD(addYears(m.due,Number(c.years)||1)))}`,()=>Store.put(old)); }},"I renewed it"),
-    el("button",{type:"button",class:"btn quiet",onclick(){ const old=Store.items.get(c.id); Store.del(c.id); toast("Removed",()=>Store.put(old)); }},"Remove")));
+    el("button",{type:"button",class:"btn quiet",onclick(){ const old=kept||{id:c.id,k:"r",name:c.name,due:c.due,years:c.years,need:c.need,made:Date.now()}, due=isoD(addYears(m.due,Number(c.years)||1)); Store.put({...old,due}); toast(`Next date set to ${showD(due)}`,()=>kept?Store.put(kept):Store.del(c.id)); }},"I renewed it"),
+    kept?el("button",{type:"button",class:"btn quiet",onclick(){ Store.del(c.id); toast(nj?"Back to the state's date":"Removed",()=>Store.put(kept)); }},nj?"Reset":"Remove"):null));
   return card;
 }
 function icsFor(c){
