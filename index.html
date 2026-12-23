@@ -414,6 +414,24 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
 .item.log .btn{padding:7px 12px;margin-top:8px}
 .item.log .gap{display:block;color:var(--warn);font-weight:700}
 #log-due{margin:10px 0}
+
+/* New Jersey checklist and courses */
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.steps{list-style:none;margin:0;padding:0;border-bottom:1.5px solid var(--line)}
+.steps li{border-top:1.5px solid var(--line);padding:8px 0 14px}
+.steps label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;font-weight:700}
+.steps input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.steps .on label span{color:var(--muted)}
+.steps .more{padding-left:36px;display:grid;gap:9px}
+.steps .more .row{gap:8px}
+.steps .more .btn,.course .btn{padding:7px 12px}
+.courses{margin:38px 0}
+.courses>h3{font-size:22px;font-weight:600;margin-bottom:8px}
+.courses>.hint{max-width:65ch;margin-bottom:14px}
+.course{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.course h4{margin:0}
+.course .row{margin-top:auto}
+.badge.plain{background:var(--sunk);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -651,7 +669,7 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
     </div>
     <div id="pane-renew" hidden>
       <h2>Keep your license and certification current</h2>
-      <p class="lede">Put in your dates once, then log each course as you finish it. The app can't send you alerts, so use “Add to calendar” for reminders at 90, 30 and 7 days.</p>
+      <p class="lede">Your New Jersey date is filled in. Add the others once, then log each course as you finish it. The app can't send you alerts, so use “Add to calendar” for reminders at 90, 30 and 7 days.</p>
       <div class="cols">
         <div class="panel">
           <h3>What's due</h3>
@@ -659,17 +677,34 @@ textarea.text{font:inherit;resize:vertical;min-height:92px;display:block}
           <button type="button" class="btn quiet" id="add-cred" style="margin-top:14px">Add something else</button>
         </div>
         <div class="panel">
+          <div class="sheet-head"><h3>New Jersey checklist</h3><span class="badge" id="nj-count"></span></div>
+          <p class="hint" id="nj-lede" style="margin-bottom:12px"></p>
+          <ul class="steps" id="nj-steps"></ul>
+        </div>
+      </div>
+      <div class="courses">
+        <h3>Where to find courses</h3>
+        <p class="hint">New Jersey hasn't said which courses it will accept, so start with ones that help with NBCOT too. That way the time isn't wasted. Grade Up isn't connected to any of these. Prices were checked in December 2026.</p>
+        <div class="cards" id="course-list"></div>
+        <div class="card" style="margin-top:14px"><h4>Before you sign up or pay</h4><ul><li>It says OTAs or COTAs can take it, not only OTs</li><li>It's from an AOTA Approved Provider, a college, a state association or a continuing education company</li><li>You get a certificate with your name, the title, the date and the hours</li><li>Ask your manager first. Some employers pay for courses or already have a subscription</li></ul></div>
+      </div>
+      <div class="cols">
+        <div class="panel">
           <h3>Log a credit</h3>
           <form id="form-c" class="credit-form" autocomplete="off">
             <div><label class="lab" for="cr-title">What was it?</label><input class="text" id="cr-title" maxlength="140" placeholder="Course, webinar or workshop"></div>
             <div class="fields"><div><label class="lab" for="cr-date">Date finished</label><input class="text" id="cr-date" type="date"></div><div><label class="lab" for="cr-units">Credits</label><input class="text num" id="cr-units" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="1.5"></div></div>
             <div><span class="lab" id="cr-for-l">Counts for</span><div class="chips" id="credit-for" role="group" aria-labelledby="cr-for-l"></div></div>
+            <div id="cr-nj-box"><label class="lab" for="cr-nj">New Jersey hours, if different</label><input class="text num" id="cr-nj" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="Same" style="max-width:160px"></div>
+            <div><span class="lab" id="cr-about-l">Was it about either of these?</span><div class="chips" id="credit-about" role="group" aria-labelledby="cr-about-l"></div></div>
             <label class="tickline" for="cr-proof"><input type="checkbox" id="cr-proof"><span>I saved the certificate</span></label>
             <div class="nudge stop" id="err-c" role="alert" hidden></div>
             <div><button type="submit" class="btn">Log it</button></div>
           </form>
-          <p class="hint" style="margin-top:12px">NBCOT counts 1 contact hour as 1 unit, and 0.1 CEU as 1 unit. New-hire orientation and yearly mandatory training don't count. Keep your proof for a full year after you renew, in case you're audited. New Jersey hasn't said what will count yet.</p>
-          <h3 style="margin-top:30px">Credits so far</h3>
+          <p class="hint" style="margin-top:12px">NBCOT counts 1 contact hour as 1 unit, or 1.25 if the course has a scored part at the end. 0.1 CEU is 1 contact hour. New Jersey counts hours only. New-hire orientation and yearly mandatory training don't count. Keep your proof for a full year after you renew, in case you're audited.</p>
+        </div>
+        <div class="panel">
+          <h3>Credits so far</h3>
           <ul class="list" id="credit-list"></ul>
         </div>
       </div>
@@ -1129,7 +1164,7 @@ const LOOK = [
     {t:"In the chart",li:["A note for each day you treat, with the date, what you did and how the client is doing, even if nothing changed","On each page: your name as it is on your license, OTA, your license number and your supervising OT","Your supervising OT countersigns your progress notes","To correct a signed note, add a new one with the date, time and your signature"]},
     {k:"warn",t:"E-stim, ultrasound and laser need training first",li:["This covers TENS, NMES, high-volt and microcurrent, ultrasound, iontophoresis, phonophoresis, diathermy and cold laser","You need a course that meets the state's rules: at least 30 hours, with hands-on practice in person. Keep the certificate and syllabus","Your supervising OT has to be qualified in them too, and has to watch you use each type on patients at least five times","Using them without all of that is professional misconduct","Hot and cold packs, paraffin, whirlpool, fluidotherapy and CPM don't need the course. Your OT can delegate those to you"]},
     {k:"warn",t:"Aides can't treat",li:["OT services can go only to licensed OTs and OTAs, temporary license holders and fieldwork students","Don't hand an aide any part of the treatment, even a routine part","Ask your OT what aides may do where you work, such as setup and cleaning","Helping someone practice without a license is misconduct for you too"]},
-    {t:"Renewing your license",li:["Every OTA license expires on September 30 of odd years. The next date is September 30, 2027","The renewal fee is $100. The state sends a notice at least 60 days before","For 30 days after that date your license is still valid, but you pay a late fee. After that it's suspended and you can't work as an OTA","New: renewals the state receives on or after September 1, 2027 need proof of continuing education. The number of credits wasn't out as of December 2026","One credit will be one hour of class. Expect some on ethics and New Jersey law"]},
+    {t:"Renewing your license",li:["Every OTA license expires on September 30 of odd years. The next date is September 30, 2027","The renewal fee is $100. The state sends a notice at least 60 days before","For 30 days after that date your license is still valid, but you pay a late fee. After that it's suspended and you can't work as an OTA","New: renewals the state receives on or after September 1, 2027 need proof of continuing education. The number of credits wasn't out as of December 2026","One credit will be one hour of class. Expect some on ethics and New Jersey law","There's a checklist and a list of courses in My file, under Renewals"]},
     {t:"Tell the state within 30 days",li:["A new address","A legal name change, by certified mail","Discipline in another state, or an employer's action that affects your right to practice"]},
     {t:"Also required",li:["Show your license to any client who asks","Report a colleague whose impairment or actions are a clear and immediate danger to the public"]}
   ]},
@@ -1163,6 +1198,7 @@ const SOURCES = [
   ["AOTA: Maximizing your clinical documentation","https://aota.org/-/media/corporate/files/practice/practice-essentials/quality/maximizing-your-clinical-documentation.pdf"],
   ["AOTA: Guidelines for supervision, roles and responsibilities (2020)","https://www.oregon.gov/otlb/Documents/AOTA%20Supervision%20Guidelines%20-%202020.pdf"],
   ["NBCOT: Renewal","https://www.nbcot.org/certification/renew"],
+  ["NBCOT: What counts and how many units","https://www.nbcot.org/-/media/PDFs/Renewal_Activities_Chart.pdf"],
   ["CMS: Claims Processing Manual, chapter 5","https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf"],
   ["CMS: Section GG coding decision tree","https://www.cms.gov/Medicare/Quality-Initiatives-Patient-Assessment-Instruments/IRF-Quality-Reporting/Downloads/GG-Self-Care-and-Mobility-Activities-Decision-Tree.pdf"],
   ["Joint ranges: federal rating chart, 38 CFR 4.71","https://www.law.cornell.edu/cfr/text/38/4.71"],
@@ -1201,6 +1237,19 @@ const CREDS = [
   {id:"r-nbcot",name:"NBCOT certification (COTA)",years:3,need:36,hint:"NBCOT asks for 36 units every 3 years. Renewal runs January to March, and there's a late fee after March 31 of your renewal year. Your exact date is in your MyNBCOT account."},
   {id:"r-state",name:"New Jersey OTA license",years:2,need:"",due:"2027-09-30",hint:"Every New Jersey OTA license expires on September 30 of odd years. It's separate from NBCOT, so renewing one doesn't renew the other."},
   {id:"r-cpr",name:"CPR card",years:2,need:"",hint:"Use the date on your card."}
+];
+
+/* Where to find courses: [name, cost, what, link, label, last day] */
+const COURSES = [
+  ["NBCOT Navigator","Free","Free while your COTA certification is active. Short patient cases and self-checks worth 0.25 to 2 units each, up to all 36 NBCOT units. One is on ethics.","https://www.nbcot.org/navigator","Open Navigator"],
+  ["Aspire OT","Free courses","Self-paced, including one on the value of OTAs. Needs a free account.","https://www.aspireoted.com/aspire-ot-free-online-courses","See free courses"],
+  ["OTs Role With Driving","Free, 3 hours","For OTs and COTAs, from Adaptive Mobility Services. Watch it any time.","https://adaptivemobility.thinkific.com/courses/1-2023","See the course"],
+  ["CDC: preventing falls (STEADI)","Free, 1¼ hours","How to screen older adults for fall risk and lower it. Needs a free account. Finish by March 17, 2027 to get the certificate.","https://www.train.org/cdctrain/course/1127315","See the course","2027-03-17"],
+  ["Saebo Academy","Free, 1 hour","Five ways to improve arm recovery after a stroke. For OTs and OTAs, from an equipment company.","https://www.saeboacademy.com/courses/5-ways-to-improve-motor-recovery","See the course"],
+  ["OT Potential","2 free in a 5-day trial","One of the two is on ethics and AI. Made for OTs and OTAs. No card needed.","https://otpotential.com/free-ot-ceus","See the trial"],
+  ["OccupationalTherapy.com","1 free, then $129 a year","One free one-hour course per license, no card needed. The yearly price covers unlimited courses.","https://www.occupationaltherapy.com/free-course","Get the free course"],
+  ["AOTA","Paid, less for members","The national OT association's own courses.","https://www.aota.org/career/continuing-education","See AOTA's courses"],
+  ["NJOTA","Dates vary","New Jersey's OT association. It runs a yearly conference and follows the new credit rule. Ask if a session gives contact hours.","https://www.njota.org/","See what's coming up"]
 ];
 
 const SAY = {
@@ -1830,6 +1879,39 @@ function wireLog(){
   $("copy-log").addEventListener("click",()=>copy(logText(),"Record copied"));
 }
 
+/* ---------- New Jersey continuing education: a checklist that starts over with each renewal, and course links ---------- */
+const NJ_PAGE="https://www.njconsumeraffairs.gov/ot", NJ_NEWS="https://www.njota.org/practice-act-modernization-2026", NJ_CHECKED="2026-12-23";
+const ABOUT=[["ethics","Ethics","ethics"],["law","New Jersey law","New Jersey law"]];
+const njCred=()=>creds().find(c=>c.id==="r-state");
+const njState=()=>{ const x=Store.items.get("n-nj")||{}, due=njCred().due; return {id:"n-nj",k:"n",due,done:x.due===due?x.done||{}:{},checked:x.checked||""}; };
+const njSet=p=>Store.put({...njState(),...p});
+const linkBtn=(t,u,label)=>el("a",{class:"btn quiet",href:u,target:"_blank",rel:"noopener","aria-label":label||t},t);
+function njSteps(){
+  const c=njCred(), m=credMath(c,Store.of("c")), n=njState(), need=Number(c.need)||0, first=c.due<"2028", last=n.checked>NJ_CHECKED?n.checked:NJ_CHECKED, stale=Math.round((today0()-parseD(last))/864e5)>60;
+  const on=a=>m.mine.filter(x=>(x.about||[]).includes(a)).reduce((t,x)=>t+worth(c,x),0), had=a=>{ const h=on(a); return h?` Logged so far: ${tidyN(h)} ${h===1?"credit":"credits"}.`:""; };
+  const notice=new Date(m.due); notice.setDate(notice.getDate()-60);
+  const add=()=>{ S.edit="r-state"; renderRenew(); const i=$("cf-r-statec"); i.scrollIntoView({block:"center"}); i.focus({preventScroll:true}); };
+  return [
+    {id:"number",t:need?`You need ${tidyN(need)} credits`:"Find out how many credits you need",on:need>0,flip:add,h:need?`You have ${tidyN(m.got)} logged. To change the number, use Edit on your license.`:`The state hadn't set a number when this was last checked on ${showD(last)}. Look again every month or two.`,warn:!need&&stale?"It's been more than two months. Time to look again.":"",
+      row:need?[linkBtn("State's page",NJ_PAGE)]:[linkBtn("State's page",NJ_PAGE),linkBtn("News on the law",NJ_NEWS),el("button",{type:"button",class:"btn quiet",id:"nj-today",onclick(){ njSet({checked:isoD(today0())}); toast("Noted. Look again in a month or two"); }},"No number yet"),el("button",{type:"button",class:"btn quiet",id:"nj-add",onclick:add},"Add the number")]},
+    {id:"ethics",t:"Take an ethics course",h:"The law calls for rules on ethics, so expect to need this. NBCOT Navigator has a free one below."+had("ethics")},
+    {id:"law",t:"Cover New Jersey law",h:(first?"The law calls for this too. What counts isn't set yet, so wait for the state before you pay for a course.":"Check the state's page for what counts.")+had("law")},
+    {id:"proof",t:"Save every certificate",h:m.mine.length?`${m.mine.length} ${m.mine.length===1?"course":"courses"} logged for New Jersey, ${tidyN(m.got)} ${m.got===1?"credit":"credits"}. `+(m.noProof?`${m.noProof} still ${m.noProof===1?"needs its certificate":"need certificates"} saved.`:"All certificates saved."):"Nothing logged for New Jersey yet. Log each course below when you finish it."},
+    {id:"addr",t:"Check that the state has your address",h:"The renewal notice goes there, and the post office won't forward it. If you move, tell the state within 30 days."},
+    {id:"renew",t:`Renew by ${showD(c.due)}`,h:`The notice should come by ${showD(isoD(notice))}. Have your certificates ready. Once you've renewed, tap “I renewed it” on your license and this list starts over.`,row:[linkBtn("State's page",NJ_PAGE,"State's page for renewing")]}
+  ].map(s=>({...s,on:s.on??!!n.done[s.id],flip:s.flip||(v=>njSet({done:{...njState().done,[s.id]:v}}))}));
+}
+function renderNJ(){
+  const box=$("nj-steps"), was=box.contains(document.activeElement)?document.activeElement.id:"", steps=njSteps(), first=njCred().due<"2028";
+  $("nj-lede").textContent=first?"A law signed in August 2026 asks for continuing education with any license renewal the state receives on or after September 1, 2027. One credit is one hour.":"New Jersey asks for continuing education with each license renewal. One credit is one hour.";
+  $("nj-count").textContent=`${steps.filter(s=>s.on).length} of ${steps.length} done`; $("nj-count").className="badge"+(steps.every(s=>s.on)?" ok":"");
+  box.replaceChildren(...steps.map(s=>{ const i=el("input",{type:"checkbox",id:"nj-"+s.id,"aria-describedby":"njh-"+s.id,onchange(){ const v=i.checked; if (s.id==="number") i.checked=s.on; s.flip(v); }}); i.checked=s.on;
+    return el("li",{class:s.on?"on":""},el("label",{for:"nj-"+s.id},i,el("span",{},s.t)),el("div",{class:"more"},el("p",{class:"hint",id:"njh-"+s.id},s.h),s.warn?el("div",{class:"nudge"},s.warn):null,s.row&&!(s.on&&s.id==="renew")?el("div",{class:"row"},...s.row):null)); }));
+  if (was&&$(was)) $(was).focus({preventScroll:true});
+  const now=isoD(today0());
+  $("course-list").replaceChildren(...COURSES.filter(c=>!c[5]||c[5]>=now).map(c=>el("div",{class:"card course"},el("h4",{},c[0]),el("span",{class:"badge "+(/^Free/.test(c[1])?"ok":"plain")},c[1]),el("p",{},c[2]),el("div",{class:"row"},linkBtn(c[4],c[3],`${c[4]}: ${c[0]}`)))));
+}
+
 /* ---------- joint angles ---------- */
 function svg(tag,a,...kids){ const e=document.createElementNS("http://www.w3.org/2000/svg",tag); for (const [k,v] of Object.entries(a||{})) if (v!=null) e.setAttribute(k,v); kids.flat().forEach(c=>{ if (c!=null) e.append(c); }); return e; }
 function gonioPic(j,deg){
@@ -1985,11 +2067,12 @@ const addYears=(d,n)=>{ const x=new Date(d); const m=x.getMonth(); x.setFullYear
 const today0=()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; };
 const tidyN=v=>String(Math.round(v*100)/100);
 function creds(){ const saved=Store.of("r"); return [...CREDS.map(c=>({...c,...(Store.items.get(c.id)||{}),name:c.name,hint:c.hint,set:!!c.due||Store.items.has(c.id)})),...saved.filter(r=>!CREDS.some(c=>c.id===r.id)).sort((a,b)=>(a.made||0)-(b.made||0)).map(r=>({...r,set:true}))]; }
+const worth=(r,c)=>r.id==="r-state"&&Number(c.nj)>0?Number(c.nj):Number(c.units)||0;
 function credMath(r,credits){
   const due=parseD(r.due); if (!due) return null;
   const from=addYears(due,-(Number(r.years)||1)), mine=credits.filter(c=>(c.for||[]).includes(r.id)&&parseD(c.date)>from&&parseD(c.date)<=due);
-  const got=mine.reduce((t,c)=>t+(Number(c.units)||0),0), need=Number(r.need)||0, days=Math.round((due-today0())/864e5), left=Math.max(0,need-got);
-  return {due,from,got,need,left,days,months:Math.max(1,days/30.4),noProof:mine.filter(c=>!c.proof).length};
+  const got=mine.reduce((t,c)=>t+worth(r,c),0), need=Number(r.need)||0, days=Math.round((due-today0())/864e5), left=Math.max(0,need-got);
+  return {due,from,mine,got,need,left,days,months:Math.max(1,days/30.4),noProof:mine.filter(c=>!c.proof).length};
 }
 const span=d=>d>=61?`${Math.floor(d/30.4)} months`:d===1?"1 day":`${d} days`;
 function credForm(c,done){
@@ -2013,7 +2096,7 @@ function credCard(c,credits){
   if (late){ const last=new Date(m.due); last.setDate(last.getDate()+30);
     card.append(el("div",{class:"nudge stop"},!nj?"This date has passed. If you haven't renewed, call your manager and the board before you treat.":-m.days<=30?`This date has passed. Your license is still valid through ${showD(isoD(last))}, but renew now and pay the late fee. After that it's suspended.`:"If you haven't renewed, your license is suspended. Don't treat. Call your manager, and apply to the state to reinstate it.")); }
   if (nj){ if (!/^\d{3}[13579]-09-30$/.test(c.due)) card.append(el("div",{class:"nudge"},"New Jersey licenses expire on September 30 of odd years, so check this date."));
-    card.append(el("p",{class:"hint"},c.due<"2028"?"The fee is $100, and the state sends a notice at least 60 days before. A new law asks for continuing education with any renewal the state receives on or after September 1, 2027. The number of credits wasn't out as of December 2026, so log your courses and save the certificates now.":"New Jersey asks for continuing education with each renewal. Get the number from njconsumeraffairs.gov/ot, then add it under Edit.")); }
+    card.append(el("p",{class:"hint"},c.due<"2028"?"The fee is $100, and the state sends a notice at least 60 days before. You'll need continuing education if the state receives your renewal on or after September 1, 2027. The New Jersey checklist has the steps.":"New Jersey asks for continuing education with each renewal. The New Jersey checklist has the steps.")); }
   if (m.need){ const pc=Math.min(100,100*m.got/m.need);
     card.append(el("div",{class:"bar",role:"img","aria-label":`${tidyN(m.got)} of ${tidyN(m.need)} credits`},el("span",{class:"done",style:`width:${pc}%`})),
       el("p",{class:"num"},el("b",{},`${tidyN(m.got)} of ${tidyN(m.need)} credits`),m.left?late?`, ${tidyN(m.left)} short`:`, ${tidyN(m.left)} to go`+(m.days>60?`. That's about ${tidyN(Math.ceil(10*m.left/m.months)/10)} a month.`:"."):". You have enough."),
@@ -2036,30 +2119,34 @@ function renderRenew(keepCards){
   const adding=S.edit==="new"?el("div",{class:"card cred"},el("div",{class:"sheet-head"},el("h4",{},"Something else to renew")),credForm({id:newId("r"),years:2})):null;
   if (!keepCards){ $("cred-list").replaceChildren(...list.map(c=>credCard(c,credits)),...(adding?[adding]:[])); $("add-cred").hidden=!!adding; }
   const f=S.credit; f.for=f.for.filter(id=>list.some(c=>c.id===id));
-  $("credit-for").replaceChildren(...list.filter(c=>c.id!=="r-cpr").map(c=>el("button",{type:"button",class:"chip",id:"cfor-"+c.id,"aria-pressed":String(f.for.includes(c.id)),onclick(e){ f.for=f.for.includes(c.id)?f.for.filter(x=>x!==c.id):[...f.for,c.id]; e.currentTarget.setAttribute("aria-pressed",String(f.for.includes(c.id))); }},c.name)));
+  $("credit-for").replaceChildren(...list.filter(c=>c.id!=="r-cpr").map(c=>el("button",{type:"button",class:"chip",id:"cfor-"+c.id,"aria-pressed":String(f.for.includes(c.id)),onclick(e){ f.for=f.for.includes(c.id)?f.for.filter(x=>x!==c.id):[...f.for,c.id]; e.currentTarget.setAttribute("aria-pressed",String(f.for.includes(c.id))); $("cr-nj-box").hidden=!f.for.includes("r-state"); }},c.name)));
+  $("cr-nj-box").hidden=!f.for.includes("r-state"); f.about=f.about||[];
+  $("credit-about").replaceChildren(...ABOUT.map(([id,t])=>el("button",{type:"button",class:"chip","aria-pressed":String(f.about.includes(id)),onclick(e){ f.about=f.about.includes(id)?f.about.filter(x=>x!==id):[...f.about,id]; e.currentTarget.setAttribute("aria-pressed",String(f.about.includes(id))); }},t)));
   const nm=id=>(list.find(c=>c.id===id)||{}).name;
   $("credit-list").replaceChildren(...(credits.length?credits:[null]).map(x=>{ if (!x) return el("li",{class:"hint",style:"padding:10px 0"},"No credits logged yet.");
     const c=el("input",{type:"checkbox",id:"pf-"+x.id,onchange(){ Store.put({...x,proof:c.checked}); }}); c.checked=!!x.proof;
-    return el("li",{class:"item credit"},el("div",{style:"overflow-wrap:anywhere"},el("b",{},x.text),el("span",{class:"hint num",style:"display:block"},`${showD(x.date)}, ${tidyN(Number(x.units)||0)} ${Number(x.units)===1?"credit":"credits"}`+((x.for||[]).map(nm).filter(Boolean).length?`. Counts for ${andList(x.for.map(nm).filter(Boolean))}.`:". Not counted anywhere yet.")),el("label",{for:"pf-"+x.id},c,el("span",{},"Proof saved"))),
+    return el("li",{class:"item credit"},el("div",{style:"overflow-wrap:anywhere"},el("b",{},x.text),el("span",{class:"hint num",style:"display:block"},`${showD(x.date)}, ${tidyN(Number(x.units)||0)} ${Number(x.units)===1?"credit":"credits"}${Number(x.nj)>0&&(x.for||[]).includes("r-state")?` (${tidyN(Number(x.nj))} for New Jersey)`:""}${(x.about||[]).length?`, on ${andList(ABOUT.filter(a=>x.about.includes(a[0])).map(a=>a[2]))}`:""}`+((x.for||[]).map(nm).filter(Boolean).length?`. Counts for ${andList(x.for.map(nm).filter(Boolean))}.`:". Not counted anywhere yet.")),el("label",{for:"pf-"+x.id},c,el("span",{},"Proof saved"))),
       el("button",{type:"button",class:"x",id:"rm-"+x.id,"aria-label":"Delete: "+x.text,onclick(){ Store.del(x.id); toast("Deleted",()=>Store.put(x)); }},"×")); }));
+  renderNJ();
 }
 function renewText(){
   const credits=Store.of("c"), out=creds().filter(c=>c.set).map(c=>{ const m=credMath(c,credits); return `${c.name}: renew by ${showD(c.due)}`+(m&&m.need?`, ${tidyN(m.got)} of ${tidyN(m.need)} credits`:""); });
-  const rows=credits.sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(x=>`${x.date}  ${tidyN(Number(x.units)||0)}  ${x.text}${x.proof?"":" (no proof saved)"}`);
+  const rows=credits.sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(x=>`${x.date}  ${tidyN(Number(x.units)||0)}${Number(x.nj)>0?` (${tidyN(Number(x.nj))} New Jersey)`:""}  ${x.text}${(x.about||[]).length?` [${ABOUT.filter(a=>x.about.includes(a[0])).map(a=>a[1]).join(", ")}]`:""}${x.proof?"":" (no proof saved)"}`);
   return [out.join("\n"),rows.length?"Credits\n"+rows.join("\n"):""].filter(Boolean).join("\n\n");
 }
 function wireRenew(){
   const f=S.credit; $("cr-date").value=f.date||isoD(today0());
-  $("form-c").addEventListener("submit",e=>{ e.preventDefault(); const t=$("cr-title").value.trim(), u=Number($("cr-units").value), d=$("cr-date").value;
-    const bad=!t?"Say what it was.":!parseD(d)?"Pick the date you finished it.":!(u>0&&u<=200)?"Enter how many credits it was worth.":"";
+  $("form-c").addEventListener("submit",e=>{ e.preventDefault(); const t=$("cr-title").value.trim(), u=Number($("cr-units").value), d=$("cr-date").value, nj=f.for.includes("r-state")?Math.round(100*Number($("cr-nj").value))/100:0;
+    const bad=!t?"Say what it was.":!parseD(d)?"Pick the date you finished it.":!(u>0&&u<=200)?"Enter how many credits it was worth.":!(nj>=0&&nj<=200)?"Check the New Jersey hours, or leave them blank.":"";
     $("err-c").textContent=bad; $("err-c").hidden=!bad; if (bad) return;
-    Store.put({id:newId("c"),k:"c",text:t,date:d,units:Math.round(u*100)/100,for:[...f.for],proof:$("cr-proof").checked,made:Date.now()});
-    $("cr-title").value=$("cr-units").value=""; $("cr-proof").checked=false; toast("Credit logged"); });
+    Store.put({id:newId("c"),k:"c",text:t,date:d,units:Math.round(u*100)/100,for:[...f.for],about:[...f.about],nj:nj>0&&nj!==Math.round(u*100)/100?nj:0,proof:$("cr-proof").checked,made:Date.now()});
+    if (f.for.includes("r-state")&&f.about.length){ const m=credMath(njCred(),[]), at=parseD(d); if (at>m.from&&at<=m.due) njSet({done:{...njState().done,...Object.fromEntries(f.about.map(a=>[a,true]))}}); }
+    f.about=[]; renderRenew(true); $("cr-nj").value=$("cr-title").value=$("cr-units").value=""; $("cr-proof").checked=false; toast("Credit logged"); });
   $("add-cred").addEventListener("click",()=>{ S.edit="new"; renderRenew(); const i=$("cred-list").querySelector(".cred:last-child input"); if (i) i.focus(); });
   $("copy-renew").addEventListener("click",()=>copy(renewText(),"Log copied"));
   $("save-backup").addEventListener("click",()=>saveFile("grade-up-backup.json",JSON.stringify({app:"grade-up",v:1,items:[...Store.items.values()].map(({synced,...x})=>x)},null,1),"application/json"));
   $("load-backup").addEventListener("change",async e=>{ const file=e.target.files[0]; e.target.value=""; if (!file) return;
-    try { const j=JSON.parse(await file.text()), ok=(j.app==="grade-up"&&Array.isArray(j.items)?j.items:[]).filter(x=>x&&typeof x.id==="string"&&/^[a-z]-[\w-]{1,60}$/.test(x.id)&&["q","w","s","r","c","p","i","f","v"].includes(x.k)); if (!ok.length) return toast("That file isn't a Grade Up backup");
+    try { const j=JSON.parse(await file.text()), ok=(j.app==="grade-up"&&Array.isArray(j.items)?j.items:[]).filter(x=>x&&typeof x.id==="string"&&/^[a-z]-[\w-]{1,60}$/.test(x.id)&&["q","w","s","r","c","p","i","f","v","n"].includes(x.k)); if (!ok.length) return toast("That file isn't a Grade Up backup");
       ok.forEach(x=>Store.put(x)); toast(`Loaded ${ok.length} ${ok.length===1?"item":"items"}`); } catch(_){ toast("That file couldn't be read"); } });
 }
 

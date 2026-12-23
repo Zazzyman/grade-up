@@ -6,7 +6,7 @@ Free on-the-job help for occupational therapy assistants (OTAs). It works best o
 - **Ideas**: treatment ideas sorted by goal, with easier and harder versions, saved favorites and your own ideas, plus plain-language handouts to print, share or copy
 - **Look up**: transfers and safety, common diagnoses, joint angles, blood pressure, grip and weight-bearing math, adaptive equipment, precautions, stop signs, what to say in hard moments, help levels, roles, New Jersey rules and short forms
 - **Today**: a visit timer, billing units counted two ways, notes still to write, and productivity math
-- **My file**: questions and wins for supervision, the supervision record New Jersey requires, and renewal dates and credits for certification and licenses
+- **My file**: questions and wins for supervision, the supervision record New Jersey requires, renewal dates and credits for certification and licenses, and a New Jersey continuing education checklist with links to courses
 
 There is no build step. `index.html` is the whole app, `sw.js` keeps a copy on the device for use without a signal, and the manifest and icons let it sit on a home screen.
 
