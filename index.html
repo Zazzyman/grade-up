@@ -484,6 +484,7 @@ input[type=checkbox]:checked::before{transform:none}
 @keyframes bloom{0%{clip-path:circle(0 at 50% 50%)}22%,82%{clip-path:circle(75% at 50% 50%)}100%{clip-path:circle(0 at 50% 50%)}}
 
 @media (max-width:899px){
+  main{overflow-x:clip}
   body.inner .chrome{padding-top:0;padding-bottom:0}
   body.inner .chrome h1,body.inner #pop,body.inner claude-share{display:none}
   body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--dock) + 34px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none;z-index:9}
