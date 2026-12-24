@@ -1,11 +1,21 @@
 /* Keeps a copy of the app on the device so it opens without a signal.
    With a signal, the newest version always wins. Nothing you type passes through here. */
-const CACHE = "grade-up-2";
+const CACHE = "grade-up-3";
 const CORE = ["./", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png"];
 const FONTS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];
 
+/* The lettering comes along on the first visit too. If it can't, the app still installs and tries again as it's used. */
+async function lettering(c) {
+  const page = await (await c.match("./")).text(), sheet = (page.match(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/) || [])[1];
+  if (!sheet) return;
+  const url = sheet.replace(/&amp;/g, "&"), css = await fetch(url, {mode: "cors"}), text = await css.clone().text();
+  await c.put(url, css);
+  const latin = [...text.matchAll(/\/\* latin \*\/[^}]*?url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map(m => m[1]);
+  await Promise.all([...new Set(latin)].map(async u => { const r = await fetch(u, {mode: "cors"}); if (r.ok) await c.put(u, r); }));
+}
+
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: "reload"}))).then(() => lettering(c).catch(() => {}))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -30,6 +40,6 @@ self.addEventListener("fetch", e => {
     if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
     e.respondWith(newest(req, req.mode === "navigate" ? "./" : url.origin + url.pathname));
   } else if (FONTS.includes(url.origin)) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => keep(req, r))));
+    e.respondWith(caches.match(req, {ignoreVary: true}).then(hit => hit || fetch(req).then(r => keep(req, r))));
   }
 });

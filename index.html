@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <title>Grade Up for OT assistants</title>
 <meta name="description" content="Free on-the-job help for occupational therapy assistants: visit notes, goals, treatment ideas, patient handouts, a visit timer with billing units, transfers, joint angles, equipment, diagnoses and renewal dates.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade Up">
+<meta property="og:title" content="Grade Up">
+<meta property="og:description" content="On-the-job help for OT assistants">
+<meta property="og:url" content="https://zazzyman.github.io/grade-up/">
+<meta property="og:image" content="https://zazzyman.github.io/grade-up/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grade Up, on-the-job help for OT assistants">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="Grade Up">
 <meta name="theme-color" content="#ECE6F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1B1322" media="(prefers-color-scheme: dark)">
@@ -61,7 +71,8 @@ ul,ol{list-style:none}
 h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
 select.text{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23877C93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 7.500 10 12l4.500-4.500'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:18px;padding-right:36px;text-overflow:ellipsis}
-button{cursor:pointer;touch-action:manipulation}
+button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html.big main{zoom:1.12}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h2:focus{outline:none}
@@ -74,7 +85,11 @@ h2:focus{outline:none}
 
 /* top row and dock */
 .chrome{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:12px}
-.chrome h1{font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--accent)}
+.chrome h1{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--accent);min-height:50px}
+.mk{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:4.200;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgba(90,20,52,.3))}
+.mk rect{fill:#7A1F45;stroke:none}
+.hd{display:none;color:var(--muted);font-weight:600;font-size:16px}
+.gear{display:none;border:0;border-radius:14px;width:46px;height:46px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);color:var(--accent);place-items:center}
 .seg{display:inline-flex;background:var(--sunk);border-radius:12px;padding:3px;max-width:100%}
 .seg button{border:0;background:none;border-radius:10px;padding:6px 14px;min-height:44px;min-width:46px;font-weight:600;font-size:16px;color:var(--muted);transition:background .2s,color .2s}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(30,15,40,.16)}
@@ -101,13 +116,15 @@ main.wrap{padding-top:14px;padding-bottom:70px}
 
 /* the one bold card on a main screen */
 .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 16px;width:100%;border:0;border-radius:26px;padding:24px 22px;background:var(--hero);color:#fff;text-align:left;box-shadow:0 22px 40px -24px rgba(90,20,52,.85);transition:transform .25s var(--ease)}
-.hero::before{content:"";position:absolute;z-index:-1;top:-60%;right:20px;width:58px;height:240%;transform:rotate(38deg);opacity:.5;
-  background:linear-gradient(90deg,transparent 7px,rgba(240,194,84,.75) 7px 9px,transparent 9px calc(100% - 9px),rgba(240,194,84,.75) calc(100% - 9px) calc(100% - 7px),transparent calc(100% - 7px)),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,rgba(255,255,255,.02) 2px 5px)}
-.hero:has(.ring)::before{opacity:.26}
+.hero::before{content:"";position:absolute;z-index:-1;top:-60%;right:14px;width:66px;height:240%;transform:rotate(38deg);opacity:.85;box-shadow:0 0 26px rgba(20,2,12,.5);
+  background:linear-gradient(90deg,transparent 9px,rgba(242,199,92,.82) 9px 12px,transparent 12px calc(100% - 12px),rgba(242,199,92,.82) calc(100% - 12px) calc(100% - 9px),transparent calc(100% - 9px)),linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px calc(100% - 1px),rgba(0,0,0,.25) calc(100% - 1px)),repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 1.5px,transparent 1.5px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 1.5px,transparent 1.5px 4px),rgba(255,255,255,.06)}
+.hero:has(.ring)::before{opacity:.3}
 button.hero:active{transform:scale(.985)}
 .hero b{display:block;font:900 27px/1.1 var(--display);letter-spacing:-.02em}
-.hero span.h-s{display:block;margin-top:6px;color:rgba(255,255,255,.86);font-size:16.5px;line-height:1.4}
+.hero span.h-s{display:block;max-width:250px;margin-top:6px;color:rgba(255,255,255,.86);font-size:16.5px;line-height:1.4}
 .hero .cta{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#5B1534;border-radius:13px;padding:0 18px;min-height:46px;font:800 17px/1 var(--display)}
+.btn.ghost{background:rgba(255,255,255,.15);color:#fff}
+.cf-acts{grid-column:1/-1}
 .hero .cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .hero :focus-visible,.hero:focus-visible{outline-color:var(--gold)}
 .ring{position:relative;display:grid;place-items:center;width:var(--s,84px);height:var(--s,84px);font:900 calc(var(--s,84px)*.3)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -127,9 +144,25 @@ button.hero:active{transform:scale(.985)}
 .tile:active{transform:scale(.965)}
 .tile.crit,.tile.crit .ico{color:var(--crit)}
 .tile.crit{background:var(--crit-soft)}
-#ideas-menu{margin-top:18px}
-.tiles .menu-h{grid-column:1/-1;margin:14px 4px 0}
-.tiles .menu-h:first-child{margin-top:2px}
+.tile.soft{background:var(--accent-soft);box-shadow:none;color:var(--accent)}
+.tile.soft .badge{background:var(--accent);color:var(--on-accent)}
+#look-tiles>.menu-h:first-child{margin-top:4px}
+#look-tiles .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:899px){.tile.fill{grid-column:span 2}}
+@media (max-width:480px){html.big .tiles,html.big #look-tiles .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.big .tile.fill{grid-column:auto}html.big #look-tiles .tile:last-child:nth-child(odd){grid-column:span 2}}
+@media (max-width:384px){html:not(.big) .tiles:not(.two) .tile{padding-left:10px;padding-right:6px;font-size:15px}}
+/* one line on the first screen, only when something needs her */
+#write-top{display:grid;gap:10px}
+#write-top:not(:empty){margin-bottom:12px}
+.heads{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px 8px 16px;border:0;border-radius:18px;background:var(--warn-soft);color:var(--warn);font:700 16.5px/1.25 var(--display);text-align:left}
+.heads>span,.heads.two button>span{flex:1;min-width:0}
+.heads .ico{width:23px;height:23px}
+.heads .chev{stroke:currentColor}
+.heads.bad{background:var(--crit-soft);color:var(--crit)}
+.heads.two{padding:0 4px 0 0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);color:var(--ink)}
+.heads.two button:first-child{flex:1;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 0 8px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.heads.two .ico{color:var(--accent)}
+.heads.two .chev{display:none}
 .tiles.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
 .tiles.two .tile{min-height:108px;padding:16px;font-size:18px}
 .tile .badge{position:absolute;top:14px;right:12px}
@@ -316,6 +349,52 @@ input[type=checkbox]:checked::before{transform:none}
 .tries{display:grid;grid-template-columns:50px repeat(3,minmax(0,1fr));gap:8px;align-items:center}
 .tool input.num{padding-left:10px;padding-right:6px}
 
+/* rating scales: the line for the note opens under the grade */
+.grades{display:grid;border-radius:16px;background:var(--chip);overflow:hidden}
+.grade-b{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:50px;padding:9px 14px 9px 18px;border:0;background:none;text-align:left;line-height:1.35;transition:background .18s}
+.wide .grade-b{grid-template-columns:62px minmax(0,1fr)}
+.grade-b+.grade-b,.lv-in+.grade-b{border-top:1px solid var(--line)}
+.grade-b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--p)}
+.grade-b b{font:800 18px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.grade-b[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.grade-b:focus-visible{outline-offset:-4px}
+.lv-in{display:grid;gap:13px;padding:14px 14px 16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);animation:drop .3s var(--ease)}
+.sw{font:900 50px/1 var(--display);letter-spacing:-.04em;margin:4px 0 2px}
+
+/* home screen steps */
+.how{display:grid;gap:16px}
+.how li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.how .ico{box-sizing:content-box;width:24px;height:24px;padding:8px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.how b{display:block;font:700 17.5px/1.3 var(--display);padding-top:2px}
+.how small{display:block;color:var(--muted);font-size:15.5px;line-height:1.4;margin-top:2px}
+
+/* the welcome */
+.hello{position:fixed;inset:0;z-index:95;overflow:auto;display:grid;place-items:center;color:#fff;--accent:#F2C75C;padding:max(26px,env(safe-area-inset-top,0px)) 24px max(26px,env(safe-area-inset-bottom,0px));background:radial-gradient(90% 45% at 50% 50%,#8E2A56,transparent 75%),linear-gradient(#2A0D21,#5F1737 50%,#2A0D21)}
+.he-in{width:min(390px,100%);display:grid;justify-items:center;text-align:center;gap:8px}
+.he-in .mo-buckle{width:84px;height:94px;border-radius:20px;padding:9px;animation:none;margin-bottom:10px}
+.he-in .mo-buckle svg{width:48px;height:48px}
+.he-in .mo-buckle path{stroke-dashoffset:0;animation:none}
+.he-in h2{font-size:38px;font-weight:900;letter-spacing:-.03em}
+#hello-s{color:rgba(255,255,255,.88);font-size:18px;line-height:1.4;max-width:30ch}
+#hello-body{width:100%;display:grid;gap:22px;margin-top:22px;text-align:left}
+.hello .text{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);color:#fff;min-height:54px;font-size:18px}
+.hello .text::placeholder{color:rgba(255,255,255,.66)}
+.hello .seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.13)}
+.hello .seg button{color:rgba(255,255,255,.88)}
+.hello .seg button[aria-pressed="true"]{background:#fff;color:#5B1534}
+.hello .btn{min-height:54px;font-size:18px;justify-content:center}
+.hello .form{gap:20px}
+.hello .form .btn{margin-top:6px}
+.he-f{text-align:center;color:rgba(255,255,255,.78);font-size:15.5px}
+.hello .how .ico{background:rgba(255,255,255,.14);color:#fff}
+.hello .how small{color:rgba(255,255,255,.8)}
+.hello:not(.in) .he-in{visibility:hidden}
+.hello.in .he-in>:not(.mo-buckle){animation:lift .55s var(--ease) backwards}
+.hello.in .he-in>:nth-child(3){animation-delay:.07s}
+.hello.in .he-in>:nth-child(4){animation-delay:.16s}
+.hello.bye{pointer-events:none;animation:leave .56s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes leave{from{clip-path:circle(75% at 50% 50%)}to{clip-path:circle(0 at 50% 50%)}}
+
 /* handouts */
 .hand-grid{display:grid;gap:16px}
 .handout{background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);border-radius:22px;padding:24px 20px 20px;font-size:18px;line-height:1.5}
@@ -361,14 +440,16 @@ input[type=checkbox]:checked::before{transform:none}
 .cols{display:grid;gap:28px}
 .clockface{padding:22px}
 .cf-t{font:900 58px/1 var(--display);letter-spacing:-.045em}
-.cf-s{margin-top:8px;color:rgba(255,255,255,.86);font-size:16px;line-height:1.35}
+.cf-s{max-width:270px;margin-top:8px;color:rgba(255,255,255,.86);font-size:16px;line-height:1.35}
 .clockface .btn{grid-column:1/-1;justify-self:start}
 .hero+.card{margin-top:12px}
 #code-rows{display:grid;gap:14px}
 .crow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .crow.can-x{grid-template-columns:minmax(0,1fr) 44px}
 .crow select{min-width:0;text-overflow:ellipsis}
+
 .crow .set{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
+.crow .set.one{grid-template-columns:minmax(0,1fr)}
 .minbox{position:relative}
 .minbox span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .minbox input{padding-right:46px;-moz-appearance:textfield;appearance:textfield}
@@ -454,6 +535,7 @@ input[type=checkbox]:checked::before{transform:none}
 .in-buckle svg,.mo-buckle svg{width:64px;height:64px;fill:none;stroke:#7A1F45;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .in-buckle path,.mo-buckle path{stroke-dasharray:90;stroke-dashoffset:90}
 .in-buckle::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-18deg)}
+.intro:not(.play) .in-belt,.intro:not(.play) .in-buckle,.intro:not(.play) b,.intro:not(.play) span{visibility:hidden}
 .intro.play .in-l{animation:in-l 2.2s both}
 .intro.play .in-r{animation:in-r 2.2s both}
 .intro.play .in-buckle{animation:in-b 2.2s both}
@@ -463,6 +545,11 @@ input[type=checkbox]:checked::before{transform:none}
 .intro.play .in-dn span{animation:in-s .55s .68s var(--ease) both}
 .intro.play .in-up{animation:part-u .62s 1.58s cubic-bezier(.7,0,.2,1) forwards}
 .intro.play .in-dn{animation:part-d .62s 1.58s cubic-bezier(.7,0,.2,1) forwards}
+/* first time: the halves melt into the welcome, and the buckle travels to its place there */
+.intro.first.play .in-up,.intro.first.play .in-dn{animation:gone .42s 1.55s ease-in-out forwards}
+.intro.first.play .in-buckle{animation:in-b1 2.2s both}
+@keyframes gone{to{opacity:0}}
+@keyframes in-b1{0%,13%{opacity:0;transform:scale(1.5)}20%{opacity:1;transform:scale(.93)}25%,70%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.6,0,.2,1)}98%,100%{opacity:1;transform:translateY(var(--by,0)) scale(var(--bs,.75))}}
 @keyframes in-l{0%{transform:translateX(-101%);animation-timing-function:cubic-bezier(.5,0,.2,1)}20%{transform:translateX(2%)}24%,68%{transform:none;animation-timing-function:cubic-bezier(.6,0,.7,.3)}84%,100%{transform:translateX(-104%)}}
 @keyframes in-r{0%{transform:translateX(101%);animation-timing-function:cubic-bezier(.5,0,.2,1)}20%{transform:translateX(-2%)}24%,68%{transform:none;animation-timing-function:cubic-bezier(.6,0,.7,.3)}84%,100%{transform:translateX(104%)}}
 @keyframes in-b{0%,13%{opacity:0;transform:scale(1.5)}20%{opacity:1;transform:scale(.93)}25%,67%{opacity:1;transform:none}78%,100%{opacity:0;transform:scale(.7)}}
@@ -486,7 +573,10 @@ input[type=checkbox]:checked::before{transform:none}
 @media (max-width:899px){
   main{overflow-x:clip}
   body.inner .chrome{padding-top:0;padding-bottom:0}
-  body.inner .chrome h1,body.inner #pop,body.inner claude-share{display:none}
+  body.inner .chrome h1,body.inner #pop,body.inner claude-share,body.inner .hd,body.inner .gear{display:none!important}
+  body[data-tab="minutes"] #pop,body[data-tab="file"] #pop{display:none}
+  body[data-tab="minutes"] .hd{display:block}
+  body[data-tab="file"] .gear{display:grid}
   body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--dock) + 34px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none;z-index:9}
   .tabs{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 20px));height:var(--dock)}
   .tabs button{flex-direction:column;gap:3px}
@@ -533,16 +623,31 @@ input[type=checkbox]:checked::before{transform:none}
   <i class="in-belt in-l"></i><i class="in-belt in-r"></i>
   <div class="in-buckle"><svg viewBox="0 0 60 60"><path d="M30 48V14M14.500 28.500 30 13l15.500 15.500"/></svg></div>
 </div>
+<div class="hello" id="hello" hidden role="dialog" aria-modal="true" aria-labelledby="hello-t"><div class="he-in">
+  <div class="mo-buckle" id="hello-b"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 48V14M14.500 28.500 30 13l15.500 15.500"/></svg></div>
+  <h2 id="hello-t" tabindex="-1"></h2><p id="hello-s"></p><div id="hello-body"></div></div></div>
 <script>
-/* The opening plays on the first open of the day. Any tap skips it, and it never plays for people who ask for less motion. */
-(function(){ var box=document.getElementById("intro"), day=new Date().toDateString(), key="gradeup:opened";
-  window.playIntro=function(){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; box.className="intro"; box.hidden=false; void box.offsetWidth; box.classList.add("play"); document.documentElement.classList.add("opening");
-    var end=function(){ clearTimeout(t); box.hidden=true; box.onclick=null; document.documentElement.classList.remove("opening"); }, t=setTimeout(end,2250); box.onclick=function(){ box.classList.add("skip"); setTimeout(end,240); }; };
-  try { var h=location.hash.slice(1); if (localStorage.getItem(key)!==day&&(!h||h==="write")){ localStorage.setItem(key,day); playIntro(); } } catch(e){} })();
+/* Her colors and text size go on before anything is drawn. */
+function barColor(t){ document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.content=(t||(m.media.indexOf("dark")>0?"dark":"light"))==="dark"?"#1B1322":"#ECE6F0"; }); }
+try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.theme){ document.documentElement.setAttribute("data-theme",gp.theme); barColor(gp.theme); } if (gp.big) document.documentElement.classList.add("big"); } catch(e){}
+/* The opening plays on the first open of the day. Any tap skips it, and it never plays for people who ask for less motion.
+   The very first time, it waits for the welcome screen to be ready and hands over to it. */
+(function(){ var root=document.documentElement, box=document.getElementById("intro"), day=new Date().toDateString(), key="gradeup:opened", bars=[], dyed=false;
+  var tint=window.barTint=function(on){ if (on===dyed) return; dyed=on; if (!bars.length) document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ bars.push([m,m.content]); }); bars.forEach(function(b){ if (on) b[1]=b[0].content; b[0].content=on?"#2A0D21":b[1]; }); };
+  window.introUp=function(first){ box.className="intro"+(first?" first":""); box.hidden=false; root.classList.add("opening"); tint(true); };
+  window.playIntro=function(first,done){ if (matchMedia("(prefers-reduced-motion: reduce)").matches){ if (done) done(); return; }
+    if (box.hidden) introUp(first); var over=false, t, end=function(){ if (over) return; over=true; clearTimeout(t); box.hidden=true; box.onclick=null; root.classList.remove("opening"); if (done) done(); else tint(false); };
+    box.onclick=function(){ box.classList.add("skip"); setTimeout(end,240); };
+    /* wait a moment for the lettering, so the name never changes shape on screen */
+    var ready=document.fonts&&document.fonts.load?document.fonts.load('900 52px "Red Hat Display"'):Promise.resolve();
+    Promise.race([ready,new Promise(function(r){ setTimeout(r,700); })]).catch(function(){}).then(function(){ if (over) return; box.classList.add("play"); t=setTimeout(end,2250); }); };
+  window.firstRun=false;
+  try { var h=location.hash.slice(1), seen=localStorage.getItem(key); if (!h||h==="write"){ if (!seen&&!localStorage.getItem("gradeup:items")&&!localStorage.getItem("gradeup:prefs")) firstRun=true;
+    if (seen!==day){ localStorage.setItem(key,day); if (firstRun){ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) introUp(true); } else playIntro(); } } } catch(e){} })();
 </script>
 
 <header class="chrome wrap">
-  <h1>Grade Up</h1>
+  <h1><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9.500"/><path d="M16 24.500V8.500M9 15l7-7 7 7"/></svg>Grade Up</h1>
   <nav class="tabs" aria-label="Sections">
     <i class="pip" aria-hidden="true"></i>
     <button type="button" id="tab-write"></button>
@@ -555,6 +660,8 @@ input[type=checkbox]:checked::before{transform:none}
     <button type="button" id="pop-adult" aria-pressed="true">Adults</button>
     <button type="button" id="pop-kids" aria-pressed="false">Kids</button>
   </div>
+  <span class="hd num" id="hd-date"></span>
+  <button type="button" class="gear" id="hd-gear" aria-label="Settings"></button>
 </header>
 
 <main class="wrap">
@@ -562,7 +669,9 @@ input[type=checkbox]:checked::before{transform:none}
 
   <!-- Write -->
   <section class="screen" id="s-write" hidden>
-    <h2 tabindex="-1">What do you need to write?</h2>
+    <h2 tabindex="-1" id="hi"></h2>
+    <p class="lead">What do you need to write?</p>
+    <div id="write-top"></div>
     <div id="write-hero"></div>
     <div class="tiles two" id="write-tiles"></div>
     <p class="foot">Leave out names, room numbers and birth dates. Drafts clear when you close the app.</p>
@@ -625,7 +734,7 @@ input[type=checkbox]:checked::before{transform:none}
   </section>
 
   <!-- Ideas -->
-  <section class="screen" id="s-ideas" hidden><h2 tabindex="-1">What are they working on?</h2><div class="tiles" id="idea-goals"></div><div id="ideas-menu"></div></section>
+  <section class="screen" id="s-ideas" hidden><h2 tabindex="-1">What are they working on?</h2><div class="tiles" id="idea-goals"></div></section>
 
   <section class="screen" id="s-idea" hidden>
     <h2 tabindex="-1" id="idea-h"></h2>
@@ -667,7 +776,7 @@ input[type=checkbox]:checked::before{transform:none}
   <section class="screen" id="s-lookup" hidden>
     <h2 tabindex="-1">Look something up</h2>
     <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.300"/><path d="M15.200 15.200 20.500 20.500"/></svg><input class="text" id="look-q" type="search" aria-label="Search everything" placeholder="Try stroke, sock, grip or dizzy"></div>
-    <div class="tiles" id="look-tiles"></div>
+    <div id="look-tiles"></div>
     <p id="look-none" class="hint" hidden></p>
     <div id="look-out"></div>
     <p class="foot" id="look-foot">Medical orders, your facility's policy and New Jersey's rules always win. <button type="button" class="link" id="to-sources">Sources</button></p>
@@ -682,7 +791,7 @@ input[type=checkbox]:checked::before{transform:none}
         <div class="hero clockface">
           <div class="cf"><p class="cf-t num" id="cf-time" role="timer" aria-live="off">0:00</p><p class="cf-s" id="timer-line"></p></div>
           <div id="unit-ring"></div>
-          <button type="button" class="btn light" id="add-visit">Add visit to today</button>
+          <div class="row cf-acts"><button type="button" class="btn light" id="add-visit">Add visit to today</button><button type="button" class="btn light" id="cf-run"></button></div>
         </div>
         <div class="card" id="codes-card">
           <div id="code-rows"></div>
@@ -745,6 +854,7 @@ input[type=checkbox]:checked::before{transform:none}
   <section class="screen" id="s-skills" hidden>
     <h2 tabindex="-1">Skills I want help with</h2>
     <p class="lead">Only take on work you can do safely. Saying “show me” is part of the job.</p>
+    <div class="seg pick" id="skill-pop" role="group" aria-label="Who you treat"></div>
     <div class="folds" id="skills"></div>
   </section>
 
@@ -816,6 +926,22 @@ input[type=checkbox]:checked::before{transform:none}
     <div class="card"><div class="row"><button type="button" class="btn" id="save-backup">Save a backup file</button><label class="btn quiet filebtn" for="load-backup">Load a backup<input type="file" id="load-backup" accept=".json,application/json"></label></div>
       <p class="hint">One file with your lists, logs, phrases, ideas, dates and credits. Load it here or on a new phone.</p></div>
     <p class="foot" id="offline-line" hidden></p>
+  </section>
+
+  <section class="screen" id="s-phone" hidden>
+    <h2 tabindex="-1">Put it on your phone</h2>
+    <p class="lead">It opens like an app, works without a signal, and keeps what you save.</p>
+    <div class="card" id="phone-steps"></div>
+  </section>
+
+  <section class="screen" id="s-settings" hidden>
+    <h2 tabindex="-1">Settings</h2>
+    <div class="card form">
+      <div><label class="lab" for="set-name">Your first name</label><input class="text" id="set-name" maxlength="24" autocomplete="given-name" placeholder="Shown on the first screen"></div>
+      <div id="set-look"><span class="lab">Colors</span><div class="seg" id="set-theme" role="group" aria-label="Colors"></div></div>
+      <div><span class="lab">Text size</span><div class="seg" id="set-big" role="group" aria-label="Text size"></div></div>
+    </div>
+    <p class="foot">Your name and choices stay on this device.</p>
   </section>
 
   <section class="screen" id="s-about" hidden>
@@ -1218,6 +1344,24 @@ const LOOK_LEVELS = [
   ["Maximal (Max A)",C.red,"Does 25 to 49%","02 Substantial/maximal. Helper does more than half."],
   ["Total or dependent (Dep)",C.red,"Does less than 25%","02 if the patient gives some effort. 01 if the helper does it all."]
 ];
+/* Rating scales. Each row is [grade, what it means, colour]. "line" words it for a note. */
+const SCALES = [
+  {id:"mmt",t:"Muscle strength (MMT)",s:"0 to 5",k:"manual muscle test weak",ph:"R elbow flexors",ask:"What did you test?",line:(w,g)=>`${w}MMT ${g}/5`,
+   hint:"Check orders first. Don't push against a new fracture, repair or surgery until it's cleared, and don't let them hold their breath.",end:"Clinics draw the plus and minus lines a little differently, so match yours.",
+   o:[["5","Holds against strong pressure",C.blue],["4+","Holds against moderate to strong pressure",C.green],["4","Holds against moderate pressure",C.green],["4-","Holds against slight to moderate pressure",C.green],["3+","Holds against slight pressure",C.yellow],["3","Full motion against gravity, but no added pressure",C.yellow],["3-","More than half the motion against gravity",C.yellow],["2+","Half the motion or less against gravity",C.red],["2","Full motion only with gravity taken away",C.red],["2-","Part of the motion with gravity taken away",C.red],["1","A flicker you can feel, no motion",C.red],["0","Nothing",C.red]]},
+  {id:"bal",t:"Balance",s:"Normal to poor",k:"sitting standing static dynamic good fair poor steady",pick:[["Static","Dynamic"],["sitting","standing"]],line:(w,g,a)=>`${a[0]} ${a[1]} balance: ${g}`,
+   hint:"Static is holding still. Dynamic is reaching and shifting weight.",end:"Clinics word these differently, so match the sheet yours uses. Add any device they held.",
+   o:[["Normal","Steady without support, even against a strong push",C.blue],["Good","Steady without support against a moderate challenge",C.green],["Fair+","Steady without support against a light challenge",C.green],["Fair","Holds it without using their arms, but can't take a challenge",C.yellow],["Fair-","Needs their arms or minimal help to hold it",C.yellow],["Poor+","Needs moderate help to hold it. Some clinics say minimal.",C.red],["Poor","Needs maximal help to hold it",C.red]]},
+  {id:"edema",t:"Pitting edema",s:"1+ to 4+",k:"swelling swollen pit",ph:"Back of R hand",ask:"Where?",line:(w,g)=>`${w}${w?"p":"P"}itting edema ${g}`,
+   hint:"Press for 5 to 15 seconds, let go, then look at the pit and how fast it fills.",end:"New swelling, redness or warmth in the calf is a stop sign. Tell the nurse.",
+   o:[["1+","2 mm pit that fills right away",C.green],["2+","3 to 4 mm pit, gone in under 15 seconds",C.yellow],["3+","5 to 6 mm pit that takes 15 to 60 seconds",C.red],["4+","8 mm pit that takes 2 to 3 minutes",C.red]]},
+  {id:"tone",t:"Muscle tone",s:"Modified Ashworth, 0 to 4",k:"spasticity spastic tight stiff catch MAS",ph:"L elbow flexors",ask:"What did you move?",line:(w,g)=>`${w}${w?"t":"T"}one ${g} (Modified Ashworth)`,
+   hint:"Move the relaxed limb through its range in about one second and feel for resistance.",end:"",
+   o:[["0","No increase in tone",C.blue],["1","A catch and release, or slight resistance at the very end",C.green],["1+","A catch, then slight resistance through less than half the range",C.yellow],["2","More tone through most of the range, but it still moves easily",C.yellow],["3","A lot more tone. Hard to move.",C.red],["4","Rigid. It won't bend or straighten.",C.red]]},
+  {id:"rpe",t:"Effort (Borg RPE)",s:"6 to 20",k:"perceived exertion tired fatigue endurance",ph:"Lower-body dressing",ask:"During what?",line:(w,g)=>`${w}RPE ${g} (6 to 20 scale)`,
+   hint:"Ask how hard the whole task feels: breathing, effort and tiredness together. The number is theirs, not yours.",end:"Some clinics use a 0 to 10 version. The numbers don't convert, so say which one you used.",
+   o:[["6","No effort at all",C.blue],["7","Extremely light",C.blue],["9","Very light",C.green],["11","Light",C.green],["13","Somewhat hard, but still OK to keep going",C.yellow],["15","Hard",C.yellow],["17","Very hard",C.red],["19","Extremely hard",C.red],["20","As hard as it gets",C.red]]}
+];
 const LOOK = [
   {id:"move",tab:"Transfers",h:"Transfers and safety",hint:"Reminders, not training. If you haven't been checked off on a transfer, get someone who has.",
    check:["Read today's orders: weight bearing, precautions, vitals limits","Ask how they feel and when they last stood up","Clear the floor, tubes and lines","Nonslip shoes or socks on","Gait belt on, snug, over clothing (check first if they have a wound, tube or ostomy there)","Both brakes locked, footrests out of the way","Both seats close together, and feet flat on the floor","Tell them the plan and the count"],
@@ -1234,10 +1378,10 @@ const LOOK = [
    ]},
   {id:"dx",tab:"Diagnoses",h:"Common diagnoses",hint:"What you may see, what to work on and what to watch. Everyone is different, so the evaluation and the orders come first.",dx:true},
   {id:"rom",tab:"Joint angles",h:"Measure a joint angle",hint:"Pick a joint to see how the goniometer lines up. Type your numbers and it writes the line for your note.",rom:true},
-  {id:"num",tab:"Vitals and grip",h:"Vitals, grip and weight limits",hint:"Type the numbers and it does the math and writes the line. Nothing here is saved.",num:true,cards:[
+  {id:"scale",tab:"Rating scales",h:"Rating scales",hint:"Tap a grade and it writes the line for your note.",scale:true},
+  {id:"num",tab:"Vitals and tools",h:"Vitals and quick tools",hint:"Type the numbers and it does the math and writes the line. Nothing here is saved.",num:true,cards:[
     {t:"Usual resting numbers for adults",li:["Blood pressure: between 90/60 and 120/80","Pulse: 60 to 100 a minute","Breathing: 12 to 18 breaths a minute","Oxygen (SpO2): 95 to 100%. Lower can be fine with lung disease.","Temperature: 97.8 to 99.1°F","The patient's ordered limits always beat these."]},
-    {t:"How to test grip",li:["Sitting, feet supported, arm at the side and not resting on anything","Elbow bent 90°, thumb up, wrist straight or slightly back","Handle on the second notch","Three tries with each hand, then the average","Not after a new repair or fracture unless it's cleared"]},
-    {t:"Muscle strength grades (MMT)",li:["5: holds against strong pressure","4: holds against some pressure","3: full motion against gravity, but no added pressure","2: full motion only with gravity taken away","1: a flicker you can feel, no motion","0: nothing"]}
+    {t:"How to test grip",li:["Sitting, feet supported, arm at the side and not resting on anything","Elbow bent 90°, thumb up, wrist straight or slightly back","Handle on the second notch","Three tries with each hand, then the average","Not after a new repair or fracture unless it's cleared"]}
   ]},
   {id:"equip",tab:"Equipment",h:"Adaptive equipment",hint:"Start with what's hard for them. Try it before they buy it, and check with your OT before you recommend it.",equip:true},
   {id:"prec",tab:"Precautions",h:"Movement precautions",hint:"Surgeons differ on limits and how long they last. Read the order.",cards:[
@@ -1279,6 +1423,11 @@ const SOURCES = [
   ["MedlinePlus: Vital signs","https://medlineplus.gov/ency/article/002341.htm"],
   ["Cleveland Clinic: Vital signs","https://my.clevelandclinic.org/health/articles/10881-vital-signs"],
   ["MedlinePlus: Pulse oximetry","https://medlineplus.gov/lab-tests/pulse-oximetry"],
+  ["Muscle testing grades (Gale Encyclopedia of Nursing and Allied Health)","https://www.encyclopedia.com/medicine/encyclopedias-almanacs-transcripts-and-maps/muscle-testing-0"],
+  ["My OT Spot: Sitting and standing balance grades","https://www.myotspot.com/balance-grades/"],
+  ["Cleveland Clinic: Pitting edema","https://my.clevelandclinic.org/health/symptoms/pitting-edema"],
+  ["Modified Ashworth Scale (Shirley Ryan AbilityLab)","https://www.sralab.org/sites/default/files/2017-06/Modified%20Ashworth%20Scale%20Instructions.pdf"],
+  ["Borg rating of perceived exertion (Shirley Ryan AbilityLab)","https://www.sralab.org/sites/default/files/2018-04/Rating_of_perceived_exertion_-_Borg_scale.pdf"],
   ["Grip testing position (Shirley Ryan AbilityLab)","https://www.sralab.org/rehabilitation-measures/hand-held-dynamometer-grip-strength"],
   ["Merck Manual: Delirium and dementia compared","https://www.merckmanuals.com/home/multimedia/table/comparing-delirium-and-dementia"],
   ["MedlinePlus: After shoulder replacement","https://medlineplus.gov/ency/patientinstructions/000176.htm"],
@@ -1491,6 +1640,8 @@ const MSGS = {
   ]}
 };
 
+/* What this copy can do: go on a home screen, and choose its own colors */
+const HOST={install:true,look:true};
 const STATUS={device:"Saved in this browser only. Save a backup now and then.",none:"This browser isn't saving. Copy what you need before you close."};
 /* ---------- saved items: kept in this browser, never sent anywhere ---------- */
 const Store = {
@@ -1773,10 +1924,10 @@ const blocked=l=>l.some(x=>x[0]==="stop")&&(toast("Take out the name, room numbe
 let S = {route:"",pop:"adult",started:false,n:blank(),gStarted:false,g:gBlank(),goal:"",small:false,pick:"",step:{note:"task",goal:"task",msg:""},
   msg:{kind:"no",v:{no:{},nurse:{},ot:{}}},hand:"",handNote:"",large:false,how:"In person",rule:"pool",
   num:{lie:["",""],one:["",""],three:["",""],diz:false,kind:"Grip",unit:"lb",R:["","",""],L:["","",""],w:"",p:""},
-  m:{hours:"8",target:"85",pts:"9"},look:"",topic:"move",need:"",ready:[],
+  m:{hours:"8",target:"85",pts:"9"},look:"",topic:"move",need:"",ready:[],sc:{},sw:{at:0,ms:0,w:""},name:"",theme:"",big:false,phoneNo:false,lastRun:0,
   joint:"shf",rom:{side:"R",how:"AROM",finger:"index",start:"",end:"",last:""},edit:"",credit:{for:["r-nbcot","r-state"],date:""},njOpen:null,dq:"",dw:""};
-try { const p = JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (p.pop==="kids") S.pop="kids"; if (p.hours) S.m.hours=p.hours; if (p.target) S.m.target=p.target; if (p.pts) S.m.pts=p.pts; if (p.who) S.n.who=p.who; if (p.rule==="alone") S.rule="alone"; if (LOOK.some(g=>g.id===p.topic)) S.topic=p.topic; } catch(e){}
-function savePrefs(){ try { localStorage.setItem("gradeup:prefs",JSON.stringify({pop:S.pop,hours:S.m.hours,target:S.m.target,pts:S.m.pts,topic:S.topic,who:S.n.who,rule:S.rule})); } catch(e){} }
+try { const p = JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (p.pop==="kids") S.pop="kids"; if (p.hours) S.m.hours=p.hours; if (p.target) S.m.target=p.target; if (p.pts) S.m.pts=p.pts; if (p.who) S.n.who=p.who; if (p.rule==="alone") S.rule="alone"; if (LOOK.some(g=>g.id===p.topic)) S.topic=p.topic; S.name=p.name||""; S.theme=p.theme||""; S.big=!!p.big; S.phoneNo=!!p.phoneNo; } catch(e){}
+function savePrefs(){ try { localStorage.setItem("gradeup:prefs",JSON.stringify({pop:S.pop,hours:S.m.hours,target:S.m.target,pts:S.m.pts,topic:S.topic,who:S.n.who,rule:S.rule,name:S.name,theme:S.theme,big:S.big,phoneNo:S.phoneNo})); } catch(e){} }
 
 /* ---------- small parts ---------- */
 const ICO = {
@@ -1820,14 +1971,24 @@ const ICO = {
   cap:"M12 5 2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c1.500 1.500 3.300 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500M21.500 9.500V15",
   save:"M12 4v10.500M8 10.700l4 4 4-4M4.500 16v3.500h15V16",
   info:"M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM12 11v5.500M12 7.700h.01",
+  gauge:"M4.500 18a8.800 8.800 0 1 1 15 0M12 14.300l3.800-5.300M12 14.500h.01",
+  bell:"M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10.300 21h3.400",
+  sliders:"M4 7h9M17 7h3M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 17h3M11 17h9M9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  phone:"M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2",
+  share:"M12 14.500v-11M8 7.200l4-3.700 4 3.700M7.500 10.500h-2v10h13v-10h-2",
+  add:"M5.500 4h13A1.500 1.500 0 0 1 20 5.500v13a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500v-13A1.500 1.500 0 0 1 5.500 4zM12 8.300v7.400M8.300 12h7.400",
+  tick:"M4.500 12.800l4.700 4.700 10.300-11",
+  dots:"M12 5.500h.01M12 12h.01M12 18.500h.01",
   star:"M12 3.600l2.600 5.300 5.800.8-4.200 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.200-4.100 5.800-.8z"
 };
 const GOAL_ICO = {dress:"shirt",toilet:"toilet",wash:"drop",move:"bed",stand:"person",energy:"bolt",arm:"arm",hand:"hand",home:"pot",think:"puzzle",write:"pen",tools:"cut",kdress:"shirt",eat:"eat",focus:"target",body:"person"};
-const TOPIC_ICO = {stop:"stop",move:"swap",prec:"shield",num:"heart",rom:"angle",equip:"tool",dx:"clip",say:"say",gg:"steps",role:"people",nj:"law",abbr:"abc"};
+const TOPIC_ICO = {stop:"stop",move:"swap",prec:"shield",num:"heart",scale:"gauge",rom:"angle",equip:"tool",dx:"clip",say:"say",gg:"steps",role:"people",nj:"law",abbr:"abc"};
 const ico = k => svg("svg",{viewBox:"0 0 24 24",class:"ico","aria-hidden":"true"},svg("path",{d:ICO[k]}));
 const chev = () => svg("svg",{viewBox:"0 0 20 20",class:"chev","aria-hidden":"true"},svg("path",{d:"M7.500 4.500 13 10l-5.500 5.500"}));
 const few = (n,a,b) => `${n} ${n===1?a:b||a+"s"}`;
 const press = (id,on) => $(id).setAttribute("aria-pressed",String(on));
+/* A small tap you can feel, on phones that allow it */
+const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(9); } catch(e){} };
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wide = () => matchMedia("(min-width:900px)").matches;
 const linkBtn = (t,u,label) => el("a",{class:"btn quiet",href:u,target:"_blank",rel:"noopener","aria-label":label||t},t);
@@ -1856,7 +2017,7 @@ const menu = rows => el("ul",{class:"menu"},...rows.map(r=>el("li",{},el("button
 const tile = (id,t,i,go,x) => el("button",{type:"button",class:"tile"+(x&&x.cls?" "+x.cls:""),id,onclick:go},ico(i),el("span",{},t),x&&x.badge||null);
 const nudges = (box,list) => { const k=list.map(x=>x.join("|")).join("\n"); if (box.dataset.k===k) return; box.dataset.k=k; box.replaceChildren(...list.map(([c,m])=>el("div",{class:"nudge "+c},m))); };
 /* Copy buttons say so themselves */
-async function copyWith(b,text,ok){ await copy(text,ok); if ($("toast-t").textContent!==ok||b.dataset.was) return; b.dataset.was=b.textContent; b.textContent="Copied"; b.classList.add("did"); setTimeout(()=>{ b.textContent=b.dataset.was; delete b.dataset.was; b.classList.remove("did"); },1700); }
+async function copyWith(b,text,ok){ await copy(text,ok); if ($("toast-t").textContent!==ok||b.dataset.was) return; buzz(); b.dataset.was=b.textContent; b.textContent="Copied"; b.classList.add("did"); setTimeout(()=>{ b.textContent=b.dataset.was; delete b.dataset.was; b.classList.remove("did"); },1700); }
 /* A two-second scene for two good moments: a renewed license, and every note done */
 function moment(t,s){ if (calm()) return; const m=$("moment"); $("mo-t").textContent=t; $("mo-s").textContent=s; m.hidden=false; const end=()=>{ clearTimeout(k); m.hidden=true; m.onclick=null; }, k=setTimeout(end,1980); m.onclick=end; }
 
@@ -2025,7 +2186,15 @@ function setPeek(){
   $("peek-ring").replaceChildren(); if (k==="msg") $("peek-text").textContent="Ready to read"; else { const ck=k==="goal"?goalChecks(S.g):noteChecks(S.n), n=ck.filter(c=>c[0]).length; ring($("peek-ring"),n/5,n); $("peek-text").textContent=n===5?"All 5 parts are in":n?`${n} of 5 parts are in`:`Your ${k} is started`; if (!n) $("peek-ring").replaceChildren(); }
   $("peek-go").textContent={note:"See note",goal:"See goal",msg:"See message"}[k];
 }
+/* The first screen says hello, then shows one line only if something needs her */
+function greet(){ const h=new Date().getHours(); return `Good ${h>=4&&h<12?"morning":h>=12&&h<17?"afternoon":"evening"}${S.name?", "+S.name:""}`; }
+function headsUp(){
+  const D=Day.d, owe=D.visits.filter(v=>!v.note).length+D.late.length, next=creds().filter(c=>c.set).map(c=>({c,m:credMath(c,[])})).filter(x=>x.m).sort((a,b)=>a.m.days-b.m.days)[0], days=next?next.m.days:999;
+  const row=(i,t,to,cls)=>el("button",{type:"button",class:"heads"+(cls?" "+cls:""),id:"w-heads",onclick(){ go(to); }},ico(i),el("span",{},t),chev());
+  return days<0?row("date",`${next.c.name}: ${span(-days)} late`,"due","bad"):owe?row("page",`${few(owe,"note")} still to write`,"minutes"):logOver()?row("people","Ask your OT for an in-person visit","log"):days<=90?row("date",`${next.c.name}: ${days?span(days)+" left":"due today"}`,"due"):null;
+}
 function renderWrite(){
+  $("hi").textContent=greet(); $("write-top").replaceChildren(...[headsUp()||phoneCard()].filter(Boolean));
   const n=noteChecks(S.n).filter(c=>c[0]).length, on=S.started, box=el("span",{});
   if (n) ring(box,n/5,`${n}/5`);
   $("write-hero").replaceChildren(el("button",{type:"button",class:"hero",id:"w-note",onclick(){ go("note"); }},el("span",{},el("b",{},"Visit note"),el("span",{class:"h-s"},on?cap(taskText(S.n,S.pop))||"You've started one.":"Answer a few quick questions and copy the finished note.")),n?box:null,
@@ -2037,9 +2206,9 @@ function renderWrite(){
 /* ---------- ideas ---------- */
 const mineIdeas = () => allIdeas().filter(x=>x.pop===S.pop&&(x.own||Store.items.has(favId(x))));
 function renderIdeas(){
-  $("idea-goals").replaceChildren(...GOALS[S.pop].map(([id,,l])=>tile("goal-"+id,l,GOAL_ICO[id]||"star",()=>go("idea-"+id))));
   const k=mineIdeas().length;
-  $("ideas-menu").replaceChildren(menu([{id:"i-saved",ico:"star",t:"My saved ideas",s:k?few(k,"idea"):"",go(){ go("idea-saved"); }},{id:"i-hands",ico:"page",t:"Handouts",s:"For patients, families and teachers",go(){ go("hands"); }}]));
+  $("idea-goals").replaceChildren(...GOALS[S.pop].map(([id,,l])=>tile("goal-"+id,l,GOAL_ICO[id]||"star",()=>go("idea-"+id))),
+    tile("i-saved","My saved ideas","star",()=>go("idea-saved"),{cls:"soft",badge:k?badge(String(k)):null}),tile("i-hands","Handouts","page",()=>go("hands"),{cls:"soft"+(GOALS[S.pop].length%3===0?" fill":"")}));
 }
 function ideaFold(x,open){
   const fav=!x.own&&Store.items.has(favId(x)), id="idea--"+(x.own?x.own.id:slug(x.t));
@@ -2121,14 +2290,37 @@ function numFolds(){
   const tries=(k,l,upd)=>el("div",{class:"tries"},el("span",{class:"lab"},l),...[0,1,2].map(i=>inp(`gr-${k}-${i}`,`${l} hand, try ${i+1}`,()=>x[k][i],v=>{x[k][i]=v;},"try "+(i+1),upd)));
   return [
     tool("bp","Blood pressure, lying to standing","Have them lie down for 5 minutes and take it. Then have them stand, and take it at 1 minute and at 3 minutes. Stay close.",upd=>{ const c=el("input",{type:"checkbox",id:"bp-diz",onchange(){ x.diz=c.checked; upd(); }}); c.checked=x.diz; return [bpRow("lie","Lying",upd),bpRow("one","Standing, 1 min",upd),bpRow("three","Standing, 3 min",upd),el("label",{class:"tickline",for:"bp-diz"},c,el("span",{},"They felt dizzy or lightheaded"))]; },bpCalc,"Blood pressure added to your note"),
+    timeFold(),
     tool("grip","Grip and pinch","Type each try. It averages them.",upd=>{ const s=el("select",{class:"text",id:"gr-kind","aria-label":"Test",onchange(){ x.kind=s.value; upd(); }},...["Grip","Key pinch","Three-point pinch","Tip pinch"].map(t=>el("option",{value:t},t))); s.value=x.kind; return [el("div",{class:"add"},s,segs("Unit",["lb","kg"],()=>x.unit,v=>{x.unit=v; upd();})),tries("R","Right",upd),tries("L","Left",upd)]; },gripCalc,"Numbers added to your note"),
     tool("pwb","Partial weight bearing in pounds","Use the percent the surgeon ordered.",upd=>[el("div",{class:"fields"},el("div",{},el("label",{class:"lab",for:"pw-w"},"Body weight, lb"),inp("pw-w","Body weight in pounds",()=>x.w,v=>{x.w=v;},"160",upd)),el("div",{},el("label",{class:"lab",for:"pw-p"},"Percent allowed"),inp("pw-p","Percent of body weight allowed",()=>x.p,v=>{x.p=v;},"50",upd)))],
       y=>{ const w=whole(y.w), p=whole(y.p); return !w||!p?{line:"",msg:""}:p>100?{line:"",bad:true,msg:"The percent should be 100 or less."}:{line:`PWB ${p}%: up to ${Math.floor(w*p/100)} lb through the leg`,msg:"Have them press that foot on a bathroom scale so they learn what it feels like."}; },"Weight limit added to your note")
   ];
 }
 
+/* A stopwatch for the things she times: standing, sitting without support, how long a task takes */
+let swT;
+function timeFold(open){
+  const w=S.sw, face=el("p",{class:"sw num",role:"timer"}), run=btn("",()=>{ buzz(); if (w.at){ w.ms+=Date.now()-w.at; w.at=0; } else w.at=Date.now(); upd(); },{id:"sw-run"}), zero=btn("Reset",()=>{ w.at=w.ms=0; upd(); run.focus(); });
+  const ms=()=>w.ms+(w.at?Date.now()-w.at:0), say=()=>{ const s=Math.floor(ms()/1000), m=Math.floor(s/60); return s?`${tidy(w.w)||"Timed task"}: ${[m?m+" min":"",s%60||!m?s%60+" sec":""].filter(Boolean).join(" ")}`:""; };
+  const out=el("p",{class:"typed","aria-live":"polite"}), acts=el("div",{class:"row"},btn("Copy",e=>copyWith(e.currentTarget,say(),"Copied"),{class:"btn"}),btn("Use in a note",()=>addMeasure(say(),"Time added to your note")));
+  const what=field("sw-w","What are they doing?","Standing at the counter",()=>w.w,v=>{ w.w=v; },80,()=>upd());
+  const upd=()=>{ const t=w.at?"":say(); face.textContent=clock(ms()/1000); run.textContent=w.at?"Stop":w.ms?"Resume":"Start"; run.className="btn"+(w.ms&&!w.at?" quiet":""); zero.hidden=!!w.at||!w.ms; out.textContent=t; out.hidden=acts.hidden=!t;
+    clearInterval(swT); if (w.at) swT=setInterval(()=>{ if (!w.at||(!face.isConnected&&here)) return clearInterval(swT); face.textContent=clock(ms()/1000); },250); };
+  const box=fold("topic--num-time",{t:"Time a task",cls:"tool",open:open||!!w.at},face,el("div",{class:"row"},run,zero),what,out,acts); upd(); return box;
+}
+/* Rating scales: tap a grade and the line for the note opens right under it */
+function scaleFold(s,open){
+  const v=S.sc[s.id]=S.sc[s.id]||{g:"",w:"",a:(s.pick||[]).map(p=>p[0])}, say=()=>v.g?s.line(tidy(v.w)?tidy(v.w)+": ":"",v.g,v.a):"", ok=f=>e=>hasPHI(v.w)?toast("Take out the name, room number or date first"):f(e);
+  const out=el("p",{class:"typed","aria-live":"polite"}), upd=()=>{ out.textContent=say(); };
+  const res=el("div",{class:"lv-in"},s.ph?field("sc-"+s.id,s.ask,s.ph,()=>v.w,x=>{ v.w=x; },80,upd):null,out,el("div",{class:"row"},btn("Copy",ok(e=>copyWith(e.currentTarget,say(),"Copied")),{class:"btn"}),btn("Use in a note",ok(()=>addMeasure(say(),"Added to your note")))));
+  const rows=s.o.map(([g,d,c])=>el("button",{type:"button",class:"grade-b",p:c,onclick(){ v.g=v.g===g?"":g; put(); }},el("b",{},g),el("span",{},d)));
+  const put=()=>{ rows.forEach((b,i)=>b.setAttribute("aria-pressed",String(s.o[i][0]===v.g))); const at=rows[s.o.findIndex(o=>o[0]===v.g)]; if (at) at.after(res); else res.remove(); upd(); };
+  const list=el("div",{class:"grades"+(s.id==="bal"?" wide":""),role:"group","aria-label":s.t},...rows); put();
+  return fold("topic--sc-"+s.id,{t:s.t,s:s.s,open},el("p",{class:"hint"},s.hint),s.pick?el("div",{class:"row"},...s.pick.map((p,i)=>segs(p.map(cap).join(" or "),p.map(cap),()=>cap(v.a[i]),x=>{ v.a[i]=i?x.toLowerCase():x; upd(); }))):null,list,s.end?el("p",{class:"hint"},s.end):null);
+}
+
 /* ---------- look up ---------- */
-const TOPICS = [["With a patient",["stop","move","prec","num","rom","equip","dx","say"]],["Paperwork and rules",["gg","role","nj","abbr"]]];
+const TOPICS = [["With a patient",["stop","move","prec","num","scale","rom","equip","dx","say"]],["Paperwork and rules",["gg","role","nj","abbr"]]];
 const dxText=d=>[d.t,d.short,d.what,...d.see,...d.work,...d.safe].join(" "), eqText=e=>[e.t,e.what,e.fit,e.teach,e.watch].join(" "), jText=j=>["goniometer",j.t,j.set,j.ax,j.still,j.move].join(" ");
 const dxFold=(d,open)=>{ const col=(h,l,k)=>el("div",{class:k||""},el("b",{},h),bul(l)); return fold("topic--dx-"+slug(d.t),{t:d.t,s:d.short,open},el("p",{},d.what),el("div",{class:"dx-in"},col("You may see",d.see),col("Work on",d.work,"do"),col("Keep them safe",d.safe,"safe"))); };
 const eqFold=(e,open)=>fold("topic--eq-"+slug(e.pop+e.t),{t:e.t,open},el("p",{},e.what),el("dl",{class:"eq"},...[["Fit",e.fit],["Teach",e.teach],["Watch",e.watch]].map(([a,b])=>el("div",{},el("dt",{},a),el("dd",{},b)))));
@@ -2151,6 +2343,7 @@ function renderTopic(){
   if (g.dx) cards.push(...DX.filter(d=>d.pop===S.pop).map(d=>dxFold(d)));
   if (g.rom) out.push(jointView());
   if (g.num) cards.push(...numFolds());
+  if (g.scale) cards.push(...SCALES.map(s=>scaleFold(s)));
   if (g.say) cards.push(...SAY[S.pop].map(s=>sayFold(s)));
   if (g.equip){ const opts=NEEDS[S.pop]; if (!opts.some(o=>o[0]===S.need)) S.need="";
     const s=el("select",{class:"text",id:"need-pick","aria-label":"What's hard for them",onchange(){ S.need=s.value; renderTopic(); $("need-pick").focus({preventScroll:true}); }},el("option",{value:""},"Show everything"),...opts.map(([id,l])=>el("option",{value:id},l))); s.value=S.need;
@@ -2163,7 +2356,8 @@ function renderTopic(){
 function renderLook(any){
   const q=S.look.trim().toLowerCase();
   $("look-tiles").hidden=$("look-foot").hidden=!!q;
-  if (!q){ if (!$("look-tiles").children.length) $("look-tiles").replaceChildren(...TOPICS.flatMap(([h,l])=>[el("h3",{class:"menu-h"},h),...l.map(id=>tile("lk-"+id,LOOK.find(g=>g.id===id).tab,TOPIC_ICO[id],()=>go("look-"+id),id==="stop"?{cls:"crit"}:null))])); $("look-out").replaceChildren(); $("look-none").hidden=true; return; }
+  if (!q){ if (!$("look-tiles").children.length) { const tab=id=>LOOK.find(g=>g.id===id).tab, [[h1,l1],[h2,l2]]=TOPICS;
+    $("look-tiles").replaceChildren(el("h3",{class:"menu-h"},h1),el("div",{class:"tiles"},...l1.map(id=>tile("lk-"+id,tab(id),TOPIC_ICO[id],()=>go("look-"+id),id==="stop"?{cls:"crit"}:null))),el("h3",{class:"menu-h"},h2),menu(l2.map(id=>({id:"lk-"+id,ico:TOPIC_ICO[id],t:tab(id),go(){ go("look-"+id); }})))); } $("look-out").replaceChildren(); $("look-none").hidden=true; return; }
   const words=q.split(/\s+/).map(w=>w.length>4?w.replace(/(iness|ies|es|s|y)$/,""):w), hit=t=>{ const x=t.toLowerCase(); return any===true?words.some(w=>w.length>2&&x.includes(w)):words.every(w=>x.includes(w)); }; let n=0;
   const found=[];
   LOOK.forEach(g=>{
@@ -2172,7 +2366,8 @@ function renderLook(any){
     if (g.table) add(keep(g.table,r=>r[0]+" "+r[2]+" "+r[3]),l=>parts.push(()=>levelList(l)));
     if (g.dx) add(keep(DX,dxText),l=>rows.push(...l.map(d=>o=>dxFold(d,o))));
     if (g.rom) add(keep(JOINTS,jText),l=>parts.push(()=>menu(l.map(j=>({id:"lj-"+j.id,t:j.t,go(){ S.joint=j.id; go("look-rom"); }})))));
-    if (g.num&&(all||hit("orthostatic blood pressure drop dizzy lightheaded standing grip pinch dynamometer average partial weight bearing pounds percent calculator"+name))){ n++; parts.push(()=>menu([{id:"l-num",ico:"heart",t:"Open the calculators",go(){ go("look-num"); }}])); }
+    if (g.scale) add(keep(SCALES,s=>[s.t,s.s,s.k,...s.o.flat()].join(" ")),l=>rows.push(...l.map(s=>o=>scaleFold(s,o))));
+    if (g.num&&(all||hit("stopwatch timer time a task standing tolerance orthostatic blood pressure drop dizzy lightheaded standing grip pinch dynamometer average partial weight bearing pounds percent calculator"+name))){ n++; parts.push(()=>menu([{id:"l-num",ico:"heart",t:"Vitals and quick tools",go(){ go("look-num"); }}])); }
     if (g.say) add(keep([...SAY.adult,...SAY.kids],s=>[s[0],...s[1],s[2]].join(" ")),l=>rows.push(...l.map(s=>o=>sayFold(s,o))));
     if (g.equip) add(keep(EQUIP,eqText),l=>rows.push(...l.map(e=>o=>eqFold(e,o))));
     if (g.cards) add(keep(g.cards,c=>c.t+" "+(c.li||c.ol).join(" ")),l=>rows.push(...l.map(c=>o=>cardFold(c,o))));
@@ -2196,18 +2391,26 @@ function renderCodes(){
     const m=el("input",{class:"text num",id:`mins-${i}`,type:"number",inputmode:"numeric",min:0,max:480,"aria-label":`Minutes for code ${i+1}`,placeholder:"0",oninput(){ r.s=60*Math.min(480,Math.max(0,Math.floor(Number(m.value)||0))); if (d.run&&d.run.i===i) d.run.at=Date.now(); Day.save(); renderUnits(); tickRun(); }}); m.value=rowMin(i)||"";
     return el("div",{class:"crow"+(on?" on":"")+(many?" can-x":"")},s,
       many?el("button",{type:"button",class:"x","aria-label":`Remove code ${i+1}`,onclick(){ const keep={rows:d.rows.map(x=>({...x})),run:d.run&&{...d.run}}; stopRun(); d.rows.splice(i,1); if (!d.rows.length) d.rows.push({c:"97535",s:0}); Day.save(); renderCodes(); if (keep.rows[i].s) toast("Code removed",()=>{ d.rows=keep.rows; d.run=null; Day.save(); renderCodes(); }); }},"×"):null,
-      el("div",{class:"set"},el("div",{class:"minbox"},m,el("span",{"aria-hidden":"true"},"min")),el("button",{type:"button",class:"go",id:"run-"+i,"aria-label":`${on?"Stop":"Start"} the timer for code ${i+1}`,onclick(){ stopRun(); if (!on) d.run={i,at:Date.now()}; Day.save(); renderCodes(); $("run-"+i).focus(); }},on?"Stop":"Start timer")));
+      el("div",{class:"set"+(many?"":" one")},el("div",{class:"minbox"},m,el("span",{"aria-hidden":"true"},"min")),!many?null:el("button",{type:"button",class:"go",id:"run-"+i,"aria-label":`${on?"Stop":"Start"} the timer for code ${i+1}`,onclick(){ runRow(i,!on); $("run-"+i).focus(); }},on?"Stop":"Start timer")));
   })); renderUnits(); tickRun();
+}
+function runRow(i,on){ const d=Day.d; buzz(); stopRun(); S.lastRun=i; if (on) d.run={i,at:Date.now()}; Day.save(); renderCodes(); }
+/* The wine card holds the one thing to do next: start, stop, or add the visit */
+function cfActs(){
+  const d=Day.d, on=!!d.run, t=unitsNow().total, run=$("cf-run"), add=$("add-visit"), was=run.textContent;
+  run.textContent=on?"Stop":d.rows.some(r=>r.s>0)?"Resume":"Start timer"; if (was!==run.textContent) run.className="btn "+(on||!t?"light":"ghost"); run.classList.toggle("ghost",!on&&!!t); run.classList.toggle("light",on||!t);
+  add.hidden=!t; add.classList.toggle("ghost",on); add.classList.toggle("light",!on); add.style.order=on?1:0;
 }
 function tickRun(){
   const d=Day.d, on=!!d.run, all=d.rows.reduce((t,r,i)=>t+rowSec(i),0); $("tab-minutes").classList.toggle("running",on);
   $("cf-time").textContent=clock(on?rowSec(d.run.i):all);
+  cfActs();
   $("timer-line").textContent=on?`Timing ${d.rows[d.run.i].c}${rowSec(d.run.i)>3*3600?". That's over 3 hours. Did you forget to stop it?":""}`:all?"timed so far":"Start the timer, or type your minutes.";
   if (!on) return; const m=$("mins-"+d.run.i), v=rowMin(d.run.i); if (m&&document.activeElement!==m&&String(v||"")!==m.value){ m.value=v||""; renderUnits(); }
 }
 function renderUnits(){
   const alone=S.rule==="alone", r=unitsNow(), box=$("unit-out"), name=c=>(CODES.find(x=>x[0]===c)||["",""])[1];
-  press("rule-pool",!alone); press("rule-alone",alone); $("rule-sum").textContent=alone?"Each code alone":"Medicare's method"; $("add-visit").hidden=$("unit-ring").hidden=!r.total;
+  press("rule-pool",!alone); press("rule-alone",alone); $("rule-sum").textContent=alone?"Each code alone":"Medicare's method"; $("unit-ring").hidden=!r.total; cfActs();
   if (!r.total) return box.replaceChildren();
   ring($("unit-ring"),alone||!((r.total+7)%15)&&r.units?1:((r.total+7)%15)/15,r.units,r.units===1?"unit":"units");
   const lo=r.units*15-7, hi=r.units*15+7, other=(alone?splitUnits(dayRows()):aloneUnits(dayRows())).units;
@@ -2220,7 +2423,7 @@ function renderUnits(){
 function renderDay(){
   const D=Day.d, vs=D.visits, d=dayMath(S.m,vs.reduce((t,v)=>t+v.min,0)), box=$("day-out"), owing=()=>D.visits.filter(v=>!v.note).length+D.late.length, owe=owing();
   const time=t=>new Date(t).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}), cheer=()=>{ if (owing()||D.visits.length<3||D.cheer) return; D.cheer=true; Day.save(); moment("All notes done",`${few(D.visits.length,"visit")}, ${D.visits.reduce((t,v)=>t+v.min,0)} minutes`); };
-  const row=(v,l,late)=>{ const c=el("input",{type:"checkbox",id:"vn-"+v.id,onchange(){ if (late){ D.late=D.late.filter(x=>x!==v); toast("Note done",()=>{ D.late.push(v); Day.save(); renderDay(); }); } else v.note=c.checked; Day.save(); renderDay(); if (c.checked) cheer(); const n=$("vn-"+v.id); if (n) n.focus(); }}); c.checked=!!v.note;
+  const row=(v,l,late)=>{ const c=el("input",{type:"checkbox",id:"vn-"+v.id,onchange(){ if (late){ D.late=D.late.filter(x=>x!==v); toast("Note done",()=>{ D.late.push(v); Day.save(); renderDay(); }); } else v.note=c.checked; Day.save(); renderDay(); buzz(); if (c.checked) cheer(); const n=$("vn-"+v.id); if (n) n.focus(); }}); c.checked=!!v.note;
     return el("li",{class:"item"},el("label",{for:"vn-"+v.id},c,el("span",{},el("span",{class:v.note?"done-t":""},l),el("span",{class:"hint num",style:"display:block"},`${v.min} min${v.units!=null?`, ${few(v.units,"unit")}`:""}. ${v.note?"Note done":"Note not done yet"}`))),
       el("button",{type:"button",class:"x",id:"vx-"+v.id,"aria-label":"Remove: "+l,onclick(){ const k=late?"late":"visits", old=[...D[k]]; D[k]=D[k].filter(x=>x!==v); Day.save(); renderDay(); toast("Removed",()=>{ D[k]=old; Day.save(); renderDay(); }); }},"×")); };
   $("visit-sum").textContent=vs.length||D.late.length?`${few(vs.length,"visit")}, ${d.done} minutes. ${owe?`${few(owe,"note")} still to write.`:"All notes done."}`:"Add a visit when you finish it, then tick it once its note is done.";
@@ -2239,11 +2442,12 @@ function wireDay(){
   const D=()=>Day.d;
   $("add-code").addEventListener("click",()=>{ D().rows.push({c:(CODES.find(c=>!D().rows.some(r=>r.c===c[0]))||CODES[0])[0],s:0}); Day.save(); renderCodes(); $("run-"+(D().rows.length-1)).focus(); });
   $("add-visit").addEventListener("click",()=>{ const r=unitsNow(), d=D(); if (!r.total) return; stopRun(); const rows=d.rows, v=addVisit(r.total,r.units); d.rows=[{c:d.rows[0].c,s:0}]; Day.save(); renderCodes(); toast("Added to today",()=>{ d.visits=d.visits.filter(x=>x.id!==v.id); d.rows=rows; Day.save(); renderCodes(); renderDay(); }); });
+  $("cf-run").addEventListener("click",()=>{ const d=D(), n=d.rows.length; if (d.run) runRow(d.run.i,false); else runRow(S.lastRun<n?S.lastRun:0,true); });
   $("form-visit").addEventListener("submit",e=>{ e.preventDefault(); const m=Math.floor(Number($("visit-min").value)||0); if (m<1||m>480) return toast("Type the minutes you treated"); addVisit(m,null); $("visit-min").value=""; });
   for (const r of ["pool","alone"]) $("rule-"+r).addEventListener("click",()=>{ S.rule=r; renderUnits(); savePrefs(); });
   for (const [id,k] of [["m-hours","hours"],["m-target","target"],["m-pts","pts"]]){ $(id).value=S.m[k]; $(id).addEventListener("input",()=>{ S.m[k]=$(id).value; renderDay(); savePrefs(); }); }
   setInterval(()=>{ if (D().run) tickRun(); },1000);
-  document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible"){ Day.load(); renderCodes(); renderDay(); } });
+  document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible"){ Day.load(); renderCodes(); renderDay(); if (here&&here.scr==="write") renderWrite(); } });
 }
 
 /* ---------- my file ---------- */
@@ -2257,7 +2461,7 @@ function renderFile(){
   $("file-menu").replaceChildren(
     ...group("For my OT",[r("ask","list","Check-in list",[q?few(q,"question"):"",w?few(w,"win"):""].filter(Boolean).join(", ")),r("skills","hand","Skills I want help with",sk?`${sk} marked`:""),r("log","people","Supervision log",face?`Last in person ${showD(face.date)}`:"",over?badge("Ask your OT","soon"):null)]),
     ...group("License and certification",[r("due","date","Renewal dates",other?`${other.x.name}: ${showD(other.x.due)}`:""),r("credits","award","My credits",cr.length?`${cr.length} logged`:""),r("courses","cap","Find courses","")]),
-    ...group("This app",[r("backup","save","Backup",""),r("about","info","About and sources","")]));
+    ...group("This app",[...(HOST.install&&!INSTALLED?[r("phone","phone","Put it on your phone","")]:[]),r("settings","sliders","Settings",""),r("backup","save","Backup",""),r("about","info","About and sources","")]));
 }
 function renderAsk(){
   const qs=Store.of("q").sort((a,b)=>(!!a.done)-(!!b.done)), ws=Store.of("w");
@@ -2267,6 +2471,7 @@ function renderAsk(){
   $("ask-end").hidden=!checkinText();
 }
 function renderSkills(){
+  $("skill-pop").replaceChildren(...segs("Who you treat",["Adults","Kids"],()=>S.pop==="kids"?"Kids":"Adults",v=>{ setPop(v==="Kids"?"kids":"adult"); savePrefs(); }).children);
   $("skills").replaceChildren(...SKILLS[S.pop].map(([id,l])=>{ const it=Store.items.get("s-"+id), s=el("select",{class:"text",id:"sk-"+id,"data-l":it?it.level:"","aria-label":l,onchange(){ if (s.value) Store.put({id:"s-"+id,k:"s",level:Number(s.value),made:Date.now()}); else Store.del("s-"+id); }},...["Not marked","Show me","Watch me","On my own"].map((t,i)=>el("option",{value:i||""},t)));
     s.setAttribute("data-l",it?it.level:""); s.value=it?String(it.level):""; return el("div",{class:"skill"},el("label",{for:"sk-"+id},l),s); }));
 }
@@ -2408,14 +2613,66 @@ function wireRenew(){
       ok.forEach(x=>Store.put(x)); toast(`Loaded ${few(ok.length,"item")}`); } catch(_){ toast("That file couldn't be read"); } });
 }
 
+/* ---------- on her phone ---------- */
+const UA=navigator.userAgent, IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1), DROID=/Android/.test(UA);
+const INSTALLED=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let ASK=null;
+if (HOST.install){
+  addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); ASK=e; if (here&&here.scr==="phone") RENDER.phone(); });
+  addEventListener("appinstalled",()=>{ ASK=null; S.phoneNo=true; savePrefs(); toast("Grade Up is on your home screen"); if (here&&here.scr==="phone") go("write"); else renderSaved(); });
+}
+function phoneSteps(){
+  const li=(i,t,s)=>el("li",{},ico(i),el("div",{},el("b",{},t),s?el("small",{},s):null)), list=(...k)=>[el("ol",{class:"how"},...k)];
+  if (INSTALLED) return [el("p",{},"It's already on this phone.")];
+  if (IOS) return [!/Safari\//.test(UA)?el("p",{class:"nudge"},"Open this page in Safari first. It can't be added from inside another app."):null,...list(
+    li("share","Tap the Share button","Don't see it? Tap the ••• button first."),
+    li("add","Tap Add to Home Screen","It's further down the list. Not there? Tap Edit Actions at the bottom and add it."),
+    li("tick","Tap Add","Leave Open as Web App turned on."),
+    li("phone","Open it from the new icon","Start your lists there. What you save on this page doesn't move over."))].filter(Boolean);
+  if (ASK&&DROID) return [el("p",{},"One tap and it's next to your other apps."),el("div",{},btn("Add to my phone",async()=>{ const a=ASK; ASK=null; if (!a) return; a.prompt(); try { await a.userChoice; } catch(e){} RENDER.phone(); },{class:"btn"}))];
+  if (DROID) return list(li("dots","Tap the ⋮ menu","It's at the top right in Chrome."),li("add","Tap Install and create shortcut","Some phones call it Add to Home screen."),li("tick","Tap Install",""));
+  return [el("p",{},"Open this same link on your phone, then come back to this screen for the steps."),el("div",{},btn("Copy the link",e=>copyWith(e.currentTarget,location.href.split("#")[0],"Link copied"),{class:"btn"}))];
+}
+function phoneCard(){
+  if (!HOST.install||INSTALLED||S.phoneNo||!(IOS||DROID)) return null;
+  return el("div",{class:"heads two"},el("button",{type:"button",id:"w-phone",onclick(){ go("phone"); }},ico("phone"),el("span",{},"Put it on your home screen"),chev()),el("button",{type:"button",class:"x","aria-label":"Hide this",onclick(){ S.phoneNo=true; savePrefs(); renderWrite(); toast("It's in My file if you want it later"); }},"×"));
+}
+
+/* ---------- settings ---------- */
+function paint(){
+  const r=document.documentElement; r.classList.toggle("big",S.big); if (!HOST.look) return;
+  if (S.theme) r.setAttribute("data-theme",S.theme); else r.removeAttribute("data-theme"); barColor(S.theme);
+}
+function renderSettings(){
+  const n=$("set-name"), names={Auto:"",Light:"light",Dark:"dark"}; if (document.activeElement!==n) n.value=S.name; $("set-look").hidden=!HOST.look;
+  $("set-theme").replaceChildren(...segs("Colors",Object.keys(names),()=>Object.keys(names).find(k=>names[k]===S.theme),v=>{ S.theme=names[v]; paint(); savePrefs(); }).children);
+  $("set-big").replaceChildren(...segs("Text size",["Regular","Large"],()=>S.big?"Large":"Regular",v=>{ S.big=v==="Large"; paint(); savePrefs(); }).children);
+}
+
+/* ---------- the welcome, once ---------- */
+function hello(){
+  const box=$("hello"), rest=[document.querySelector(".chrome"),document.querySelector("main")], set=(t,s,...k)=>{ $("hello-t").textContent=t; $("hello-s").textContent=s; $("hello-body").replaceChildren(...k); };
+  const done=()=>{ rest.forEach(x=>{ x.inert=false; }); barTint(false); savePrefs(); pressPop(); renderWrite(); const s=$("s-write"); s.classList.remove("land"); void s.offsetWidth; s.classList.add("land"); box.classList.add("bye"); setTimeout(()=>{ box.hidden=true; $("hi").focus({preventScroll:true}); },calm()?0:560); };
+  const ask=()=>{ const i=el("input",{class:"text",id:"he-n",maxlength:24,autocomplete:"given-name",autocapitalize:"words",placeholder:"First name"}); i.value=S.name;
+    set("Welcome","On-the-job help, made for you.",el("form",{class:"form",autocomplete:"off",onsubmit(e){ e.preventDefault(); S.name=i.value.trim(); done(); }},
+      el("div",{},el("label",{class:"lab",for:"he-n"},"What should I call you?"),i),
+      el("div",{},el("span",{class:"lab"},"Who do you treat most?"),segs("Who you treat",["Adults","Kids"],()=>S.pop==="kids"?"Kids":"Adults",v=>{ S.pop=v==="Kids"?"kids":"adult"; })),
+      el("button",{type:"submit",class:"btn light"},"Get started"),el("p",{class:"he-f"},"Your name stays on this device."))); };
+  const phone=()=>set("Welcome","First, put it on your home screen. It opens like an app and keeps what you save.",...phoneSteps(),btn("I'll do that later",()=>{ ask(); $("hello-t").focus({preventScroll:true}); },{class:"btn ghost"}));
+  if (HOST.install&&IOS&&!INSTALLED) phone(); else ask();
+  rest.forEach(x=>{ x.inert=true; }); barTint(true); box.hidden=false;
+  const r=$("hello-b").getBoundingClientRect(), st=$("intro").style; st.setProperty("--by",`${r.top+r.height/2-innerHeight/2}px`); st.setProperty("--bs",r.height/126);
+  playIntro(true,()=>{ box.classList.add("in"); $("hello-t").focus({preventScroll:true}); });
+}
+
 /* ---------- screens ---------- */
-const UP = {write:"",note:"write",goal:"write",ideas:"",hands:"ideas",lookup:"",minutes:"",file:"",ask:"file",skills:"file",log:"file",due:"file",nj:"file",courses:"file",credits:"file",backup:"file",about:"file"};
+const UP = {write:"",note:"write",goal:"write",ideas:"",hands:"ideas",lookup:"",minutes:"",file:"",ask:"file",skills:"file",log:"file",due:"file",nj:"file",courses:"file",credits:"file",phone:"file",settings:"file",backup:"file",about:"file"};
 const NAME = {write:"Write",note:"Visit note",ideas:"Ideas",hands:"Handouts",lookup:"Look up",minutes:"Today",file:"My file",nj:"Checklist",courses:"Find courses"};
 const TABS = [["write","Write","pen"],["ideas","Ideas","bulb"],["lookup","Look up","find"],["minutes","Today","clock"],["file","My file","folder"]];
 /* Screens that can be opened from more than one place go back to the one you came from */
-const VIA = {courses:["nj"],credits:["nj","courses"],due:["nj"],about:["lookup"],goal:["note"],idea:["lookup"],hand:["lookup"]};
+const VIA = {phone:["write"],courses:["nj"],credits:["nj","courses"],due:["nj"],about:["lookup"],goal:["note"],idea:["lookup"],hand:["lookup"]};
 const OLD = {msg:()=>"msg-"+S.msg.kind,hand:()=>"hands",checkin:()=>"ask",renew:()=>"due"};
-const RENDER = {write:renderWrite,note:renderForm,goal:renderGoal,msg:renderMsg,ideas:renderIdeas,idea:renderIdea,hands:renderHands,hand:renderHand,lookup:()=>renderLook(),topic:renderTopic,minutes(){ renderCodes(); renderDay(); },file:renderFile,ask:renderAsk,skills:renderSkills,log:renderLog,due:()=>renderDue(),nj:renderNJ,courses:renderCourses,credits:renderCredits,backup:renderBackup,about(){}};
+const RENDER = {write:renderWrite,note:renderForm,goal:renderGoal,msg:renderMsg,ideas:renderIdeas,idea:renderIdea,hands:renderHands,hand:renderHand,lookup:()=>renderLook(),topic:renderTopic,minutes(){ renderCodes(); renderDay(); },file:renderFile,ask:renderAsk,skills:renderSkills,log:renderLog,due:()=>renderDue(),nj:renderNJ,courses:renderCourses,credits:renderCredits,phone(){ $("phone-steps").replaceChildren(...phoneSteps()); },settings:renderSettings,backup:renderBackup,about(){}};
 let here=null, trail=[]; const spots=new Map();
 function find(r){
   if (OLD[r]) r=OLD[r](); const m=/^(msg|idea|hand|look)-([a-z]+)$/.exec(r), a=m&&m[2];
@@ -2437,7 +2694,7 @@ function show(raw,dir){
   RENDER[p.scr]();
   document.querySelectorAll(".screen").forEach(s=>{ const on=s.id==="s-"+p.scr; s.hidden=!on; s.classList.remove("push","pop","land"); if (on&&(was||!calm())){ void s.offsetWidth; s.classList.add(how); } });
   TABS.forEach(([t],i)=>{ if (t===p.tab){ $("tab-"+t).setAttribute("aria-current","page"); document.querySelector(".tabs").style.setProperty("--i",i); } else $("tab-"+t).removeAttribute("aria-current"); });
-  document.body.classList.toggle("inner",!!p.up); $("back-bar").hidden=!p.up; $("back-t").textContent=NAME[p.up]||""; setPeek();
+  document.body.classList.toggle("inner",!!p.up); document.body.dataset.tab=p.tab; $("back-bar").hidden=!p.up; $("back-t").textContent=NAME[p.up]||""; setPeek();
   if (!was) return;
   const at=how==="pop"&&spots.get(p.r); scrollTo(0,at?at.y:0); const f=at&&at.f&&$(at.f), h=$("s-"+p.scr).querySelector("h2"); (f&&f.offsetParent?f:h).focus({preventScroll:true});
 }
@@ -2458,6 +2715,8 @@ function start(saved){
   document.querySelectorAll(".fold>summary").forEach(s=>s.append(chev())); if (wide()) $("note-ex").firstElementChild.open=$("goal-ex").firstElementChild.open=true;
   $("ex-soap").replaceChildren(...soapRows(buildNote(EXAMPLE,"adult"))); $("ex-goal").textContent=buildGoal(G_EXAMPLE,"adult","Pt");
   $("src-list").replaceChildren(...SOURCES.map(([t,u])=>el("li",{},el("a",{href:u,target:"_blank",rel:"noopener"},t))));
+  $("hd-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}); $("hd-gear").append(ico("sliders")); $("hd-gear").addEventListener("click",()=>go("settings"));
+  $("set-name").addEventListener("input",()=>{ S.name=$("set-name").value.trim(); savePrefs(); });
   Day.load(); pressPop(); $("back").addEventListener("click",back);
   $("pop-adult").addEventListener("click",()=>{ setPop("adult"); savePrefs(); }); $("pop-kids").addEventListener("click",()=>{ setPop("kids"); savePrefs(); });
   $("look-q").value=S.look; $("look-q").addEventListener("input",()=>{ S.look=$("look-q").value; renderLook(); }); $("to-sources").addEventListener("click",()=>go("about"));
@@ -2478,13 +2737,12 @@ function start(saved){
   try { history.scrollRestoration="manual"; } catch(e){}
   addEventListener("hashchange",()=>show(location.hash.slice(1)));
   show(location.hash.slice(1)||S.route||"write"); tickRun(); setTimeout(()=>document.querySelector(".tabs").classList.add("on"),60);
-  Store.init();
+  Store.init(); if (firstRun) hello();
 }
 function loadState(){ loadDraft(); }
 start();
 /* Works without a signal after the first visit, and asks an installed copy's browser to keep the saved lists */
-const installed=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-if (installed&&navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+if (INSTALLED&&navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 if ("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")) navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{ $("offline-line").textContent="Ready to use without a signal on this device."; $("offline-line").hidden=false; }).catch(()=>{});
 </script>
 </body>
