@@ -1,17 +1,18 @@
 /* Keeps a copy of the app on the device so it opens without a signal.
    With a signal, the newest version always wins. Nothing you type passes through here. */
-const CACHE = "grade-up-3";
+const CACHE = "grade-up-4";
 const CORE = ["./", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png"];
 const FONTS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];
 
 /* The lettering comes along on the first visit too. If it can't, the app still installs and tries again as it's used. */
 async function lettering(c) {
-  const page = await (await c.match("./")).text(), sheet = (page.match(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/) || [])[1];
-  if (!sheet) return;
-  const url = sheet.replace(/&amp;/g, "&"), css = await fetch(url, {mode: "cors"}), text = await css.clone().text();
-  await c.put(url, css);
-  const latin = [...text.matchAll(/\/\* latin \*\/[^}]*?url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map(m => m[1]);
-  await Promise.all([...new Set(latin)].map(async u => { const r = await fetch(u, {mode: "cors"}); if (r.ok) await c.put(u, r); }));
+  const page = await (await c.match("./")).text();
+  await Promise.all([...page.matchAll(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/g)].map(async m => {
+    const url = m[1].replace(/&amp;/g, "&"), css = await fetch(url, {mode: "cors"}); if (!css.ok) return;
+    const text = await css.clone().text(); await c.put(url, css);
+    const part = text.includes("/* latin */") ? /\/\* latin \*\/[^}]*?url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g : /url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g;
+    await Promise.all([...new Set([...text.matchAll(part)].map(x => x[1]))].map(async u => { const r = await fetch(u, {mode: "cors"}); if (r.ok) await c.put(u, r); }));
+  }));
 }
 
 self.addEventListener("install", e => {

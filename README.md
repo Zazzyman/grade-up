@@ -12,6 +12,6 @@ There is no build step. `index.html` is the whole app, `sw.js` keeps a copy on t
 
 What you type stays in your browser, including the first name it greets you by. A note draft lasts only until the app is closed. Don't enter anything that could identify a patient.
 
-Grade Up is a work aid. It doesn't replace a supervising OT, facility policy, medical orders or state law. Sources are listed in My file, under About and sources.
+Grade Up is a work aid. It doesn't replace a supervising OT, facility policy, medical orders or state law. Sources are listed in My file, under Settings and backup.
 
 License, supervision and record-keeping details are for New Jersey (N.J.A.C. 13:44K and P.L. 2026, c. 65), checked in December 2026. Other states differ.

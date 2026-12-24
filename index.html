@@ -23,12 +23,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Red+Hat+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Red+Hat+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;700&text=0123456789&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: each tab opens on one wine-coloured card and a few quiet choices. One tap shows one thing.
+   Solid wine is only ever the next thing to do. Outlined is a second choice, plain words are for small jobs, and a pink tint means picked.
    The gait belt is the only ornament: it buckles in the opening, and runs as a strap across the main card. */
 :root{
-  --bg:#F5F3F7; --bg2:#ECE6F0; --surface:#FFFFFF; --chip:#F1EDF5; --sunk:#E9E4EE; --ink:#201727; --muted:#61576C; --line:#E7E1EC; --field:#8F849C;
+  --bg:#F5F3F7; --bg2:#ECE6F0; --surface:#FFFFFF; --chip:#F1EDF5; --sunk:#E9E4EE; --ink:#201727; --muted:#61576C; --line:#E7E1EC; --rim:#D8CDE0; --field:#8F849C;
   --accent:#7A1F45; --on-accent:#FFFFFF; --accent-soft:#F6E4EC;
   --gold:#D9A520; --steel:#6B717E; --steel-ink:#FFFFFF; --cotton:#E9E3EC;
   --good:#1A6A42; --good-soft:#DFF2E7; --warn:#7A4800; --warn-soft:#FCEFD6; --crit:#A5231C; --crit-soft:#FCE6E3;
@@ -36,13 +38,12 @@
   --lift:0 1px 2px rgba(38,20,48,.05),0 10px 28px -14px rgba(38,20,48,.18); --edge:rgba(38,20,48,.05); --glass:rgba(255,255,255,.9);
   --hero:radial-gradient(110% 130% at 92% -10%,#A8386A 0,rgba(168,56,106,0) 60%),linear-gradient(155deg,#651839,#2C0E22);
   --display:"Red Hat Display","Avenir Next","Segoe UI",sans-serif;
-  --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;
-  --mono:"Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace;
+  --body:"Red Hat Text","Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1); --dock:66px; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#120D17; --bg2:#1B1322; --surface:#1E1726; --chip:#2B2235; --sunk:#30273A; --ink:#F3EEF6; --muted:#B5AAC0; --line:#30273A; --field:#7E718D;
+    --bg:#120D17; --bg2:#1B1322; --surface:#1E1726; --chip:#2B2235; --sunk:#30273A; --ink:#F3EEF6; --muted:#B5AAC0; --line:#30273A; --rim:#4C405A; --field:#7E718D;
     --accent:#F39DBF; --on-accent:#30091B; --accent-soft:#432033;
     --gold:#E0B347; --steel:#A3A9B6; --steel-ink:#17121C; --cotton:#33293D;
     --good:#7FD3A3; --good-soft:#1B3A2A; --warn:#F0C070; --warn-soft:#3D2E10; --crit:#FF9C92; --crit-soft:#471E1B;
@@ -53,7 +54,7 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg:#120D17; --bg2:#1B1322; --surface:#1E1726; --chip:#2B2235; --sunk:#30273A; --ink:#F3EEF6; --muted:#B5AAC0; --line:#30273A; --field:#7E718D;
+  --bg:#120D17; --bg2:#1B1322; --surface:#1E1726; --chip:#2B2235; --sunk:#30273A; --ink:#F3EEF6; --muted:#B5AAC0; --line:#30273A; --rim:#4C405A; --field:#7E718D;
   --accent:#F39DBF; --on-accent:#30091B; --accent-soft:#432033;
   --gold:#E0B347; --steel:#A3A9B6; --steel-ink:#17121C; --cotton:#33293D;
   --good:#7FD3A3; --good-soft:#1B3A2A; --warn:#F0C070; --warn-soft:#3D2E10; --crit:#FF9C92; --crit-soft:#471E1B;
@@ -89,7 +90,6 @@ h2:focus{outline:none}
 .mk{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:4.200;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgba(90,20,52,.3))}
 .mk rect{fill:#7A1F45;stroke:none}
 .hd{display:none;color:var(--muted);font-weight:600;font-size:16px}
-.gear{display:none;border:0;border-radius:14px;width:46px;height:46px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);color:var(--accent);place-items:center}
 .seg{display:inline-flex;background:var(--sunk);border-radius:12px;padding:3px;max-width:100%}
 .seg button{border:0;background:none;border-radius:10px;padding:6px 14px;min-height:44px;min-width:46px;font-weight:600;font-size:16px;color:var(--muted);transition:background .2s,color .2s}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(30,15,40,.16)}
@@ -108,7 +108,7 @@ h2:focus{outline:none}
 
 main.wrap{padding-top:14px;padding-bottom:70px}
 .screen>h2{font-size:30px;font-weight:900;letter-spacing:-.022em;line-height:1.1;margin-bottom:18px}
-.screen>h2:has(+.lead){margin-bottom:6px}
+.screen>h2:has(+.lead:not(:empty)){margin-bottom:6px}
 .lead{max-width:56ch;margin-bottom:18px}
 .foot{max-width:60ch;margin-top:24px}
 .foot:empty,.lead:empty{display:none}
@@ -118,7 +118,7 @@ main.wrap{padding-top:14px;padding-bottom:70px}
 .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 16px;width:100%;border:0;border-radius:26px;padding:24px 22px;background:var(--hero);color:#fff;text-align:left;box-shadow:0 22px 40px -24px rgba(90,20,52,.85);transition:transform .25s var(--ease)}
 .hero::before{content:"";position:absolute;z-index:-1;top:-60%;right:14px;width:66px;height:240%;transform:rotate(38deg);opacity:.85;box-shadow:0 0 26px rgba(20,2,12,.5);
   background:linear-gradient(90deg,transparent 9px,rgba(242,199,92,.82) 9px 12px,transparent 12px calc(100% - 12px),rgba(242,199,92,.82) calc(100% - 12px) calc(100% - 9px),transparent calc(100% - 9px)),linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px calc(100% - 1px),rgba(0,0,0,.25) calc(100% - 1px)),repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 1.5px,transparent 1.5px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 1.5px,transparent 1.5px 4px),rgba(255,255,255,.06)}
-.hero:has(.ring)::before{opacity:.3}
+.hero:has(.ring)::before,.clockface::before{display:none}
 button.hero:active{transform:scale(.985)}
 .hero b{display:block;font:900 27px/1.1 var(--display);letter-spacing:-.02em}
 .hero span.h-s{display:block;max-width:250px;margin-top:6px;color:rgba(255,255,255,.86);font-size:16.5px;line-height:1.4}
@@ -147,9 +147,10 @@ button.hero:active{transform:scale(.985)}
 .tile.soft{background:var(--accent-soft);box-shadow:none;color:var(--accent)}
 .tile.soft .badge{background:var(--accent);color:var(--on-accent)}
 #look-tiles>.menu-h:first-child{margin-top:4px}
-#look-tiles .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+#look-tiles .tiles,.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#topic-out>.menu-h:first-child,#hand-menu>.menu-h:first-child{margin-top:4px}
 @media (max-width:899px){.tile.fill{grid-column:span 2}}
-@media (max-width:480px){html.big .tiles,html.big #look-tiles .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.big .tile.fill{grid-column:auto}html.big #look-tiles .tile:last-child:nth-child(odd){grid-column:span 2}}
+@media (max-width:480px){html.big .tiles,html.big #look-tiles .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.big .tile.fill{grid-column:auto}html.big #look-tiles .tile:last-child:nth-child(odd),html.big .tiles.three .tile:last-child:nth-child(odd){grid-column:span 2}}
 @media (max-width:384px){html:not(.big) .tiles:not(.two) .tile{padding-left:10px;padding-right:6px;font-size:15px}}
 /* one line on the first screen, only when something needs her */
 #write-top{display:grid;gap:10px}
@@ -169,7 +170,9 @@ button.hero:active{transform:scale(.985)}
 .menu-h,.screen .menu-h{font:700 15.5px/1.2 var(--body);letter-spacing:0;color:var(--muted);margin:26px 4px 9px}
 .menu,.folds{background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);border-radius:20px;overflow:hidden}
 .folds:empty{display:none}
-.folds+.folds,.card+.folds{margin-top:16px}
+.folds+.folds,.card+.folds,.empty+.folds,.hint+.empty+.folds,.menu+.menu,div+.menu{margin-top:16px}
+#set-menu{margin-top:16px}
+.menu-h+.menu{margin-top:0}
 .menu li+li,.fold+.fold,.step+.step,.skill+.skill,.nj+.nj,.lv+.lv,.abbr div+div,.item+.item{border-top:1px solid var(--line)}
 .menu button,.fold>summary,.step-h{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:12px 16px;border:0;background:none;text-align:left;cursor:pointer;list-style:none;transition:background .15s}
 .fold>summary::-webkit-details-marker,.plus>summary::-webkit-details-marker{display:none}
@@ -178,7 +181,9 @@ button.hero:active{transform:scale(.985)}
 .menu .ico{box-sizing:content-box;width:22px;height:22px;padding:8px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
 .f-t{flex:1;min-width:0;overflow-wrap:anywhere}
 .f-t b{display:block;font:700 17.5px/1.25 var(--display);letter-spacing:-.005em}
-.f-t small{display:block;color:var(--muted);font-size:15.5px;line-height:1.35;margin-top:2px}
+.f-t small{display:block;color:var(--muted);font-size:15.5px;line-height:1.35;margin-top:2px;text-wrap:pretty}
+.fold.inl .f-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 9px}
+.fold.inl .f-t small{margin:0}
 .chev{flex:none;width:17px;height:17px;fill:none;stroke:var(--field);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fold>summary .chev,.step-h .chev,.nj-more .chev{transform:rotate(90deg);transition:transform .28s var(--ease)}
 .fold[open]>summary .chev,.step-h[aria-expanded="true"] .chev,.nj-more[aria-expanded="true"] .chev{transform:rotate(-90deg)}
@@ -196,15 +201,24 @@ button.hero:active{transform:scale(.985)}
 
 /* controls */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:0;background:var(--chip);border-radius:13px;padding:9px 14px;min-height:44px;text-align:left;line-height:1.25;transition:background .18s,color .18s,transform .18s var(--ease)}
+.chip{border:0;background:var(--chip);border-radius:13px;padding:9px 14px;min-height:46px;text-align:left;line-height:1.25;transition:background .18s,color .18s,box-shadow .18s,transform .18s var(--ease)}
+/* answers line up in two even columns; long ones take the full width */
+.chips.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}
+.chips.grid .chip{padding:9px 12px;min-height:50px;font-size:16.5px}
+.chips.grid .chip.long,.chips.grid .chip.rest{grid-column:1/-1}
+.chips.rows{display:grid}
 #idea-tools .chip{background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift)}
 .chip:active,.btn:active,.rung:active{transform:scale(.96)}
-.chip[aria-pressed="true"],#idea-tools .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
-.chip.rest{background:none;box-shadow:inset 0 0 0 1.5px var(--sunk);color:var(--accent);font-weight:600}
-.btn{border:0;background:var(--accent);color:var(--on-accent);border-radius:13px;padding:9px 18px;min-height:46px;font:700 17px/1.2 var(--body);transition:transform .18s var(--ease),filter .18s,background .25s}
-.btn.quiet{background:var(--accent-soft);color:var(--accent)}
+.chip[aria-pressed="true"],#idea-tools .chip[aria-pressed="true"],.rung[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.chip.rest{background:none;color:var(--accent);font-weight:700;text-align:center}
+.btn{border:0;background:var(--accent);color:var(--on-accent);border-radius:13px;padding:9px 16px;min-height:46px;font:700 17px/1.2 var(--body);transition:transform .18s var(--ease),filter .18s,background .25s}
+.btn.quiet{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--rim);color:var(--accent)}
+.btn.plain{background:none;color:var(--muted);padding-inline:9px}
+.btn.plain:first-child,.br+.btn.plain{margin-left:-9px}
+.br{flex-basis:100%;height:0;margin-top:-8px}
+.fold-in>.row .btn:not(.plain){padding-inline:14px}
 .btn.light{background:#fff;color:#5B1534}
-.btn.did{background:var(--good);color:var(--surface)}
+.btn.did{background:var(--good);color:var(--surface);box-shadow:none}
 .btn:disabled{opacity:.45;cursor:default}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .text{width:100%;border:0;box-shadow:inset 0 0 0 1px var(--field);border-radius:13px;background:var(--surface);padding:10px 13px;min-height:48px;transition:box-shadow .18s}
@@ -216,7 +230,7 @@ input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
 .lab{display:block;font-weight:600;margin-bottom:6px}
 .sub{display:grid;gap:8px}
 .sub .lab{margin:0}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row.end{margin-top:18px}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -226,6 +240,7 @@ input[type=date].text{min-width:0;-webkit-appearance:none;appearance:none}
 .plus>summary::before{content:"";flex:none;width:24px;height:24px;border-radius:8px;background:linear-gradient(currentColor,currentColor) 50%/11px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 11px no-repeat,var(--accent-soft)}
 .plus[open]>summary::before{background:linear-gradient(currentColor,currentColor) 50%/11px 2px no-repeat,var(--accent-soft)}
 .plus-in{display:grid;gap:14px;padding:6px 0 8px}
+.check{display:grid;gap:10px}
 .tickline,.check label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;min-height:46px;cursor:pointer}
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--field);background:var(--surface);cursor:pointer;transition:background .18s,box-shadow .18s}
 input[type=checkbox]:checked{box-shadow:none;background:var(--accent)}
@@ -243,7 +258,7 @@ input[type=checkbox]:checked::before{transform:none}
 .x{flex:none;border:0;background:none;border-radius:12px;min-height:44px;min-width:44px;color:var(--muted);font-size:22px;line-height:1}
 .x:hover{color:var(--crit)}
 .link{border:0;background:none;color:var(--accent);font-weight:700;min-height:44px;padding:0;text-align:left}
-.foot .link{padding-inline:4px;margin-left:-2px;font-size:15.5px;text-decoration:underline;text-underline-offset:3px}
+.foot .link{min-height:0;padding:13px 6px;margin:-13px -4px;font-size:15.5px;text-decoration:underline;text-underline-offset:3px}
 .card{background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);border-radius:20px;padding:18px 16px;display:grid;gap:13px}
 .card>div:empty{display:none}
 
@@ -255,7 +270,7 @@ input[type=checkbox]:checked::before{transform:none}
 .mark.ok{background:var(--good);box-shadow:none}
 .mark.ok svg{stroke-dashoffset:0;transition:stroke-dashoffset .3s .1s ease-out}
 .step-h{scroll-margin-top:58px}
-.step .ans{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.step .ans{width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .step-b{padding:2px 16px 20px;display:grid;gap:16px;animation:drop .3s var(--ease)}
 .step.on .step-h b{color:var(--accent)}
 .step.on .mark:not(.ok){box-shadow:inset 0 0 0 7px var(--accent)}
@@ -264,16 +279,17 @@ input[type=checkbox]:checked::before{transform:none}
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .rung{position:relative;border:0;background:var(--chip);border-radius:12px;padding:9px 2px 14px;min-height:52px;font-weight:600;font-size:15.5px;line-height:1.2;text-align:center;transition:background .18s,color .18s,transform .18s var(--ease)}
 .rung::after{content:"";position:absolute;left:50%;bottom:7px;width:22px;height:4px;margin-left:-11px;border-radius:2px;background:var(--p)}
-.rung[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .details{display:grid;gap:12px}
 .details:empty{display:none}
 .sheet{background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);border-radius:22px;padding:20px 18px;display:grid;gap:15px;scroll-margin-top:58px}
 .head{display:flex;gap:10px;justify-content:space-between;align-items:center}
 .screen .head h3{margin:0;font-size:22px;font-weight:900}
 .head .ring{--s:46px;font-size:16px}
-.soap{font:400 15.5px/1.6 var(--mono);display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px 7px;overflow-wrap:anywhere}
-.soap dt{font-weight:700;color:var(--accent)}
-.typed{font:400 16.5px/1.6 var(--mono);overflow-wrap:anywhere;white-space:pre-line}
+.soap{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px 10px;line-height:1.55;overflow-wrap:anywhere}
+.soap dt{font:800 17px/1.55 var(--display);color:var(--accent)}
+.typed{font-size:17.5px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+.fold-in>.typed,.lv-in>.typed{border-left:3px solid var(--accent);padding:2px 0 2px 13px;font-weight:600}
+#ex-goal{border:0;padding:0;font-weight:400}
 .miss{color:var(--muted)}
 .miss.ok{color:var(--good);font-weight:600}
 .peek{position:fixed;z-index:15;left:50%;transform:translateX(-50%);bottom:calc(var(--dock) + 20px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 20px));border:0;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);padding:8px 18px 8px 10px;display:flex;align-items:center;gap:12px;min-height:56px;text-align:left;animation:rise .35s var(--ease)}
@@ -291,8 +307,14 @@ input[type=checkbox]:checked::before{transform:none}
 .grade{display:grid;gap:12px}
 .grade>div{position:relative;padding-left:15px}
 .grade>div::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:2px;background:var(--p)}
-.grade b,.fold-in>p>b{display:block;font-weight:700}
+.grade b,.fold-in>p:not(.num)>b{display:block;font-weight:700}
 .saved-mark{flex:none;width:19px;height:19px;fill:var(--gold)}
+
+/* nothing here yet */
+.empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:34px 24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);border-radius:20px;color:var(--muted)}
+.empty .ico{box-sizing:content-box;width:28px;height:28px;padding:13px;border-radius:18px;background:var(--accent-soft);color:var(--accent);margin-bottom:6px}
+.empty b{font:800 19px/1.25 var(--display);color:var(--ink)}
+.empty p{max-width:30ch}
 
 /* reference */
 .find{position:relative;margin-bottom:16px}
@@ -318,11 +340,10 @@ input[type=checkbox]:checked::before{transform:none}
 .eq{display:grid;gap:12px}
 .eq dt{margin-bottom:1px}
 .quote{font-size:18px;line-height:1.4;padding:11px 15px;background:var(--accent-soft);border-radius:16px 16px 16px 4px}
-.lv{display:grid;grid-template-columns:11px minmax(0,1fr);gap:2px 13px;padding:13px 16px}
+.lv{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:2px 13px;padding:13px 16px;align-items:start}
 .lv i{width:11px;height:11px;border-radius:50%;background:var(--p);margin-top:6px}
 .lv b{font:700 17px/1.35 var(--display)}
-.lv p,.lv small{grid-column:2}
-.lv small{color:var(--muted);font-size:15.5px}
+.lv p{grid-column:2/-1;color:var(--muted);font-size:16px;line-height:1.4}
 .abbr{padding:4px 16px}
 .abbr div{display:grid;grid-template-columns:94px minmax(0,1fr);gap:10px;padding:9px 0}
 .abbr dt{font-weight:700}
@@ -330,13 +351,13 @@ input[type=checkbox]:checked::before{transform:none}
 .links a{display:block;padding:9px 0}
 
 /* joint angles */
-.joint{display:grid;gap:20px;margin-bottom:20px}
+.joint{display:grid;gap:14px;margin-bottom:16px}
 .joint-pic{background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);border-radius:20px;padding:10px 10px 14px}
 .pic svg{display:block;width:100%;max-width:380px;margin:0 auto}
 .pic-cap{text-align:center;margin-top:4px}
 .zero{font:600 15px var(--body);fill:var(--muted);text-anchor:middle}
 .tag-n{font:800 15.5px var(--display);text-anchor:middle}
-.place{display:grid;gap:14px}
+.place{display:grid;gap:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),var(--lift);border-radius:20px;padding:18px 16px}
 .place li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
 .place b{display:block;line-height:1.35}
 .n{font:800 15px/26px var(--display);width:26px;height:26px;border-radius:50%;text-align:center}
@@ -356,7 +377,7 @@ input[type=checkbox]:checked::before{transform:none}
 .grade-b+.grade-b,.lv-in+.grade-b{border-top:1px solid var(--line)}
 .grade-b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--p)}
 .grade-b b{font:800 18px/1.2 var(--display);font-variant-numeric:tabular-nums}
-.grade-b[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.grade-b[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .grade-b:focus-visible{outline-offset:-4px}
 .lv-in{display:grid;gap:13px;padding:14px 14px 16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);animation:drop .3s var(--ease)}
 .sw{font:900 50px/1 var(--display);letter-spacing:-.04em;margin:4px 0 2px}
@@ -385,6 +406,7 @@ input[type=checkbox]:checked::before{transform:none}
 .hello .btn{min-height:54px;font-size:18px;justify-content:center}
 .hello .form{gap:20px}
 .hello .form .btn{margin-top:6px}
+.btn.ghost{box-shadow:none}
 .he-f{text-align:center;color:rgba(255,255,255,.78);font-size:15.5px}
 .hello .how .ico{background:rgba(255,255,255,.14);color:#fff}
 .hello .how small{color:rgba(255,255,255,.8)}
@@ -444,18 +466,16 @@ input[type=checkbox]:checked::before{transform:none}
 .clockface .btn{grid-column:1/-1;justify-self:start}
 .hero+.card{margin-top:12px}
 #code-rows{display:grid;gap:14px}
-.crow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.crow.can-x{grid-template-columns:minmax(0,1fr) 44px}
+.crow{display:grid;gap:10px}
+.crow+.crow{border-top:1px solid var(--line);padding-top:16px;margin-top:2px}
 .crow select{min-width:0;text-overflow:ellipsis}
-
-.crow .set{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
-.crow .set.one{grid-template-columns:minmax(0,1fr)}
+.crow .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;align-items:center}
 .minbox{position:relative}
 .minbox span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .minbox input{padding-right:46px;-moz-appearance:textfield;appearance:textfield}
 .minbox input::-webkit-inner-spin-button{display:none}
-.go{border:0;background:var(--good-soft);color:var(--good);border-radius:13px;min-height:48px;font:800 17px/1 var(--display);transition:background .25s,color .25s}
-.crow.on .go{background:var(--good);color:var(--surface)}
+.go{border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--rim);color:var(--accent);border-radius:13px;min-height:48px;font:700 17px/1 var(--body);transition:background .25s,color .25s}
+.crow.on .go{background:var(--good);color:var(--surface);box-shadow:none}
 .units{display:grid;gap:9px}
 .units table{border-collapse:collapse;width:100%}
 .units td{padding:8px 0;border-top:1px solid var(--line)}
@@ -480,6 +500,7 @@ input[type=checkbox]:checked::before{transform:none}
 .item time{display:block;color:var(--muted);font-size:15.5px}
 .skill{display:grid;grid-template-columns:minmax(0,1fr) 134px;gap:12px;align-items:center;padding:9px 10px 9px 16px}
 .skill select{box-shadow:none;background-color:var(--chip);padding-left:13px;padding-right:30px;background-position:right 8px center}
+.skill select[data-l=""]{background-color:transparent;color:var(--muted)}
 .skill select[data-l="1"]{box-shadow:inset 5px 0 0 var(--putty-red)}
 .skill select[data-l="2"]{box-shadow:inset 5px 0 0 var(--putty-yellow)}
 .skill select[data-l="3"]{box-shadow:inset 5px 0 0 var(--putty-green)}
@@ -488,9 +509,7 @@ input[type=checkbox]:checked::before{transform:none}
 .nj-top label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:13px;align-items:center;min-height:62px;padding:9px 0 9px 16px;font:700 17.5px/1.25 var(--display);cursor:pointer}
 .nj.on label span{color:var(--muted)}
 .nj-more{border:0;background:none;display:grid;place-items:center}
-.nj-in .row{gap:8px}
-.nj-in .btn{padding-inline:13px}
-.nj-in{padding:0 16px 18px 53px;display:grid;gap:12px;animation:drop .3s var(--ease)}
+.nj-in{padding:0 16px 18px;display:grid;gap:12px;animation:drop .3s var(--ease)}
 .gap{color:var(--warn);font-weight:700}
 .sum{margin:20px 4px 9px}
 .filebtn{position:relative;overflow:hidden;cursor:pointer;display:inline-flex;align-items:center}
@@ -573,10 +592,9 @@ input[type=checkbox]:checked::before{transform:none}
 @media (max-width:899px){
   main{overflow-x:clip}
   body.inner .chrome{padding-top:0;padding-bottom:0}
-  body.inner .chrome h1,body.inner #pop,body.inner claude-share,body.inner .hd,body.inner .gear{display:none!important}
+  body.inner .chrome h1,body.inner #pop,body.inner claude-share,body.inner .hd{display:none!important}
   body[data-tab="minutes"] #pop,body[data-tab="file"] #pop{display:none}
   body[data-tab="minutes"] .hd{display:block}
-  body[data-tab="file"] .gear{display:grid}
   body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--dock) + 34px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none;z-index:9}
   .tabs{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 20px));height:var(--dock)}
   .tabs button{flex-direction:column;gap:3px}
@@ -601,7 +619,7 @@ input[type=checkbox]:checked::before{transform:none}
   .screen>h2{font-size:36px}
   .tile:hover{transform:translateY(-2px)}
   .menu button:hover,.fold>summary:hover,.step-h:hover{background:var(--chip)}
-  .chip:not([aria-pressed="true"]):hover,.rung:not([aria-pressed="true"]):hover{background:var(--sunk)}
+  .chip:not([aria-pressed="true"]):hover,.rung:not([aria-pressed="true"]):hover,.btn.plain:hover{background:var(--sunk)}
   .btn:hover{filter:brightness(1.07)}
   .two-up{grid-template-columns:minmax(0,1fr) 420px;gap:26px;align-items:start}
   .side{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin;padding:0 2px 24px}
@@ -661,7 +679,6 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
     <button type="button" id="pop-kids" aria-pressed="false">Kids</button>
   </div>
   <span class="hd num" id="hd-date"></span>
-  <button type="button" class="gear" id="hd-gear" aria-label="Settings"></button>
 </header>
 
 <main class="wrap">
@@ -687,7 +704,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
           <dl class="soap" id="soap"></dl>
           <p class="miss" id="note-miss"></p>
           <div class="nudges" id="nudges" aria-live="polite"></div>
-          <div class="row"><button type="button" class="btn" id="copy-note">Copy note</button><button type="button" class="btn quiet" id="clear-note">Start over</button></div>
+          <div class="row"><button type="button" class="btn" id="copy-note">Copy note</button><button type="button" class="btn plain" id="clear-note">Clear</button></div>
           <details class="plus"><summary>Before it goes in the chart</summary><div class="plus-in">
             <ul class="bul"><li>Read it through. You sign it, and your OT countersigns.</li>
             <li>Check for names, room numbers and birth dates. The app catches some, not all.</li>
@@ -700,7 +717,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
 
   <section class="screen" id="s-goal" hidden>
     <h2 tabindex="-1">Goal</h2>
-    <p class="lead">A clear draft to bring to your OT, who sets the goals.</p>
+    <p class="lead">A clear draft to bring to your OT.</p>
     <div class="two-up">
       <form id="goal-form" autocomplete="off"></form>
       <aside class="side">
@@ -709,7 +726,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
           <p class="typed" id="goal-text" aria-live="polite"></p>
           <p class="miss" id="goal-miss"></p>
           <div class="nudges" id="goal-nudges" aria-live="polite"></div>
-          <div class="row"><button type="button" class="btn" id="copy-goal">Copy goal</button><button type="button" class="btn quiet" id="goal-to-note">Use in a note</button><button type="button" class="btn quiet" id="clear-goal">Start over</button></div>
+          <div class="row"><button type="button" class="btn" id="copy-goal">Copy goal</button><button type="button" class="btn quiet" id="goal-to-note">Add to note</button><button type="button" class="btn plain" id="clear-goal">Clear</button></div>
         </div>
         <div class="folds" id="goal-ex"><details class="fold"><summary><span class="f-t"><b>See a finished example</b></span></summary><div class="fold-in"><p class="typed" id="ex-goal"></p></div></details></div>
       </aside>
@@ -726,7 +743,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
           <div class="head"><h3 id="msg-sheet-h">Your message</h3></div>
           <p class="typed" id="msg-text" aria-live="polite"></p>
           <div class="nudges" id="msg-nudges" aria-live="polite"></div>
-          <div class="row"><button type="button" class="btn" id="copy-msg">Copy</button><button type="button" class="btn quiet" id="msg-save">Save for my check-in</button><button type="button" class="btn quiet" id="clear-msg">Start over</button></div>
+          <div class="row"><button type="button" class="btn" id="copy-msg">Copy</button><button type="button" class="btn quiet" id="msg-save">Save for check-in</button><button type="button" class="btn plain" id="clear-msg">Clear</button></div>
           <p class="hint" id="msg-hint">Say who the patient is inside your secure system, not here.</p>
         </div>
       </aside>
@@ -741,6 +758,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
     <div class="chips" id="idea-tools"><button type="button" class="chip" id="idea-bed" aria-pressed="false">Small space only</button><button type="button" class="chip" id="idea-pick" aria-pressed="false">Pick one for me</button><button type="button" class="chip" id="idea-all" hidden>Show all</button></div>
     <div class="folds" id="idea-list"></div>
     <p class="hint" id="idea-none" hidden></p>
+    <div class="empty" id="idea-empty" hidden></div>
     <div class="folds"><details class="fold" id="own-idea"><summary><span class="f-t"><b>Add my own idea</b></span></summary><div class="fold-in">
       <form id="form-i" class="form" autocomplete="off">
         <div><label class="lab" for="oi-t">What's the task?</label><input class="text" id="oi-t" maxlength="80" placeholder="Water the plants"></div>
@@ -752,7 +770,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
         <div class="nudge stop" id="err-i" role="alert" hidden></div>
         <div><button type="submit" class="btn">Save idea</button></div>
       </form></div></details></div>
-    <p class="foot">Stay inside the plan your OT set, and check diet and movement orders first.</p>
+    <p class="foot" id="idea-foot">Stay inside the plan your OT set, and check diet and movement orders first.</p>
   </section>
 
   <section class="screen" id="s-hands" hidden><h2 tabindex="-1">Handouts</h2><p class="lead">Plain words for patients, families and teachers.</p><div id="hand-menu"></div>
@@ -832,14 +850,14 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
 
   <section class="screen" id="s-ask" hidden>
     <h2 tabindex="-1">Check-in list</h2>
-    <p class="lead">Save questions as they come up, then bring the list.</p>
+    <p class="lead">Save questions as they come up.</p>
     <div class="cols">
       <div>
         <h3>Questions to ask</h3>
         <form class="add" id="form-q"><input class="text" id="in-q" maxlength="300" placeholder="No patient names" aria-label="New question"><button class="btn" type="submit">Add</button></form>
         <div class="nudge stop" id="err-q" role="alert" hidden></div>
         <ul class="list" id="list-q"></ul>
-        <details class="plus"><summary>Need a starting point?</summary><div class="plus-in"><div class="chips" id="starters"></div></div></details>
+        <details class="plus"><summary>Need a starting point?</summary><div class="plus-in"><div class="chips rows" id="starters"></div></div></details>
       </div>
       <div>
         <h3>Wins</h3>
@@ -853,9 +871,10 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
 
   <section class="screen" id="s-skills" hidden>
     <h2 tabindex="-1">Skills I want help with</h2>
-    <p class="lead">Only take on work you can do safely. Saying “show me” is part of the job.</p>
+    <p class="lead">Mark the ones you want to be shown.</p>
     <div class="seg pick" id="skill-pop" role="group" aria-label="Who you treat"></div>
     <div class="folds" id="skills"></div>
+    <p class="foot">Only take on work you can do safely. Saying “show me” is part of the job. E-stim and ultrasound need a course first.</p>
   </section>
 
   <section class="screen" id="s-log" hidden>
@@ -866,7 +885,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
       <form id="form-v" class="form" autocomplete="off">
         <div><label class="lab" for="lg-date">Date</label><input class="text" id="lg-date" type="date"></div>
         <div><span class="lab" id="lg-lvl-l">Type of supervision</span><div class="chips" id="log-lvl" role="group" aria-labelledby="lg-lvl-l"></div><p class="hint" id="lvl-hint" aria-live="polite"></p></div>
-        <div><span class="lab" id="lg-how-l">How</span><div class="chips" id="log-how" role="group" aria-labelledby="lg-how-l"></div></div>
+        <div><span class="lab" id="lg-how-l">How</span><div class="chips grid" id="log-how" role="group" aria-labelledby="lg-how-l"></div></div>
         <details class="plus" id="lg-ot-box"><summary><span id="lg-ot-sum">Supervising OT</span></summary><div class="plus-in"><div><label class="lab" for="lg-ot">Supervising OT's name</label><input class="text" id="lg-ot" maxlength="80" placeholder="Their full name"></div><div><label class="lab" for="lg-lic">Their license number</label><input class="text" id="lg-lic" maxlength="30" placeholder="From their license"></div></div></details>
         <details class="plus" id="lg-opt"><summary>Minutes and what you covered</summary><div class="plus-in"><div><label class="lab" for="lg-min">Minutes</label><input class="text num" id="lg-min" type="number" inputmode="numeric" min="1" max="600" placeholder="30"></div><div><label class="lab" for="lg-text">What you covered</label><input class="text" id="lg-text" maxlength="300" placeholder="Watched a tub transfer, reviewed two goals"></div></div></details>
         <div class="nudge stop" id="err-v" role="alert" hidden></div>
@@ -879,9 +898,10 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
 
   <section class="screen" id="s-due" hidden>
     <h2 tabindex="-1">Renewal dates</h2>
-    <p class="lead">Add a date to your calendar and it reminds you 90, 30 and 7 days before.</p>
+    <p class="lead">Open one to add it to your calendar.</p>
     <div class="folds" id="cred-list"></div>
     <div class="row end"><button type="button" class="btn quiet" id="add-cred">Add another date</button></div>
+    <p class="foot">Your calendar will remind you 90, 30 and 7 days before.</p>
   </section>
 
   <section class="screen" id="s-nj" hidden>
@@ -889,14 +909,15 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
     <p class="lead" id="nj-lede"></p>
     <div class="meter" id="nj-meter" role="img"><i></i></div>
     <div class="folds" id="nj-steps"></div>
+    <div class="folds" id="nj-law"></div>
   </section>
 
   <section class="screen" id="s-courses" hidden>
     <h2 tabindex="-1">Find courses</h2>
-    <p class="lead">New Jersey hasn't said which courses count, so start with ones that help with NBCOT too.</p>
+    <p class="lead">Start with ones that help with NBCOT too.</p>
     <div class="folds" id="course-list"></div>
     <div class="folds"><details class="fold"><summary><span class="f-t"><b>Before you sign up or pay</b></span></summary><div class="fold-in"><ul class="bul"><li>It says OTAs or COTAs can take it, not only OTs</li><li>It's from an AOTA Approved Provider, a college, a state association or a continuing education company</li><li>You get a certificate with your name, the title, the date and the hours</li><li>Ask your manager first. Some employers pay for courses or already have a subscription</li></ul></div></details></div>
-    <p class="foot">Grade Up isn't connected to any of these. Prices were checked in December 2026.</p>
+    <p class="foot">New Jersey hasn't said which courses count yet. Grade Up isn't connected to any of these. Prices were checked in December 2026.</p>
   </section>
 
   <section class="screen" id="s-credits" hidden>
@@ -906,7 +927,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
         <div><label class="lab" for="cr-title">What was it?</label><input class="text" id="cr-title" maxlength="140" placeholder="Course, webinar or workshop"></div>
         <div class="fields"><div><label class="lab" for="cr-date">Date finished</label><input class="text" id="cr-date" type="date"></div><div><label class="lab" for="cr-units">Credits</label><input class="text num" id="cr-units" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="1.5"></div></div>
         <div><span class="lab" id="cr-for-l">Counts for</span><div class="chips" id="credit-for" role="group" aria-labelledby="cr-for-l"></div></div>
-        <details class="plus" id="cr-more"><summary>Ethics, New Jersey law or different hours</summary><div class="plus-in">
+        <details class="plus" id="cr-more"><summary>Topic or different hours</summary><div class="plus-in">
           <div><span class="lab" id="cr-about-l">It was about</span><div class="chips" id="credit-about" role="group" aria-labelledby="cr-about-l"></div></div>
           <div id="cr-nj-box"><label class="lab" for="cr-nj">New Jersey hours, if different</label><input class="text num short" id="cr-nj" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="Same"></div></div></details>
         <label class="tickline" for="cr-proof"><input type="checkbox" id="cr-proof"><span>I saved the certificate</span></label>
@@ -923,14 +944,14 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
   <section class="screen" id="s-backup" hidden>
     <h2 tabindex="-1">Backup</h2>
     <p class="lead save-status" role="status"></p>
-    <div class="card"><div class="row"><button type="button" class="btn" id="save-backup">Save a backup file</button><label class="btn quiet filebtn" for="load-backup">Load a backup<input type="file" id="load-backup" accept=".json,application/json"></label></div>
+    <div class="card"><div class="row"><button type="button" class="btn" id="save-backup">Save a backup</button><label class="btn quiet filebtn" for="load-backup">Load a backup<input type="file" id="load-backup" accept=".json,application/json"></label></div>
       <p class="hint">One file with your lists, logs, phrases, ideas, dates and credits. Load it here or on a new phone.</p></div>
     <p class="foot" id="offline-line" hidden></p>
   </section>
 
   <section class="screen" id="s-phone" hidden>
     <h2 tabindex="-1">Put it on your phone</h2>
-    <p class="lead">It opens like an app, works without a signal, and keeps what you save.</p>
+    <p class="lead">It opens like an app, even without a signal.</p>
     <div class="card" id="phone-steps"></div>
   </section>
 
@@ -941,6 +962,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
       <div id="set-look"><span class="lab">Colors</span><div class="seg" id="set-theme" role="group" aria-label="Colors"></div></div>
       <div><span class="lab">Text size</span><div class="seg" id="set-big" role="group" aria-label="Text size"></div></div>
     </div>
+    <div id="set-menu"></div>
     <p class="foot">Your name and choices stay on this device.</p>
   </section>
 
@@ -1153,7 +1175,7 @@ const JTIPS = ["Check orders first. Don't take a joint past a limit, and don't m
 
 /* Equipment, by what's hard */
 const NEEDS = {
-  adult:[["bend","Bending down"],["one","One working hand"],["grip","Weak or sore grip"],["shake","Tremor"],["bal","Balance"],["tire","Tires easily"],["see","Low vision"],["mem","Memory"]],
+  adult:[["bend","Bending down"],["one","One-handed"],["grip","Weak or sore grip"],["shake","Tremor"],["bal","Balance"],["tire","Tires easily"],["see","Low vision"],["mem","Memory"]],
   kids:[["kw","Writing"],["kt","Cutting and small tools"],["ks","Sitting and staying put"],["ke","Eating"],["kd","Getting dressed"]]
 };
 const E = (pop,n,t,what,fit,teach,watch) => ({pop,n:n.split(" "),t,what,fit,teach,watch});
@@ -1334,15 +1356,15 @@ const DX = [
 ];
 
 const LOOK_LEVELS = [
-  ["Independent",C.blue,"Does it all, safely, no device or extra time","06 Independent"],
-  ["Modified independent (Mod I)",C.blue,"Does it all with a device, extra time or a safety concern","06 Independent. Devices are allowed."],
-  ["Setup",C.green,"Does it all after you set up, or before you clean up","05 Setup or clean-up"],
-  ["Supervision or standby (SBA)",C.green,"Does it all, but someone stays close or gives verbal cues. No touch.","04 Supervision or touching"],
-  ["Contact guard (CGA)",C.green,"Does it all with your hand on them for safety. No lifting.","04 Supervision or touching"],
-  ["Minimal (Min A)",C.yellow,"Does 75% or more of the effort","03 Partial/moderate. Helper does less than half."],
-  ["Moderate (Mod A)",C.yellow,"Does 50 to 74%","03 Partial/moderate. Helper does less than half."],
-  ["Maximal (Max A)",C.red,"Does 25 to 49%","02 Substantial/maximal. Helper does more than half."],
-  ["Total or dependent (Dep)",C.red,"Does less than 25%","02 if the patient gives some effort. 01 if the helper does it all."]
+  ["Independent",C.blue,"Does it all, safely, no device or extra time","06"],
+  ["Modified independent (Mod I)",C.blue,"Does it all with a device, extra time or a safety concern","06"],
+  ["Setup",C.green,"Does it all after you set up, or before you clean up","05"],
+  ["Supervision or standby (SBA)",C.green,"Does it all, but someone stays close or gives verbal cues. No touch.","04"],
+  ["Contact guard (CGA)",C.green,"Does it all with your hand on them for safety. No lifting.","04"],
+  ["Minimal (Min A)",C.yellow,"Does 75% or more of the effort","03"],
+  ["Moderate (Mod A)",C.yellow,"Does 50 to 74%","03"],
+  ["Maximal (Max A)",C.red,"Does 25 to 49%","02"],
+  ["Total or dependent (Dep)",C.red,"Does less than 25%","02 or 01"]
 ];
 /* Rating scales. Each row is [grade, what it means, colour]. "line" words it for a note. */
 const SCALES = [
@@ -1363,7 +1385,7 @@ const SCALES = [
    o:[["6","No effort at all",C.blue],["7","Extremely light",C.blue],["9","Very light",C.green],["11","Light",C.green],["13","Somewhat hard, but still OK to keep going",C.yellow],["15","Hard",C.yellow],["17","Very hard",C.red],["19","Extremely hard",C.red],["20","As hard as it gets",C.red]]}
 ];
 const LOOK = [
-  {id:"move",tab:"Transfers",h:"Transfers and safety",hint:"Reminders, not training. If you haven't been checked off on a transfer, get someone who has.",
+  {id:"move",tab:"Transfers",h:"Transfers and safety",hint:"Not checked off on it yet? Get someone who is.",foot:"These are reminders, not training.",
    check:["Read today's orders: weight bearing, precautions, vitals limits","Ask how they feel and when they last stood up","Clear the floor, tubes and lines","Nonslip shoes or socks on","Gait belt on, snug, over clothing (check first if they have a wound, tube or ostomy there)","Both brakes locked, footrests out of the way","Both seats close together, and feet flat on the floor","Tell them the plan and the count"],
    cards:[
     {k:"warn",t:"Get a lift or another person when",li:["They can't stand on at least one leg","You'd be lifting more than about 35 lb of their weight","They can't follow directions, or might grab or fight","They need more help than last time","Your gut says no"]},
@@ -1376,36 +1398,37 @@ const LOOK = [
     {t:"Weaker arm after a stroke",li:["Never pull on it or lift under the armpit","Support it on a pillow or tray in sitting","Make sure the hand isn't caught in the wheel or under a leg"]},
     {t:"Before you walk away",li:["Call light and phone in reach","Brakes on, footrests down, alarm on if they have one","Water, glasses and walker where they can get them","Tell the nurse about anything new"]}
    ]},
-  {id:"dx",tab:"Diagnoses",h:"Common diagnoses",hint:"What you may see, what to work on and what to watch. Everyone is different, so the evaluation and the orders come first.",dx:true},
-  {id:"rom",tab:"Joint angles",h:"Measure a joint angle",hint:"Pick a joint to see how the goniometer lines up. Type your numbers and it writes the line for your note.",rom:true},
+  {id:"dx",tab:"Diagnoses",h:"Common diagnoses",hint:"What to look for, work on and watch.",foot:"Everyone is different, so the evaluation and the orders come first.",dx:true},
+  {id:"rom",tab:"Joint angles",h:"Measure a joint angle",hint:"Pick a joint to see where the goniometer goes.",rom:true},
   {id:"scale",tab:"Rating scales",h:"Rating scales",hint:"Tap a grade and it writes the line for your note.",scale:true},
-  {id:"num",tab:"Vitals and tools",h:"Vitals and quick tools",hint:"Type the numbers and it does the math and writes the line. Nothing here is saved.",num:true,cards:[
+  {id:"num",tab:"Vitals and tools",h:"Vitals and quick tools",hint:"It does the math and writes the line.",foot:"Nothing here is saved.",num:true,cards:[
     {t:"Usual resting numbers for adults",li:["Blood pressure: between 90/60 and 120/80","Pulse: 60 to 100 a minute","Breathing: 12 to 18 breaths a minute","Oxygen (SpO2): 95 to 100%. Lower can be fine with lung disease.","Temperature: 97.8 to 99.1°F","The patient's ordered limits always beat these."]},
     {t:"How to test grip",li:["Sitting, feet supported, arm at the side and not resting on anything","Elbow bent 90°, thumb up, wrist straight or slightly back","Handle on the second notch","Three tries with each hand, then the average","Not after a new repair or fracture unless it's cleared"]}
   ]},
-  {id:"equip",tab:"Equipment",h:"Adaptive equipment",hint:"Start with what's hard for them. Try it before they buy it, and check with your OT before you recommend it.",equip:true},
-  {id:"prec",tab:"Precautions",h:"Movement precautions",hint:"Surgeons differ on limits and how long they last. Read the order.",cards:[
+  {id:"equip",tab:"Equipment",h:"Adaptive equipment",hint:"What's hard for them?",foot:"Try it before they buy it, and check with your OT before you recommend it.",equip:true},
+  {id:"prec",tab:"Precautions",h:"Movement precautions",hint:"Read the order first.",foot:"Surgeons differ on the limits and how long they last.",cards:[
     {t:"Posterior hip",li:["Don't bend the hip past 90°","Don't cross the legs or bring the leg past the midline","Don't turn the leg inward","Reacher, sock aid, long shoehorn and a raised toilet seat help"]},
     {t:"Anterior hip",li:["Don't extend the hip behind the body","Don't turn the leg outward","Usually fewer rules than posterior. Some surgeons give none."]},
     {t:"Spine (BLT)",li:["No bending","No lifting more than 5 to 10 lb, or the surgeon's number","No twisting","Log roll in and out of bed. Bring the foot up to the opposite knee to dress."]},
     {t:"Sternal",li:["No body weight through the arms, including to stand up","No lifting, pushing or pulling over 10 lb with both arms, or 5 lb with one","No reaching behind the back. Elbows stay below the shoulders unless both arms go up together in front.","Hug a pillow to cough. Hospitals differ, so check theirs."]},
     {t:"Weight bearing",li:["NWB: none, foot off the floor","TTWB: toes touch for balance only","PWB: part of body weight, in the amount ordered","WBAT: as much as they can tolerate","FWB: full weight"]}
   ]},
-  {id:"stop",tab:"Stop signs",h:"Stop signs",hint:"Read the patient's ordered limits before you start. Those beat any general number.",cards:[
+  {id:"stop",tab:"Stop signs",h:"Stop signs",hint:"",foot:"Read the patient's ordered limits before you start. Those beat any general number.",cards:[
     {k:"crit",t:"Get emergency help now",li:["Chest pain or pressure","New face droop, arm weakness, slurred speech or sudden confusion","Won't wake up or isn't breathing normally","Trouble breathing that doesn't ease with rest"]},
     {k:"crit",t:"Autonomic dysreflexia (spinal cord injury at T6 or above)",li:["Pounding headache, sweating or flushing above the injury, top blood pressure number up 20 to 40 above their usual","Sit them upright. Never lay them flat.","Loosen tight clothing and binders. Check the catheter for kinks.","Call for medical help right away"]},
     {k:"crit",t:"Low blood sugar",li:["Shaky, sweaty, irritable, confused, racing heart. Below 70 mg/dL counts as low.","Stop and get the nurse","If they're awake and can swallow safely, follow your facility's plan. The usual one is 15 g of fast sugar, then check again in 15 minutes.","Never give food or drink to someone who's drowsy"]},
     {k:"warn",t:"Stop, then tell the nurse and your OT",li:["Dizziness that doesn't settle after a minute of sitting","Blood pressure drops 20 or more on top, or 10 or more on the bottom, within 3 minutes of standing (orthostatic hypotension)","Vital signs outside the ordered limits","New or much worse pain","New swelling, redness or warmth in the calf","A fall, even without an injury"]}
   ]},
-  {id:"say",tab:"What to say",h:"What to say when it gets hard",hint:"Starting points. Change the words so they sound like you.",say:true,cards:[]},
-  {id:"gg",tab:"Help levels",h:"Help levels and Section GG",hint:"Your clinic may use its own percentages. Any task that takes two helpers scores 01 in Section GG, even if the patient does part of the work.",table:LOOK_LEVELS,
-   cards:[{t:"When the activity didn't happen (Section GG)",li:["07: patient refused","09: not applicable, they didn't do it before this illness or injury either","10: not attempted because of the environment, such as missing equipment","88: not attempted because of a medical condition or safety concern"]}]},
-  {id:"role",tab:"OTA and OT roles",h:"What's yours and what's the OT's",hint:"From AOTA's 2020 supervision guidelines and New Jersey's rules. For supervision levels, aides and records, open New Jersey rules.",cards:[
+  {id:"say",tab:"What to say",h:"What to say when it gets hard",hint:"Change the words so they sound like you.",say:true,cards:[]},
+  {id:"gg",tab:"Help levels",h:"Help levels",k:"section gg codes",hint:"What the patient does, and the GG code.",foot:"Your clinic may use its own percentages.",table:LOOK_LEVELS,
+   cards:[{t:"What the Section GG codes mean",li:["06: independent. Devices are allowed.","05: setup or clean-up","04: supervision or touching","03: partial or moderate. The helper does less than half.","02: substantial or maximal. The helper does more than half, and the patient gives some effort.","01: dependent. The helper does it all, or it takes two helpers, even if the patient does part of the work."]},
+    {t:"When the activity didn't happen (Section GG)",li:["07: patient refused","09: not applicable, they didn't do it before this illness or injury either","10: not attempted because of the environment, such as missing equipment","88: not attempted because of a medical condition or safety concern"]}]},
+  {id:"role",tab:"OTA and OT roles",h:"What's yours and what's the OT's",hint:"",foot:"From AOTA's 2020 supervision guidelines and New Jersey's rules. For supervision levels, aides and records, open New Jersey rules.",cards:[
     {t:"You can",li:["Treat under your OT's supervision","Pick and adjust activities within the plan and your skills, in collaboration with your OT","Do assessments the OT delegates once you've shown you can, and report the results","Record how the client responds","Give input on the plan and goals"]},
     {t:"Only the OT",li:["Direct the evaluation and interpret the results","Take overall responsibility for the plan","Decide to continue, change or stop services, including discharge","Choose outcome measures and interpret them"]},
     {t:"Call your OT when",li:["The client needs more help than last time, or stops making progress","A goal is met or no longer fits","There's a new diagnosis, order, fall or hospital stay","You're asked to do something you haven't been checked off on"]}
   ]},
-  {id:"nj",tab:"New Jersey rules",h:"New Jersey rules for OTAs",hint:"From the state's occupational therapy rules (N.J.A.C. 13:44K) and the law signed in August 2026. Checked December 2026. Rules change, so check the state's page before you act on a date or a number: njconsumeraffairs.gov/ot.",cards:[
+  {id:"nj",tab:"New Jersey rules",h:"New Jersey rules",k:"otas",hint:"Checked December 2026.",foot:"From the state's occupational therapy rules (N.J.A.C. 13:44K) and the law signed in August 2026. Rules change, so check njconsumeraffairs.gov/ot before you act on a date or a number.",cards:[
     {t:"How much supervision",li:["Close: your OT sees you in person every day, where you treat, and watches you work often","Routine: in person at least once a week, watching you treat","General: in person at least once every two weeks, watching you treat","Your OT picks the level, based on the client, the task and your training","Close is required until you have 1,200 hours of practice. No more than 30 hours a week count, so that takes at least 40 weeks","Calls and messages are extra. They don't replace being seen in person"]},
     {t:"The record you have to keep",li:["Your supervising OT's name and license number","Each date you were supervised","The type of supervision: close, routine or general","Log it in My file, under Supervision log. The rule doesn't say when you can throw it out, so keep it all"]},
     {t:"If your OT is away",li:["Don't treat without current direction from your supervising OT","Close supervision: if they're out more than one day, they have to arrange another licensed OT","Routine or general: the same once they'd miss two contacts","For close supervision, your OT can hand the daily contact to an OTA with 3,600 hours in that practice area within five years. Your OT is still responsible"]},
@@ -1416,7 +1439,7 @@ const LOOK = [
     {t:"Tell the state within 30 days",li:["A new address","A legal name change, by certified mail","Discipline in another state, or an employer's action that affects your right to practice"]},
     {t:"Also required",li:["Show your license to any client who asks","Report a colleague whose impairment or actions are a clear and immediate danger to the public"]}
   ]},
-  {id:"abbr",tab:"Short forms",h:"Short forms",hint:"Use your facility's approved list, and spell each one out the first time.",abbr:[["ADL","activities of daily living"],["IADL","instrumental ADL, such as cooking or money"],["AE","adaptive equipment"],["AROM","active range of motion"],["AAROM","active-assisted range of motion"],["PROM","passive range of motion"],["BUE","both upper extremities"],["RUE / LUE","right / left upper extremity"],["UB / LB","upper body / lower body"],["EOB","edge of bed"],["HOB","head of bed"],["FMC / GMC","fine / gross motor coordination"],["RW","rolling walker"],["w/c","wheelchair"],["BSC","bedside commode"],["STG / LTG","short- / long-term goal"],["POC","plan of care"],["PLOF","prior level of function"],["HEP","home exercise program"],["WFL","within functional limits"],["WNL","within normal limits"],["THA / TKA","total hip / knee arthroplasty"],["CVA","stroke"],["TBI","traumatic brain injury"],["SOB","shortness of breath"],["IEP","individualized education program"],["VMI","visual-motor integration"],["A&O","alert and oriented"],["c/o","complains of"],["D/C","discharge, or stop. Spell it out."],["DME","durable medical equipment"],["Hx / Dx","history / diagnosis"],["LOB","loss of balance"],["MMT","manual muscle test"],["OOB","out of bed"],["PRN","as needed"],["RCR / TSA","rotator cuff repair / total shoulder arthroplasty"],["SLP","speech-language pathologist"],["SpO2","oxygen level by finger clip"],["s/p","status post, meaning after"],["ESY","extended school year"]]}
+  {id:"abbr",tab:"Short forms",h:"Short forms",hint:"Use your facility's approved list.",foot:"Spell each one out the first time.",abbr:[["ADL","activities of daily living"],["IADL","instrumental ADL, such as cooking or money"],["AE","adaptive equipment"],["AROM","active range of motion"],["AAROM","active-assisted range of motion"],["PROM","passive range of motion"],["BUE","both upper extremities"],["RUE / LUE","right / left upper extremity"],["UB / LB","upper body / lower body"],["EOB","edge of bed"],["HOB","head of bed"],["FMC / GMC","fine / gross motor coordination"],["RW","rolling walker"],["w/c","wheelchair"],["BSC","bedside commode"],["STG / LTG","short- / long-term goal"],["POC","plan of care"],["PLOF","prior level of function"],["HEP","home exercise program"],["WFL","within functional limits"],["WNL","within normal limits"],["THA / TKA","total hip / knee arthroplasty"],["CVA","stroke"],["TBI","traumatic brain injury"],["SOB","shortness of breath"],["IEP","individualized education program"],["VMI","visual-motor integration"],["A&O","alert and oriented"],["c/o","complains of"],["D/C","discharge, or stop. Spell it out."],["DME","durable medical equipment"],["Hx / Dx","history / diagnosis"],["LOB","loss of balance"],["MMT","manual muscle test"],["OOB","out of bed"],["PRN","as needed"],["RCR / TSA","rotator cuff repair / total shoulder arthroplasty"],["SLP","speech-language pathologist"],["SpO2","oxygen level by finger clip"],["s/p","status post, meaning after"],["ESY","extended school year"]]}
 ];
 const SOURCES = [
   ["APTA: Coding for timed codes (Medicare and CPT methods)","https://www.apta.org/your-practice/payment/coding-billing/coding-for-timed-codes"],
@@ -1482,7 +1505,7 @@ const STARTERS = {
   kids:["A student isn't making progress. Should we change the approach?","Can you watch me run a handwriting group?","Which of my notes would you change, and how?","How should I share progress with parents?"]
 };
 const SKILLS = {
-  adult:[["a-transfers","Toilet and tub transfers"],["a-lifts","Lifts and two-person transfers"],["a-hemi","One-handed dressing"],["a-equip","Adaptive equipment training"],["a-prec","Hip, spine and sternal precautions"],["a-gonio","Measuring joint angles"],["a-vitals","Taking vitals and reading limits"],["a-wc","Wheelchair positioning"],["a-splint","Splint checks and wear schedules"],["a-cog","Cognitive screens the OT delegates"],["a-care","Caregiver training"],["a-pams","Heat and cold (e-stim and ultrasound need a course first)"],["a-data","Progress data for the OT's report"]],
+  adult:[["a-transfers","Toilet and tub transfers"],["a-lifts","Lifts and two-person transfers"],["a-hemi","One-handed dressing"],["a-equip","Adaptive equipment training"],["a-prec","Hip, spine and sternal precautions"],["a-gonio","Measuring joint angles"],["a-vitals","Taking vitals and reading limits"],["a-wc","Wheelchair positioning"],["a-splint","Splint checks and wear schedules"],["a-cog","Cognitive screens the OT delegates"],["a-care","Caregiver training"],["a-pams","Heat and cold"],["a-data","Progress data for the OT's report"]],
   kids:[["k-write","Handwriting programs"],["k-sensory","Sensory strategies in the plan"],["k-feed","Feeding and mealtime support"],["k-seat","Classroom seating and positioning"],["k-behav","Behavior support in session"],["k-group","Running a small group"],["k-iep","Data for IEP goals"],["k-talk","Talking with teachers and parents"],["k-trans","Transitions and visual schedules"]]
 };
 /* Renewals */
@@ -1616,7 +1639,7 @@ const HANDS = [
 ];
 /* Short messages: a missed visit, the nurse, the OT */
 const MSGS = {
-  no:{l:"Missed visit",lede:"For a visit they turned down, missed or cut short.",qs:[
+  no:{l:"Missed visit",lede:"They said no, missed it or stopped early.",qs:[
     {k:"why",h:"What happened?",o:[O("pain","Pain","declined OT due to pain"),O("tired","Too tired","declined OT due to fatigue"),O("sick","Felt sick","declined OT due to feeling unwell"),O("plain","No reason given","declined OT and gave no reason"),O("cut","Stopped early","ended the session early"),O("sleepy","Too sleepy to take part","was too sleepy to take part safely"),O("proc","At a scan or procedure","was at a scan or procedure"),O("other","With someone else","was with another provider"),O("hold","Nurse said to wait","was on hold per nursing"),O("away","Not there","was not available at the visit time")],
       f:["det","Any detail","after 10 minutes, during dressing"]},
     {k:"try",h:"Which try was this?",o:[O("1","First","first attempt today"),O("2","Second","second attempt today"),O("3","Third","third attempt today")],f:["say","In their words (optional)","“I didn't sleep at all.”"]},
@@ -1624,14 +1647,14 @@ const MSGS = {
     {k:"told",h:"Who did you tell?",many:1,o:[O("rn","Nurse","nurse"),O("ot","Supervising OT","supervising OT"),O("fam","Family or caregiver","family or caregiver"),O("off","Office or scheduler","office"),O("tch","Teacher","teacher")]},
     {k:"next",h:"What's next?",o:[O("later","Try later today","try again later today"),O("tom","Try tomorrow","try again tomorrow"),O("sched","Next planned visit","see at next planned visit"),O("otr","OT to review the plan","supervising OT to review the plan")]}
   ]},
-  nurse:{l:"To the nurse",lede:"A clear message for your secure chat or a face-to-face report.",qs:[
+  nurse:{l:"To the nurse",lede:"For your secure chat, or to say in person.",qs:[
     {k:"saw",h:"What did you see?",many:1,o:[O("diz","Dizzy when standing"),O("pain","More pain than usual"),O("conf","New confusion"),O("sleep","Hard to keep awake"),O("sob","Short of breath"),O("swell","New swelling"),O("skin","Red or open skin"),O("fall","A fall"),O("cough","Coughing with food or drink"),O("weak","Weaker than last time")],
       f:["num","Where, when and any numbers","BP 92/58 standing, 124/76 lying, at 10:15"]},
     {k:"did",h:"What did you do?",many:1,o:[O("stop","Stopped the visit","stopped the visit"),O("sit","Sat them down","sat them down"),O("lie","Helped them lie down","helped them lie down"),O("vit","Rechecked vitals","rechecked vitals"),O("stay","Stayed with them","stayed with them"),O("bell","Left the call light in reach","left the call light in reach")]},
     {k:"now",h:"How are they now?",o:[O("better","Better","better"),O("same","About the same","about the same"),O("worse","Worse","worse")]},
     {k:"need",h:"What do you need?",o:[O("now","Please check on them now","please check on them now"),O("before","Check before the next visit","please check on them before the next visit"),O("lim","Tell me about new limits","please tell me if there are new limits"),O("call","Call me back","please call me back")]}
   ]},
-  ot:{l:"To my OT",lede:"Short, clear and easy to answer between patients.",qs:[
+  ot:{l:"To my OT",lede:"Short and easy to answer between patients.",qs:[
     {k:"what",h:"What changed?",o:[O("more","Needs more help than last time"),O("stuck","No progress lately"),O("met","A goal is met"),O("fall","New fall, illness or order"),O("want","They want a different goal"),O("fam","Family has a concern"),O("eq","Needs equipment"),O("skill","I haven't been checked off on something")],
       f:["det","The facts","Min A to Mod A for toilet transfers over 2 visits"]},
     {k:"idea",h:"What have you tried, and what do you suggest?",o:[],f:["tried","Tried so far","raised seat, more rests"],f2:["sug","My suggestion","drop to one transfer goal for now"]},
@@ -1639,6 +1662,12 @@ const MSGS = {
     {k:"by",h:"By when?",o:[O("now","Now, please","I need an answer before I go on."),O("next","Before the next visit","I need to know before the next visit."),O("chk","At our check-in","It can wait for our check-in.")]}
   ]}
 };
+/* ---------- how the long lists are grouped ---------- */
+const DX_GROUPS = [["Brain and nerves",["Stroke","Parkinson's disease","Dementia","Delirium","Traumatic brain injury","Spinal cord injury","Multiple sclerosis"]],
+  ["Arms and hands",["Rotator cuff repair","Shoulder replacement","Broken wrist","Carpal tunnel syndrome","Arthritis"]],
+  ["Hips, legs and back",["Hip replacement or hip fracture","Knee replacement","Back surgery","Leg amputation"]],
+  ["Heart and lungs",["Heart failure","Open-heart surgery","COPD"]]];
+const HAND_GROUPS = [["Every day",["energy","joints","onearm","sock"]],["At home",["home","shower","see","memory"]],["After surgery or illness",["hip","chest","back","splint","breath"]]];
 
 /* What this copy can do: go on a home screen, and choose its own colors */
 const HOST={install:true,look:true};
@@ -1921,7 +1950,7 @@ async function copy(text,ok){ if (!text) return toast("Nothing to copy yet"); tr
 const blocked=l=>l.some(x=>x[0]==="stop")&&(toast("Take out the name, room number or date first"),true);
 
 /* ---------- state ---------- */
-let S = {route:"",pop:"adult",started:false,n:blank(),gStarted:false,g:gBlank(),goal:"",small:false,pick:"",step:{note:"task",goal:"task",msg:""},
+let S = {route:"",pop:"adult",started:false,n:blank(),gStarted:false,g:gBlank(),goal:"",small:false,pick:"",step:{note:"task",goal:"task",msg:MSGS.no.qs[0].k},
   msg:{kind:"no",v:{no:{},nurse:{},ot:{}}},hand:"",handNote:"",large:false,how:"In person",rule:"pool",
   num:{lie:["",""],one:["",""],three:["",""],diz:false,kind:"Grip",unit:"lb",R:["","",""],L:["","",""],w:"",p:""},
   m:{hours:"8",target:"85",pts:"9"},look:"",topic:"move",need:"",ready:[],sc:{},sw:{at:0,ms:0,w:""},name:"",theme:"",big:false,phoneNo:false,lastRun:0,
@@ -1978,13 +2007,19 @@ const ICO = {
   share:"M12 14.500v-11M8 7.200l4-3.700 4 3.700M7.500 10.500h-2v10h13v-10h-2",
   add:"M5.500 4h13A1.500 1.500 0 0 1 20 5.500v13a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500v-13A1.500 1.500 0 0 1 5.500 4zM12 8.300v7.400M8.300 12h7.400",
   tick:"M4.500 12.800l4.700 4.700 10.300-11",
+  eye:"M2.500 12C4.800 7.900 8 5.800 12 5.800s7.200 2.100 9.500 6.200c-2.300 4.100-5.500 6.200-9.500 6.200S4.800 16.100 2.500 12zM12 14.800a2.800 2.800 0 1 0 0-5.600 2.800 2.800 0 0 0 0 5.600z",
+  wave:"M3 9.500c1.500-2.700 3-2.700 4.500 0s3 2.700 4.500 0 3-2.700 4.500 0 3 2.700 4.500 0M3 15.500c1.500-2.700 3-2.700 4.500 0s3 2.700 4.500 0 3-2.700 4.500 0 3 2.700 4.500 0",
+  bend:"M6.500 4v8.500a4 4 0 0 0 4 4H18M14.500 13l3.500 3.500-3.500 3.500",
   dots:"M12 5.500h.01M12 12h.01M12 18.500h.01",
   star:"M12 3.600l2.600 5.300 5.800.8-4.200 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.200-4.100 5.800-.8z"
 };
 const GOAL_ICO = {dress:"shirt",toilet:"toilet",wash:"drop",move:"bed",stand:"person",energy:"bolt",arm:"arm",hand:"hand",home:"pot",think:"puzzle",write:"pen",tools:"cut",kdress:"shirt",eat:"eat",focus:"target",body:"person"};
+const NEED_ICO = {bend:"bend",one:"arm",grip:"hand",shake:"wave",bal:"person",tire:"bolt",see:"eye",mem:"puzzle"};
 const TOPIC_ICO = {stop:"stop",move:"swap",prec:"shield",num:"heart",scale:"gauge",rom:"angle",equip:"tool",dx:"clip",say:"say",gg:"steps",role:"people",nj:"law",abbr:"abc"};
 const ico = k => svg("svg",{viewBox:"0 0 24 24",class:"ico","aria-hidden":"true"},svg("path",{d:ICO[k]}));
 const chev = () => svg("svg",{viewBox:"0 0 20 20",class:"chev","aria-hidden":"true"},svg("path",{d:"M7.500 4.500 13 10l-5.500 5.500"}));
+/* "Dec 15" this year, "Dec 15, 2025" otherwise */
+const shortD = s => { const d=parseD(s); return d&&d.getFullYear()===new Date().getFullYear()?d.toLocaleDateString(undefined,{month:"short",day:"numeric"}):showD(s); };
 const few = (n,a,b) => `${n} ${n===1?a:b||a+"s"}`;
 const press = (id,on) => $(id).setAttribute("aria-pressed",String(on));
 /* A small tap you can feel, on phones that allow it */
@@ -2023,12 +2058,12 @@ function moment(t,s){ if (calm()) return; const m=$("moment"); $("mo-t").textCon
 
 /* ---------- answers ---------- */
 function touch(){ S.started = true; preview(); saveDraft(); }
-function pickChips(prefix,opts,isOn,toggle,cls,after=touch,limit=0){
-  const box = el("div",{class:cls||"chips",role:"group"}), all=opts.map(o=>
-    el("button",{type:"button",class:o.c?"rung":"chip",id:`${prefix}-${o.id}`,"aria-pressed":String(isOn(o.id)),p:o.c,onclick(){ toggle(o.id); all.forEach((k,i)=>k.setAttribute("aria-pressed",String(isOn(opts[i].id)))); after(); }},o.s||o.l));
+function pickChips(prefix,opts,isOn,toggle,cls,after=touch,limit=0,own=null){
+  const box = el("div",{class:cls||"chips"+(opts.length>3?" grid":""),role:"group"}), all=opts.map(o=>
+    el("button",{type:"button",class:o.c?"rung":"chip"+(o.l.length>30?" long":""),id:`${prefix}-${o.id}`,"aria-pressed":String(isOn(o.id)),p:o.c,onclick(){ toggle(o.id); all.forEach((k,i)=>k.setAttribute("aria-pressed",String(isOn(opts[i].id)))); after(); }},o.s||o.l));
   box.append(...all);
   if (limit&&opts.length>limit+1){ const late=all.filter((b,i)=>i>=limit&&!isOn(opts[i].id)); late.forEach(b=>{ b.hidden=true; });
-    if (late.length) box.append(el("button",{type:"button",class:"chip rest",id:prefix+"-more",onclick(e){ late.forEach(b=>{ b.hidden=false; }); e.currentTarget.remove(); late[0].focus(); }},`${late.length} more`)); }
+    if (late.length){ if (own) own.hidden=!own.querySelector("input").value; box.append(el("button",{type:"button",class:"chip rest",id:prefix+"-more",onclick(e){ late.forEach(b=>{ b.hidden=false; }); if (own) own.hidden=false; e.currentTarget.remove(); late[0].focus(); }},"More choices")); } }
   return box;
 }
 function field(id,label,ph,get,set,max,after=touch){
@@ -2079,7 +2114,7 @@ function noteChecks(n){
 }
 const picked = (list,sel) => list.filter(x=>x.id in sel).map(x=>tidy(sel[x.id])?`${x.l}: ${tidy(sel[x.id])}`:x.l).join(". ");
 const taskAns = t => [cap(taskText(t,S.pop)),([...POS.adult,...POS.kids].find(x=>x.id===t.pos)||{}).l].filter(Boolean).join(", ");
-const helpAns = t => [t.level?LV[t.level].s+(t.last?`, was ${LV[t.last].s}`:""):"",t.cues.length?`${andList(t.cues)} cues`:"",tidy(t.measure)].filter(Boolean).join(". ");
+const helpAns = t => [t.level?LV[t.level].s+(t.last?`, was ${LV[t.last].s}`:""):"",t.cues.length?`${andList(t.cues)} cues`:"",tidy(t.measure)].filter(Boolean).join(", ");
 function helpBody(t,p,ph){
   const one=k=>[id=>t[k]===id,id=>{t[k]=t[k]===id?"":id;}], last=sub("Last session",pickChips(p+"last",LEVELS,...one("last"),"ladder")), show=()=>{ last.hidden=!t.level&&!t.last; }; show();
   return [sub("Today",pickChips(p+"level",LEVELS,one("level")[0],id=>{ one("level")[1](id); show(); },"ladder")),last,
@@ -2090,13 +2125,14 @@ function helpBody(t,p,ph){
 }
 function taskBody(t,p){
   const one=k=>[id=>t[k]===id,id=>{t[k]=t[k]===id?"":id;}];
-  return [pickChips(p+"task",TASKS[S.pop],...one("task"),"",touch,8),field(p===""?"n-own":p+"own","Something else","Type a task",()=>t.own,v=>{t.own=v;}),
+  const own=field(p===""?"n-own":p+"own","Something else","Type a task",()=>t.own,v=>{t.own=v;});
+  return [pickChips(p+"task",TASKS[S.pop],...one("task"),"",touch,8,own),own,
     plus(`note--${p}pos`,"Where or how",t.pos,pickChips(p+"pos",POS[S.pop],...one("pos")))];
 }
 function renderForm(){
   const n=S.n, kids=S.pop==="kids", many=k=>[id=>n[k].includes(id),id=>{n[k]=n[k].includes(id)?n[k].filter(x=>x!==id):[...n[k],id];}];
   const who=el("select",{class:"text",id:"n-who",onchange(){ n.who=who.value; touch(); savePrefs(); }},...[["Pt","Pt, with short forms"],["Patient","Patient, spelled out"],["Resident","Resident, spelled out"],["Client","Client, spelled out"],["Student","Student, spelled out"]].map(([v,l])=>el("option",{value:v},l))); who.value=n.who;
-  const extra=(t,i)=>({id:"x"+i,t:`Task ${i+2}`,ok:()=>!!(taskText(t,S.pop)&&(t.level||tidy(t.measure))),ans:()=>[taskAns(t),helpAns(t)].filter(Boolean).join(". "),body:()=>[...taskBody(t,`x${i}-`),...helpBody(t,`x${i}-`,kids?"3 of 4 buttons":"5 of 5 trials"),
+  const extra=(t,i)=>({id:"x"+i,t:`Task ${i+2}`,ok:()=>!!(taskText(t,S.pop)&&(t.level||tidy(t.measure))),ans:()=>[taskAns(t),helpAns(t)].filter(Boolean).join(", "),body:()=>[...taskBody(t,`x${i}-`),...helpBody(t,`x${i}-`,kids?"3 of 4 buttons":"5 of 5 trials"),
     el("div",{},el("button",{type:"button",class:"link",onclick(){ n.more=n.more.filter(x=>x!==t); S.step.note="help"; touch(); renderForm(); $("add-task").focus(); toast("Task removed",()=>{ n.more.splice(i,0,t); touch(); renderForm(); }); }},"Remove this task"))]});
   const ck=i=>()=>noteChecks(n)[i][0];
   drawSteps("note",$("note-form"),[
@@ -2105,12 +2141,12 @@ function renderForm(){
       el("div",{},el("button",{type:"button",class:"link",onclick(){ if (n.task||tidy(n.own)){ S.g.task=n.task; S.g.own=n.own; S.g.pos=n.pos; S.gStarted=true; } go("goal"); }},"Help me word a goal"))]},
     {id:"help",t:"How much help?",ok:()=>!!(n.level||tidy(n.measure)),ans:()=>helpAns(n),body:()=>helpBody(n,"",kids?"8 of 10 letters on the line":"12 minutes standing, 4 of 5 buttons")},
     ...n.more.map(extra),
-    {id:"act",t:"What did you do?",ok:ck(2),ans:()=>picked(ACTIONS,n.act),body:()=>[el("p",{class:"hint"},"Being there isn't enough to show skilled care. Pick one or two and add a detail."),...detailGroup("act",ACTIONS,6)]},
+    {id:"act",t:"What did you do?",ok:ck(2),ans:()=>picked(ACTIONS,n.act),body:()=>[el("p",{class:"hint"},"Pick one or two and add a detail. The detail is what shows skilled care."),...detailGroup("act",ACTIONS,6)]},
     {id:"resp",t:"How did they respond?",ok:ck(3),ans:()=>[picked(RESP,n.resp),n.limits.length?"Limited by "+andList(n.limits):"",tidy(n.says)].filter(Boolean).join(". "),body:()=>[...detailGroup("resp",RESP),
       plus("note--lim","What got in the way",n.limits.length,pickChips("lim",LIMITS[S.pop].map(t=>({id:t,l:cap(t)})),...many("limits"))),
       plus("note--says","In their words",n.says,field("n-says","What they said","“My arm feels stronger today.”",()=>n.says,v=>{n.says=v;},220))]},
     {id:"plan",t:"What's next?",ok:ck(4),ans:()=>picked(PLAN,n.plan),body:()=>detailGroup("plan",PLAN)},
-    {id:"extra",t:"Anything else?",opt:1,ok:()=>!!tidy(n.extra),ans:()=>tidy(n.extra),body:()=>[field("n-extra","One more line for the end of O","Left in chair with call light in reach",()=>n.extra,v=>{n.extra=v;},400),el("div",{class:"chips",id:"phrases"}),
+    {id:"extra",t:"Anything else?",opt:1,ok:()=>!!tidy(n.extra),ans:()=>tidy(n.extra),body:()=>[field("n-extra","One more line for the end of O","Left in chair with call light in reach",()=>n.extra,v=>{n.extra=v;},400),el("div",{class:"chips rows",id:"phrases"}),
       el("div",{},el("button",{type:"button",class:"link",onclick:savePhrase},"Save this line for next time")),
       plus("note--mine","My saved lines",false,el("ul",{class:"list",id:"phrase-list"})),
       plus("note--who","How the note names them",false,el("label",{class:"lab",for:"n-who"},"Call them"),who)]}
@@ -2123,6 +2159,7 @@ function missing(box,ck,done){ const no=ck.filter(c=>!c[0]).map(c=>c[1]); box.te
 function preview(){
   const n=S.n, ck=noteChecks(n), ok=ck.filter(c=>c[0]).length; $("sheet").hidden=!S.started;
   $("soap").replaceChildren(...soapRows(buildNote(n,S.pop))); missing($("note-miss"),ck,"It has what a reviewer looks for."); ring($("note-ring"),ok/5,`${ok}/5`);
+  $("note-ex").hidden=ok===5; const more=$("add-task"); if (more) more.hidden=!taskText(n,S.pop);
   nudges($("nudges"),S.started?noteNudges(n):[]); markSteps("note"); setPeek();
 }
 function renderPhrases(){
@@ -2144,10 +2181,10 @@ function goalChecks(g){
 }
 function renderGoal(){
   const g=S.g, one=k=>[id=>g[k]===id,id=>{g[k]=g[k]===id?"":id;}], ck=i=>()=>goalChecks(g)[i][0], all=(m,id)=>([...m.adult,...m.kids].find(x=>x.id===id)||{}).l||"";
-  const P=(pre,opts,k,cls,lim)=>pickChips(pre,opts,...one(k),cls,touchGoal,lim), F=(id,l,ph,k,max)=>field(id,l,ph,()=>g[k],v=>{g[k]=v;},max,touchGoal);
+  const P=(pre,opts,k,cls,lim,own)=>pickChips(pre,opts,...one(k),cls,touchGoal,lim,own), F=(id,l,ph,k,max)=>field(id,l,ph,()=>g[k],v=>{g[k]=v;},max,touchGoal);
   drawSteps("goal",$("goal-form"),[
-    {id:"task",t:"What will they do?",ok:ck(0),ans:()=>taskAns(g),body:()=>[P("gt",TASKS[S.pop],"task","",8),F("g-own","Something else","Type a daily task","own"),plus("goal--pos","Where or how",g.pos,P("gp",POS[S.pop],"pos"))]},
-    {id:"help",t:"How much help?",ok:ck(1),ans:()=>[g.now?`Now ${LV[g.now].s}`:"",g.to?`Goal ${LV[g.to].s}`:"",(GCUES.find(c=>c.id===g.cues)||{}).l,tidy(g.using)].filter(Boolean).join(". "),body:()=>[sub("Now",P("gn",LEVELS,"now","ladder")),sub("The goal",P("go",LEVELS.filter(l=>l.id!=="Dep"),"to","ladder")),
+    {id:"task",t:"What will they do?",ok:ck(0),ans:()=>taskAns(g),body:()=>{ const own=F("g-own","Something else","Type a daily task","own"); return [P("gt",TASKS[S.pop],"task","",8,own),own,plus("goal--pos","Where or how",g.pos,P("gp",POS[S.pop],"pos"))]; }},
+    {id:"help",t:"How much help?",ok:ck(1),ans:()=>[g.now?`Now ${LV[g.now].s}`:"",g.to?`Goal ${LV[g.to].s}`:"",(GCUES.find(c=>c.id===g.cues)||{}).l,tidy(g.using)].filter(Boolean).join(", "),body:()=>[sub("Now",P("gn",LEVELS,"now","ladder")),sub("The goal",P("go",LEVELS.filter(l=>l.id!=="Dep"),"to","ladder")),
       plus("goal--cues","Cues allowed or equipment",g.cues||g.using,sub("Cues allowed",P("gc",GCUES,"cues")),F("g-using","Equipment or technique",S.pop==="kids"?"a slant board":"a reacher and sock aid","using"))]},
     {id:"meas",t:"How will you know?",ok:ck(2),ans:()=>tidy(g.measOwn)||all(MEAS,g.meas),body:()=>[P("gm",MEAS[S.pop],"meas"),F("g-meas","Your own measure","standing for 8 minutes","measOwn")]},
     {id:"by",t:"By when?",ok:ck(3),ans:()=>[tidy(g.byOwn)||all(BY,g.by),g.type==="LTG"?"Long-term":""].filter(Boolean).join(". "),body:()=>[P("gb",BY[S.pop],"by"),F("g-by","Another time frame","within 10 visits","byOwn"),sub("Kind of goal",pickChips("gy",[O("STG","Short-term (STG)"),O("LTG","Long-term (LTG)")],id=>g.type===id,id=>{g.type=id;},"",touchGoal))]},
@@ -2157,7 +2194,7 @@ function renderGoal(){
 }
 function previewGoal(){
   const g=S.g, ck=goalChecks(g), ok=ck.filter(c=>c[0]).length; $("goal-sheet").hidden=!S.gStarted;
-  $("goal-text").textContent=buildGoal(g,S.pop,S.n.who)||"Tap an answer to start your goal."; missing($("goal-miss"),ck,"Clear, measurable and ready for your OT."); ring($("goal-ring"),ok/5,`${ok}/5`);
+  $("goal-text").textContent=buildGoal(g,S.pop,S.n.who)||"Tap an answer to start your goal."; missing($("goal-miss"),ck,"Clear, measurable and ready for your OT."); ring($("goal-ring"),ok/5,`${ok}/5`); $("goal-ex").hidden=ok===5;
   nudges($("goal-nudges"),S.gStarted?goalNudges(g):[]); markSteps("goal"); setPeek();
 }
 
@@ -2215,9 +2252,9 @@ function ideaFold(x,open){
   return fold(id,{t:x.t,s:x.need,star:fav,badge:x.own?badge("Mine","ok"):null,open},
     x.down||x.up?el("div",{class:"grade"},x.down?el("div",{p:C.green},el("b",{},"Make it easier"),x.down):null,x.up?el("div",{p:C.red},el("b",{},"Make it harder"),x.up):null):null,
     x.watch?el("p",{},el("b",{},"Watch for"),x.watch):null,
-    el("div",{class:"row"},btn("Use in a note",()=>{ const has=S.started&&(S.n.task||tidy(S.n.own)); let o=S.n; if (has){ if (S.n.more.length>=4) return toast("This note already has five tasks"); o=tBlank(); S.n.more.push(o); } useIdea(o,x); S.started=true; S.step.note=has?"x"+(S.n.more.length-1):"goal"; saveDraft(); go("note"); toast(has?"Added as another task in your note":"Task added to your note"); }),
+    el("div",{class:"row"},btn("Add to note",()=>{ const has=S.started&&(S.n.task||tidy(S.n.own)); let o=S.n; if (has){ if (S.n.more.length>=4) return toast("This note already has five tasks"); o=tBlank(); S.n.more.push(o); } useIdea(o,x); S.started=true; S.step.note=has?"x"+(S.n.more.length-1):"goal"; saveDraft(); go("note"); toast(has?"Added as another task in your note":"Task added to your note"); }),
       btn("Write a goal",()=>{ useIdea(S.g,x); S.gStarted=true; S.step.goal="help"; saveDraft(); go("goal"); toast("Task added to your goal"); }),
-      x.own?btn("Delete",()=>{ Store.del(x.own.id); toast("Deleted",()=>Store.put(x.own)); },{id:"rm-"+x.own.id}):btn(fav?"Remove from saved":"Save",()=>{ if (fav) Store.del(favId(x)); else Store.put({id:favId(x),k:"f",text:x.t,made:Date.now()}); },{id:"star-"+slug(x.t)})));
+      x.own?btn("Delete",()=>{ Store.del(x.own.id); toast("Deleted",()=>Store.put(x.own)); },{id:"rm-"+x.own.id,class:"btn plain"}):btn(fav?"Unsave":"Save",()=>{ if (fav) Store.del(favId(x)); else Store.put({id:favId(x),k:"f",text:x.t,made:Date.now()}); },{id:"star-"+slug(x.t),class:"btn plain"})));
 }
 function renderIdea(){
   const mine=S.goal==="saved", goal=GOALS[S.pop].find(g=>g[0]===S.goal), all=allIdeas();
@@ -2226,7 +2263,8 @@ function renderIdea(){
   if (S.pick) list=all.filter(x=>x.t===S.pick);
   press("idea-bed",S.small&&!S.pick); $("idea-pick").textContent=S.pick?"Pick another":"Pick one for me"; $("idea-all").hidden=!S.pick;
   $("idea-list").replaceChildren(...list.map(x=>ideaFold(x,!!S.pick)));
-  $("idea-none").hidden=!!list.length; $("idea-none").textContent=mine?"Open an idea and tap Save to keep it here. Ideas you add yourself show up here too.":"Nothing here fits a small space. Turn that filter off or choose another goal.";
+  $("idea-none").hidden=mine||!!list.length; $("idea-none").textContent="Nothing here fits a small space. Turn that filter off or choose another goal.";
+  const none=mine&&!list.length; $("idea-empty").hidden=!none; $("idea-foot").hidden=none; if (none) $("idea-empty").replaceChildren(ico("star"),el("b",{},"Nothing saved yet"),el("p",{},"Open an idea and tap Save. Ideas you add yourself show up here too."));
 }
 function wireIdeas(){
   $("idea-bed").addEventListener("click",()=>{ S.small=S.pick?true:!S.small; S.pick=""; renderIdea(); });
@@ -2240,7 +2278,8 @@ function wireIdeas(){
 
 /* ---------- handouts ---------- */
 const HAND_ICO = {energy:"bolt",joints:"hand",home:"shield",shower:"drop",onearm:"shirt",sock:"tool",hip:"person",chest:"heart",back:"person",splint:"hand",breath:"heart",see:"find",memory:"puzzle",khand:"pen",kdressing:"shirt",kdesk:"clip",kcut:"cut",kmove:"person",klunch:"eat"};
-function renderHands(){ $("hand-menu").replaceChildren(menu(HANDS.filter(h=>h.pop===S.pop).map(h=>({id:"hd-"+h.id,ico:HAND_ICO[h.id]||"page",t:HSHORT[h.id]||h.t,go(){ go("hand-"+h.id); }})))); }
+function renderHands(){ const all=HANDS.filter(h=>h.pop===S.pop), rows=l=>menu(l.map(h=>({id:"hd-"+h.id,ico:HAND_ICO[h.id]||"page",t:HSHORT[h.id]||h.t,go(){ go("hand-"+h.id); }}))), left=new Set(all);
+  const by=S.pop==="kids"?[]:HAND_GROUPS.map(([h,ids])=>[h,all.filter(x=>ids.includes(x.id)&&left.delete(x))]); $("hand-menu").replaceChildren(...by.flatMap(([h,l])=>[el("h3",{class:"menu-h"},h),rows(l)]),...(left.size?[by.length?el("h3",{class:"menu-h"},"More"):"",rows([...left])]:[])); }
 function renderHand(){
   const h=HANDS.find(x=>x.id===S.hand); if (!h) return;
   $("handout").replaceChildren(el("h3",{},h.t),el("p",{class:"h-intro"},h.intro),...h.parts.map(p=>el("section",{class:/^(call|stop|get|tell)\b/i.test(p.h)?"alert":""},el("h4",{},p.h),el(p.ol?"ol":"ul",{},...p.li.map(t=>el("li",{},t))))),
@@ -2262,7 +2301,7 @@ function jointView(){
   const pic=el("div",{class:"pic"}), capt=el("p",{class:"hint pic-cap"}), out=el("p",{class:"typed",id:"rom-out","aria-live":"polite"}), warn=el("div",{class:"nudges"}), acts=el("div",{class:"row"});
   const update=()=>{
     const e=num(r.end), deg=e===null?j.end:Math.min(e,200), t=romLine(j,r), w=[];
-    pic.replaceChildren(gonioPic(j,deg)); capt.textContent=e===null?`Drawn at ${j.end}°, the usual end. Usual range: 0° to ${j.norm}`:`Drawn at your ${deg}°. Usual range: 0° to ${j.norm}`;
+    pic.replaceChildren(gonioPic(j,deg)); capt.textContent=(e===null?"":`Yours: ${deg}°. `)+`Usual range: 0° to ${j.norm}`;
     out.textContent=t; out.hidden=acts.hidden=!t;
     if (e!==null){ if ((num(r.start)||0)>=e) w.push("The start should be smaller than the end."); if (e>j.end+20) w.push(`That's well past the usual ${j.end}°. Check that you read the right scale.`);
       const l=num(r.last); if (l!==null&&l!==e&&Math.abs(e-l)<=5) w.push("A change of 5° or less can be measuring error. Don't call it progress on its own."); }
@@ -2270,7 +2309,7 @@ function jointView(){
   };
   const inp=(k,l,ph)=>{ const i=el("input",{class:"text num",id:"rom-"+k,type:"number",inputmode:"numeric",min:0,max:360,placeholder:ph,oninput(){ r[k]=i.value; update(); }}); i.value=r[k]; return el("div",{},el("label",{class:"lab",for:"rom-"+k},l),i); };
   const place=(n,l,t)=>el("li",{},n?el("i",{class:"n n"+n},String(n)):el("i",{class:"n n0"}),el("div",{},el("b",{},l),t));
-  acts.append(btn("Copy",e=>copyWith(e.currentTarget,romLine(j,r),"Copied"),{class:"btn"}),btn("Use in a note",()=>addMeasure(romLine(j,r),"Angle added to your note")));
+  acts.append(btn("Copy",e=>copyWith(e.currentTarget,romLine(j,r),"Copied"),{class:"btn"}),btn("Add to note",()=>addMeasure(romLine(j,r),"Angle added to your note")));
   box.append(el("div",{class:"pick"},sel),
     el("div",{class:"joint"},el("div",{class:"joint-pic"},pic,capt),el("ul",{class:"place"},place(0,"Set them up",j.set),place(1,"Center on",j.ax),place(2,"Still arm",j.still),place(3,"Moving arm",j.move),place(0,"Watch for",j.watch))),
     folds(fold("topic--rom-write",{t:"Write it down",cls:"tool"},
@@ -2283,7 +2322,7 @@ const segs = (label,opts,get,set) => el("div",{class:"seg",role:"group","aria-la
 function numFolds(){
   const x=S.num, inp=(id,label,get,set,ph,upd)=>{ const i=el("input",{class:"text num",id,type:"number",inputmode:"decimal",min:0,max:999,placeholder:ph||"","aria-label":label,oninput(){ set(i.value); upd(); }}); i.value=get(); return i; };
   const tool=(id,title,hint,body,calc,use)=>{ const out=el("p",{class:"typed","aria-live":"polite"}), msg=el("div",{class:"nudge"}), acts=el("div",{class:"row"}); let r={};
-    acts.append(btn("Copy",e=>copyWith(e.currentTarget,r.line+".","Copied"),{class:"btn"}),btn("Use in a note",()=>addMeasure(r.line,use)));
+    acts.append(btn("Copy",e=>copyWith(e.currentTarget,r.line+".","Copied"),{class:"btn"}),btn("Add to note",()=>addMeasure(r.line,use)));
     const upd=()=>{ r=calc(x); out.textContent=r.line; out.hidden=acts.hidden=!r.line; msg.textContent=r.msg||""; msg.hidden=!r.msg; msg.className="nudge "+(r.low||r.bad?"stop":r.plain?"":"info"); };
     const box=fold("topic--num-"+id,{t:title,cls:"tool"},el("p",{class:"hint"},hint),...body(upd),out,msg,acts); upd(); return box; };
   const bpRow=(k,l,upd)=>el("div",{class:"bp"},el("span",{class:"lab"},l),inp("bp-"+k+"-t",l+", top number",()=>x[k][0],v=>{x[k][0]=v;},"top",upd),el("span",{"aria-hidden":"true"},"/"),inp("bp-"+k+"-b",l+", bottom number",()=>x[k][1],v=>{x[k][1]=v;},"bottom",upd));
@@ -2302,7 +2341,7 @@ let swT;
 function timeFold(open){
   const w=S.sw, face=el("p",{class:"sw num",role:"timer"}), run=btn("",()=>{ buzz(); if (w.at){ w.ms+=Date.now()-w.at; w.at=0; } else w.at=Date.now(); upd(); },{id:"sw-run"}), zero=btn("Reset",()=>{ w.at=w.ms=0; upd(); run.focus(); });
   const ms=()=>w.ms+(w.at?Date.now()-w.at:0), say=()=>{ const s=Math.floor(ms()/1000), m=Math.floor(s/60); return s?`${tidy(w.w)||"Timed task"}: ${[m?m+" min":"",s%60||!m?s%60+" sec":""].filter(Boolean).join(" ")}`:""; };
-  const out=el("p",{class:"typed","aria-live":"polite"}), acts=el("div",{class:"row"},btn("Copy",e=>copyWith(e.currentTarget,say(),"Copied"),{class:"btn"}),btn("Use in a note",()=>addMeasure(say(),"Time added to your note")));
+  const out=el("p",{class:"typed","aria-live":"polite"}), acts=el("div",{class:"row"},btn("Copy",e=>copyWith(e.currentTarget,say(),"Copied"),{class:"btn"}),btn("Add to note",()=>addMeasure(say(),"Time added to your note")));
   const what=field("sw-w","What are they doing?","Standing at the counter",()=>w.w,v=>{ w.w=v; },80,()=>upd());
   const upd=()=>{ const t=w.at?"":say(); face.textContent=clock(ms()/1000); run.textContent=w.at?"Stop":w.ms?"Resume":"Start"; run.className="btn"+(w.ms&&!w.at?" quiet":""); zero.hidden=!!w.at||!w.ms; out.textContent=t; out.hidden=acts.hidden=!t;
     clearInterval(swT); if (w.at) swT=setInterval(()=>{ if (!w.at||(!face.isConnected&&here)) return clearInterval(swT); face.textContent=clock(ms()/1000); },250); };
@@ -2312,7 +2351,7 @@ function timeFold(open){
 function scaleFold(s,open){
   const v=S.sc[s.id]=S.sc[s.id]||{g:"",w:"",a:(s.pick||[]).map(p=>p[0])}, say=()=>v.g?s.line(tidy(v.w)?tidy(v.w)+": ":"",v.g,v.a):"", ok=f=>e=>hasPHI(v.w)?toast("Take out the name, room number or date first"):f(e);
   const out=el("p",{class:"typed","aria-live":"polite"}), upd=()=>{ out.textContent=say(); };
-  const res=el("div",{class:"lv-in"},s.ph?field("sc-"+s.id,s.ask,s.ph,()=>v.w,x=>{ v.w=x; },80,upd):null,out,el("div",{class:"row"},btn("Copy",ok(e=>copyWith(e.currentTarget,say(),"Copied")),{class:"btn"}),btn("Use in a note",ok(()=>addMeasure(say(),"Added to your note")))));
+  const res=el("div",{class:"lv-in"},s.ph?field("sc-"+s.id,s.ask,s.ph,()=>v.w,x=>{ v.w=x; },80,upd):null,out,el("div",{class:"row"},btn("Copy",ok(e=>copyWith(e.currentTarget,say(),"Copied")),{class:"btn"}),btn("Add to note",ok(()=>addMeasure(say(),"Added to your note")))));
   const rows=s.o.map(([g,d,c])=>el("button",{type:"button",class:"grade-b",p:c,onclick(){ v.g=v.g===g?"":g; put(); }},el("b",{},g),el("span",{},d)));
   const put=()=>{ rows.forEach((b,i)=>b.setAttribute("aria-pressed",String(s.o[i][0]===v.g))); const at=rows[s.o.findIndex(o=>o[0]===v.g)]; if (at) at.after(res); else res.remove(); upd(); };
   const list=el("div",{class:"grades"+(s.id==="bal"?" wide":""),role:"group","aria-label":s.t},...rows); put();
@@ -2322,32 +2361,32 @@ function scaleFold(s,open){
 /* ---------- look up ---------- */
 const TOPICS = [["With a patient",["stop","move","prec","num","scale","rom","equip","dx","say"]],["Paperwork and rules",["gg","role","nj","abbr"]]];
 const dxText=d=>[d.t,d.short,d.what,...d.see,...d.work,...d.safe].join(" "), eqText=e=>[e.t,e.what,e.fit,e.teach,e.watch].join(" "), jText=j=>["goniometer",j.t,j.set,j.ax,j.still,j.move].join(" ");
-const dxFold=(d,open)=>{ const col=(h,l,k)=>el("div",{class:k||""},el("b",{},h),bul(l)); return fold("topic--dx-"+slug(d.t),{t:d.t,s:d.short,open},el("p",{},d.what),el("div",{class:"dx-in"},col("You may see",d.see),col("Work on",d.work,"do"),col("Keep them safe",d.safe,"safe"))); };
+const dxFold=(d,open)=>{ const col=(h,l,k)=>el("div",{class:k||""},el("b",{},h),bul(l)); return fold("topic--dx-"+slug(d.t),{t:d.t,s:d.short,open,cls:"inl"},el("p",{},d.what),el("div",{class:"dx-in"},col("You may see",d.see),col("Work on",d.work,"do"),col("Keep them safe",d.safe,"safe"))); };
 const eqFold=(e,open)=>fold("topic--eq-"+slug(e.pop+e.t),{t:e.t,open},el("p",{},e.what),el("dl",{class:"eq"},...[["Fit",e.fit],["Teach",e.teach],["Watch",e.watch]].map(([a,b])=>el("div",{},el("dt",{},a),el("dd",{},b)))));
 const cardFold=(c,open)=>fold("topic--c-"+slug(c.t),{t:c.t,cls:c.k,open},c.ol?el("ol",{class:"steps-ol"},...c.ol.map(t=>el("li",{},t))):bul(c.li));
 const sayFold=(s,open)=>fold("topic--say-"+slug(s[0]+s[1][0]),{t:s[0],open},...s[1].map(t=>el("p",{class:"quote"},`“${t}”`)),el("p",{class:"hint"},s[2]));
-const levelList=rows=>folds(...rows.map(r=>el("div",{class:"lv"},el("i",{p:r[1]}),el("b",{},r[0]),el("p",{},r[2]),el("small",{},"Section GG: "+r[3]))));
-const abbrList=l=>el("dl",{class:"folds abbr"},...l.map(a=>el("div",{},el("dt",{},a[0]),el("dd",{},a[1]))));
+const levelList=rows=>folds(...rows.map(r=>el("div",{class:"lv"},el("i",{p:r[1]}),el("b",{},r[0]),badge("GG "+r[3]),el("p",{},r[2]))));
+const abbrList=l=>el("dl",{class:"folds abbr"},...[...l].sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"})).map(a=>el("div",{},el("dt",{},a[0]),el("dd",{},a[1]))));
 function checkFold(list,open){
   const count=badge(""), draw=()=>{ count.textContent=`${S.ready.length} of ${list.length}`; count.className="badge num"+(S.ready.length===list.length?" ok":""); };
   const rows=list.map((t,i)=>{ const c=el("input",{type:"checkbox",id:"rdy-"+i,onchange(){ S.ready=c.checked?[...S.ready,i]:S.ready.filter(x=>x!==i); draw(); }}); c.checked=S.ready.includes(i); return el("li",{},el("label",{for:"rdy-"+i},c,el("span",{},t))); });
   draw(); return fold("topic--ready",{t:"Before you move anyone",badge:count,open},el("ul",{class:"check"},...rows),el("div",{},btn("Clear for the next person",()=>{ S.ready=[]; rows.forEach(r=>{ r.querySelector("input").checked=false; }); draw(); })));
 }
 function renderTopic(){
-  const g=LOOK.find(x=>x.id===S.topic), out=[], cards=[]; if (!g) return;
-  /* a long brief is split: the first sentence leads, the rest closes the screen */
-  const lines=g.hint.split(/(?<=[.?])\s+(?=[A-Z])/), brief=g.hint.length<=125;
-  $("topic-h").textContent=g.h; $("topic-lead").textContent=brief?g.hint:lines[0]; $("topic-foot").textContent=brief?"":lines.slice(1).join(" "); $("s-topic").classList.toggle("wide",!!g.rom);
+  const g=LOOK.find(x=>x.id===S.topic), out=[], cards=[], kids=S.pop==="kids", head=(h,l)=>out.push(el("h3",{class:"menu-h"},h),folds(...l)); if (!g) return;
+  $("topic-h").textContent=g.h; $("topic-lead").textContent=g.equip&&kids?"":g.hint; $("topic-foot").textContent=g.foot||""; $("s-topic").classList.toggle("wide",!!g.rom);
   if (g.check) cards.push(checkFold(g.check));
   if (g.table) out.push(levelList(g.table));
-  if (g.dx) cards.push(...DX.filter(d=>d.pop===S.pop).map(d=>dxFold(d)));
+  if (g.dx){ const left=new Set(DX.filter(d=>d.pop===S.pop)); if (!kids) DX_GROUPS.forEach(([h,l])=>head(h,l.map(t=>[...left].find(d=>d.t===t)).filter(d=>d&&left.delete(d)).map(d=>dxFold(d)))); if (kids) cards.push(...[...left].map(d=>dxFold(d))); else head("Everything else",[...left].map(d=>dxFold(d))); }
   if (g.rom) out.push(jointView());
   if (g.num) cards.push(...numFolds());
   if (g.scale) cards.push(...SCALES.map(s=>scaleFold(s)));
   if (g.say) cards.push(...SAY[S.pop].map(s=>sayFold(s)));
-  if (g.equip){ const opts=NEEDS[S.pop]; if (!opts.some(o=>o[0]===S.need)) S.need="";
-    const s=el("select",{class:"text",id:"need-pick","aria-label":"What's hard for them",onchange(){ S.need=s.value; renderTopic(); $("need-pick").focus({preventScroll:true}); }},el("option",{value:""},"Show everything"),...opts.map(([id,l])=>el("option",{value:id},l))); s.value=S.need;
-    out.push(el("div",{class:"pick"},s)); cards.push(...EQUIP.filter(e=>e.pop===S.pop&&(!S.need||e.n.includes(S.need))).map(e=>eqFold(e))); }
+  /* equipment starts with what's hard for them, so the list stays short. The kids' list already is. */
+  if (g.equip){ const opts=[...NEEDS.adult,["all","Show everything"]], pick=v=>{ S.need=v; renderTopic(); scrollTo(0,0); $("need-pick").focus({preventScroll:true}); }; if (!opts.some(o=>o[0]===S.need)) S.need="";
+    const show=()=>cards.push(...EQUIP.filter(e=>e.pop===S.pop&&(kids||S.need==="all"||e.n.includes(S.need))).map(e=>eqFold(e)));
+    if (kids) show(); else if (!S.need) out.push(el("div",{class:"tiles three"},...opts.map(([id,l])=>tile("nd-"+id,l,NEED_ICO[id]||"list",()=>pick(id),id==="all"?{cls:"soft"}:null))));
+    else { const s=el("select",{class:"text",id:"need-pick","aria-label":"What's hard for them",onchange(){ pick(s.value); }},...opts.map(([id,l])=>el("option",{value:id},l))); s.value=S.need; out.push(el("div",{class:"pick"},s)); show(); } }
   if (g.cards) cards.push(...g.cards.map((c,i)=>cardFold(c,g.id==="stop"&&!i)));
   if (cards.length) out.push(folds(...cards));
   if (g.abbr) out.push(abbrList(g.abbr));
@@ -2361,7 +2400,7 @@ function renderLook(any){
   const words=q.split(/\s+/).map(w=>w.length>4?w.replace(/(iness|ies|es|s|y)$/,""):w), hit=t=>{ const x=t.toLowerCase(); return any===true?words.some(w=>w.length>2&&x.includes(w)):words.every(w=>x.includes(w)); }; let n=0;
   const found=[];
   LOOK.forEach(g=>{
-    const name=" "+g.h+" "+g.tab, all=hit(name), keep=(l,f)=>all?l:l.filter(x=>hit(f(x)+name)), parts=[], rows=[], add=(l,put)=>{ if (l.length){ n+=l.length; put(l); } };
+    const name=" "+g.h+" "+g.tab+" "+(g.k||""), all=hit(name), keep=(l,f)=>all?l:l.filter(x=>hit(f(x)+name)), parts=[], rows=[], add=(l,put)=>{ if (l.length){ n+=l.length; put(l); } };
     if (g.check) add(keep(g.check,x=>x),()=>rows.push(o=>checkFold(g.check,o)));
     if (g.table) add(keep(g.table,r=>r[0]+" "+r[2]+" "+r[3]),l=>parts.push(()=>levelList(l)));
     if (g.dx) add(keep(DX,dxText),l=>rows.push(...l.map(d=>o=>dxFold(d,o))));
@@ -2386,12 +2425,14 @@ function renderLook(any){
 /* ---------- today ---------- */
 function renderCodes(){
   const d=Day.d, many=d.rows.length>1;
+  const named=(l,id,k)=>many?k:el("div",{},el("label",{class:"lab",for:id},l),k);
   $("code-rows").replaceChildren(...d.rows.map((r,i)=>{ const on=!!d.run&&d.run.i===i;
     const s=el("select",{class:"text",id:`code-${i}`,"aria-label":`Code ${i+1}`,onchange(){ r.c=s.value; Day.save(); renderUnits(); tickRun(); }},...CODES.map(([c,l])=>el("option",{value:c},`${c} ${l}`))); s.value=r.c;
     const m=el("input",{class:"text num",id:`mins-${i}`,type:"number",inputmode:"numeric",min:0,max:480,"aria-label":`Minutes for code ${i+1}`,placeholder:"0",oninput(){ r.s=60*Math.min(480,Math.max(0,Math.floor(Number(m.value)||0))); if (d.run&&d.run.i===i) d.run.at=Date.now(); Day.save(); renderUnits(); tickRun(); }}); m.value=rowMin(i)||"";
-    return el("div",{class:"crow"+(on?" on":"")+(many?" can-x":"")},s,
-      many?el("button",{type:"button",class:"x","aria-label":`Remove code ${i+1}`,onclick(){ const keep={rows:d.rows.map(x=>({...x})),run:d.run&&{...d.run}}; stopRun(); d.rows.splice(i,1); if (!d.rows.length) d.rows.push({c:"97535",s:0}); Day.save(); renderCodes(); if (keep.rows[i].s) toast("Code removed",()=>{ d.rows=keep.rows; d.run=null; Day.save(); renderCodes(); }); }},"×"):null,
-      el("div",{class:"set"+(many?"":" one")},el("div",{class:"minbox"},m,el("span",{"aria-hidden":"true"},"min")),!many?null:el("button",{type:"button",class:"go",id:"run-"+i,"aria-label":`${on?"Stop":"Start"} the timer for code ${i+1}`,onclick(){ runRow(i,!on); $("run-"+i).focus(); }},on?"Stop":"Start timer")));
+    const min=el("div",{class:"minbox"},m,el("span",{"aria-hidden":"true"},"min"));
+    return el("div",{class:"crow"+(on?" on":"")},named("Billing code","code-"+i,s),!many?named("Minutes","mins-"+i,min):el("div",{class:"set"},min,
+      el("button",{type:"button",class:"go",id:"run-"+i,"aria-label":`${on?"Stop":"Start"} the timer for code ${i+1}`,onclick(){ runRow(i,!on); $("run-"+i).focus(); }},on?"Stop":"Start"),
+      el("button",{type:"button",class:"x","aria-label":`Remove code ${i+1}`,onclick(){ const keep={rows:d.rows.map(x=>({...x})),run:d.run&&{...d.run}}; stopRun(); d.rows.splice(i,1); if (!d.rows.length) d.rows.push({c:"97535",s:0}); Day.save(); renderCodes(); if (keep.rows[i].s) toast("Code removed",()=>{ d.rows=keep.rows; d.run=null; Day.save(); renderCodes(); }); }},"×")));
   })); renderUnits(); tickRun();
 }
 function runRow(i,on){ const d=Day.d; buzz(); stopRun(); S.lastRun=i; if (on) d.run={i,at:Date.now()}; Day.save(); renderCodes(); }
@@ -2405,7 +2446,7 @@ function tickRun(){
   const d=Day.d, on=!!d.run, all=d.rows.reduce((t,r,i)=>t+rowSec(i),0); $("tab-minutes").classList.toggle("running",on);
   $("cf-time").textContent=clock(on?rowSec(d.run.i):all);
   cfActs();
-  $("timer-line").textContent=on?`Timing ${d.rows[d.run.i].c}${rowSec(d.run.i)>3*3600?". That's over 3 hours. Did you forget to stop it?":""}`:all?"timed so far":"Start the timer, or type your minutes.";
+  $("timer-line").textContent=on?`Timing ${d.rows[d.run.i].c}${rowSec(d.run.i)>3*3600?". That's over 3 hours. Did you forget to stop it?":""}`:all?"Timed so far":"Start the timer, or type your minutes.";
   if (!on) return; const m=$("mins-"+d.run.i), v=rowMin(d.run.i); if (m&&document.activeElement!==m&&String(v||"")!==m.value){ m.value=v||""; renderUnits(); }
 }
 function renderUnits(){
@@ -2459,9 +2500,9 @@ function renderFile(){
   const over=logOver();
   const group=(h,rows)=>[el("h3",{class:"menu-h"},h),menu(rows)], r=(id,i,t,s,b)=>({id:"f-"+id,ico:i,t,s,badge:b,go(){ go(id); }});
   $("file-menu").replaceChildren(
-    ...group("For my OT",[r("ask","list","Check-in list",[q?few(q,"question"):"",w?few(w,"win"):""].filter(Boolean).join(", ")),r("skills","hand","Skills I want help with",sk?`${sk} marked`:""),r("log","people","Supervision log",face?`Last in person ${showD(face.date)}`:"",over?badge("Ask your OT","soon"):null)]),
-    ...group("License and certification",[r("due","date","Renewal dates",other?`${other.x.name}: ${showD(other.x.due)}`:""),r("credits","award","My credits",cr.length?`${cr.length} logged`:""),r("courses","cap","Find courses","")]),
-    ...group("This app",[...(HOST.install&&!INSTALLED?[r("phone","phone","Put it on your phone","")]:[]),r("settings","sliders","Settings",""),r("backup","save","Backup",""),r("about","info","About and sources","")]));
+    ...group("For my OT",[r("ask","list","Check-in list",[q?few(q,"question"):"",w?few(w,"win"):""].filter(Boolean).join(", ")),r("skills","hand","Skills I want help with",sk?`${sk} marked`:""),r("log","people","Supervision log",face?`Last in person ${shortD(face.date)}`:"",over?badge("Visit due","soon"):null)]),
+    ...group("License and certification",[r("due","date","Renewal dates",other?`Next: ${showD(other.x.due)}`:""),r("credits","award","My credits",cr.length?`${cr.length} logged`:""),r("courses","cap","Find courses","")]),
+    menu([r("settings","sliders","Settings and backup","")]));
 }
 function renderAsk(){
   const qs=Store.of("q").sort((a,b)=>(!!a.done)-(!!b.done)), ws=Store.of("w");
@@ -2504,7 +2545,7 @@ function renderLog(){
   $("log-due").hidden=!over; $("log-due").textContent=over?`Your last in-person contact here is ${showD(over.face.date)}. ${over.lv[0]} supervision means ${over.lv[1]}, so ask your OT.`:"";
   $("log-list").replaceChildren(...all.map(x=>{ const gaps=logGaps(x);
     return fold("log--"+x.id,{t:showD(x.date),s:logLine(x),badge:gaps.length?badge("Not finished","soon"):null},logOT(x)?el("p",{class:"hint"},"OT: "+logOT(x)):null,x.text?el("p",{},x.text):null,gaps.length?el("p",{class:"gap"},"Missing: "+andList(gaps)):null,
-      el("div",{class:"row"},btn("Edit",()=>{ editLog(x); $("log-form").open=true; $("log-form").scrollIntoView({block:"center"}); $(gaps.length&&x.lvl&&!x.ot?"lg-ot":"lg-date").focus({preventScroll:true}); },{id:"ed-"+x.id,"aria-label":`Edit: ${showD(x.date)}`}),btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,"aria-label":`Delete: ${showD(x.date)}`}))); }));
+      el("div",{class:"row"},btn("Edit",()=>{ editLog(x); $("log-form").open=true; $("log-form").scrollIntoView({block:"center"}); $(gaps.length&&x.lvl&&!x.ot?"lg-ot":"lg-date").focus({preventScroll:true}); },{id:"ed-"+x.id,"aria-label":`Edit: ${showD(x.date)}`}),btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,class:"btn plain","aria-label":`Delete: ${showD(x.date)}`}))); }));
   $("copy-log").hidden=!all.length;
 }
 function wireLog(){
@@ -2526,7 +2567,7 @@ function njSteps(){
   const add=()=>{ S.edit="r-state"; go("due"); const i=$("cf-r-statec"); if (i){ i.scrollIntoView({block:"center"}); i.focus({preventScroll:true}); } }, courses=()=>btn("Find courses",()=>go("courses"));
   return [
     {id:"number",t:need?`You need ${tidyN(need)} credits`:"Find out how many credits you need",on:need>0,flip:add,h:need?`You have ${tidyN(m.got)} logged. To change the number, edit your license in Renewal dates.`:`The state hadn't set a number when this was last checked on ${showD(last)}. Look again every month or two.`,warn:!need&&stale?"It's been more than two months. Time to look again.":"",
-      row:()=>need?[linkBtn("State's page",NJ_PAGE)]:[linkBtn("State's page",NJ_PAGE),linkBtn("News on the law",NJ_NEWS),btn("No number yet",()=>{ njSet({checked:isoD(today0())}); toast("Noted. Look again in a month or two"); },{id:"nj-today"}),btn("Add the number",add,{id:"nj-add"})]},
+      row:()=>need?[linkBtn("State's page",NJ_PAGE)]:[linkBtn("State's page",NJ_PAGE),btn("Add the number",add,{id:"nj-add"}),el("span",{class:"br"}),btn("Still no number",()=>{ njSet({checked:isoD(today0())}); toast("Noted. Look again in a month or two"); },{id:"nj-today",class:"btn plain"})]},
     {id:"ethics",t:"Take an ethics course",h:"The law calls for rules on ethics, so expect to need this. NBCOT Navigator has a free one."+had("ethics"),row:()=>[courses()]},
     {id:"law",t:"Cover New Jersey law",h:(first?"The law calls for this too. What counts isn't set yet, so wait for the state before you pay for a course.":"Check the state's page for what counts.")+had("law")},
     {id:"proof",t:"Save every certificate",h:m.mine.length?`${few(m.mine.length,"course")} logged for New Jersey, ${tidyN(m.got)} ${m.got===1?"credit":"credits"}. `+(m.noProof?`${m.noProof} still ${m.noProof===1?"needs its certificate":"need certificates"} saved.`:"All certificates saved."):"Nothing logged for New Jersey yet. Log each course when you finish it.",row:()=>[btn("My credits",()=>go("credits"))]},
@@ -2536,7 +2577,8 @@ function njSteps(){
 }
 function renderNJ(){
   const steps=njSteps(), on=steps.filter(s=>s.on).length, first=njCred().due<"2028"; if (S.njOpen===null) S.njOpen=(steps.find(s=>!s.on)||{id:""}).id;
-  $("nj-lede").textContent=first?"A law signed in August 2026 asks for continuing education with any license renewal the state receives on or after September 1, 2027. One credit is one hour.":"New Jersey asks for continuing education with each license renewal. One credit is one hour.";
+  $("nj-lede").textContent="Finish these before you renew.";
+  $("nj-law").replaceChildren(fold("nj--law",{t:"About the law"},el("p",{},first?"A law signed in August 2026 asks for continuing education with any license renewal the state receives on or after September 1, 2027. One credit is one hour.":"New Jersey asks for continuing education with each license renewal. One credit is one hour."),el("div",{},linkBtn("News on the law",NJ_NEWS))));
   $("nj-meter").setAttribute("aria-label",`${on} of ${steps.length} done`); $("nj-meter").firstElementChild.style.width=100*on/steps.length+"%";
   $("nj-steps").replaceChildren(...steps.map(s=>{ const open=S.njOpen===s.id, i=el("input",{type:"checkbox",id:"nj-"+s.id,onchange(){ const v=i.checked; if (s.id==="number") i.checked=s.on; else if (v){ const next=steps.slice(steps.indexOf(s)+1).find(x=>!x.on); S.njOpen=next?next.id:""; } s.flip(v); }}); i.checked=s.on;
     return el("div",{class:"nj"+(s.on?" on":"")},el("div",{class:"nj-top"},el("label",{for:"nj-"+s.id},i,el("span",{},s.t)),el("button",{type:"button",class:"nj-more",id:"njm-"+s.id,"aria-expanded":String(open),"aria-label":"More on: "+s.t,onclick(){ S.njOpen=open?"":s.id; renderNJ(); $("njm-"+s.id).focus({preventScroll:true}); }},chev())),
@@ -2571,12 +2613,12 @@ function credFold(c,credits){
     k.push(el("div",{class:"row"},
       btn("Add to calendar",()=>saveFile("renewal-reminder.ics",icsFor(c),"text/calendar"),{class:"btn"}),
       btn("I renewed it",()=>{ const old=kept||{id:c.id,k:"r",name:c.name,due:c.due,years:c.years,need:c.need,made:Date.now()}, due=isoD(addYears(m.due,Number(c.years)||1)); if (nj) S.njOpen=null; Store.put({...old,due}); toast(`Next date set to ${showD(due)}`,()=>kept?Store.put(kept):Store.del(c.id)); moment("Renewed",`Next date: ${showD(due)}`); }),
-      btn("Edit",()=>{ S.edit=c.id; renderDue(); }),
-      kept?btn(nj?"Reset":"Remove",()=>{ Store.del(c.id); toast(nj?"Back to the state's date":"Removed",()=>Store.put(kept)); }):null));
+      el("span",{class:"br"}),btn("Edit",()=>{ S.edit=c.id; renderDue(); },{class:"btn plain"}),
+      kept?btn(nj?"Reset":"Remove",()=>{ Store.del(c.id); toast(nj?"Back to the state's date":"Removed",()=>Store.put(kept)); },{class:"btn plain"}):null));
     if (nj) k.push(el("p",{class:"hint"},c.due<"2028"?"The fee is $100, and the state sends a notice at least 60 days before. You'll need continuing education if the state receives your renewal on or after September 1, 2027. The New Jersey checklist has the steps.":"New Jersey asks for continuing education with each renewal. The New Jersey checklist has the steps."));
     if (c.hint) k.push(plus("due--about-"+c.id,"About this one",false,el("p",{class:"hint"},c.hint)));
   }
-  return fold("due--"+c.id,{t:c.name,s:m?`Renew by ${showD(c.due)}`:"No date yet",badge:m?badge(late?`${span(-m.days)} late`:m.days===0?"Due today":`${span(m.days)} left`,late?"bad":soon||m.days===0?"soon":"ok"):null,open:late},...k);
+  return fold("due--"+c.id,{t:c.name,s:m?showD(c.due)+(late||soon?"":`, ${span(m.days)} left`):"No date yet",badge:m&&(late||soon)?badge(late?`${span(-m.days)} late`:m.days===0?"Due today":`${span(m.days)} left`,late?"bad":"soon"):null,open:late},...k);
 }
 function renderDue(keep){
   if (keep) return; const credits=Store.of("c");
@@ -2589,11 +2631,11 @@ function renderCredits(){
   $("cr-nj-box").hidden=!f.for.includes("r-state");
   $("credit-about").replaceChildren(...ABOUT.map(([id,t])=>el("button",{type:"button",class:"chip",id:"cab-"+id,"aria-pressed":String(f.about.includes(id)),onclick(e){ tog("about",id); e.currentTarget.setAttribute("aria-pressed",String(f.about.includes(id))); }},t)));
   const nm=id=>(list.find(c=>c.id===id)||{}).name;
-  $("credit-sum").textContent=credits.length?few(credits.length,"entry logged","entries logged"):"No credits logged yet."; $("copy-renew").hidden=!renewText();
+  $("credit-sum").textContent=credits.length?few(credits.length,"entry logged","entries logged"):"No credits logged yet."; $("copy-renew").hidden=!credits.length;
   $("credit-list").replaceChildren(...credits.map(x=>{ const c=el("input",{type:"checkbox",id:"pf-"+x.id,onchange(){ Store.put({...x,proof:c.checked}); }}), to=(x.for||[]).map(nm).filter(Boolean); c.checked=!!x.proof;
     return fold("credits--"+x.id,{t:x.text,s:`${showD(x.date)}, ${tidyN(Number(x.units)||0)} ${Number(x.units)===1?"credit":"credits"}`,badge:x.proof?null:badge("No proof","soon")},
       el("p",{class:"hint num"},[Number(x.nj)>0&&(x.for||[]).includes("r-state")?`${tidyN(Number(x.nj))} for New Jersey.`:"",(x.about||[]).length?`On ${andList(ABOUT.filter(a=>x.about.includes(a[0])).map(a=>a[2]))}.`:"",to.length?`Counts for ${andList(to)}.`:"Not counted anywhere yet."].filter(Boolean).join(" ")),
-      el("label",{class:"tickline",for:"pf-"+x.id},c,el("span",{},"Proof saved")),el("div",{},btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,"aria-label":"Delete: "+x.text}))); }));
+      el("label",{class:"tickline",for:"pf-"+x.id},c,el("span",{},"Proof saved")),el("div",{},btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,class:"btn plain","aria-label":"Delete: "+x.text}))); }));
 }
 function renderBackup(){ const st=STATUS[Store.mode]; document.querySelectorAll(".save-status").forEach(e=>{ if (e.textContent!==st) e.textContent=st; }); }
 function wireRenew(){
@@ -2635,7 +2677,7 @@ function phoneSteps(){
 }
 function phoneCard(){
   if (!HOST.install||INSTALLED||S.phoneNo||!(IOS||DROID)) return null;
-  return el("div",{class:"heads two"},el("button",{type:"button",id:"w-phone",onclick(){ go("phone"); }},ico("phone"),el("span",{},"Put it on your home screen"),chev()),el("button",{type:"button",class:"x","aria-label":"Hide this",onclick(){ S.phoneNo=true; savePrefs(); renderWrite(); toast("It's in My file if you want it later"); }},"×"));
+  return el("div",{class:"heads two"},el("button",{type:"button",id:"w-phone",onclick(){ go("phone"); }},ico("phone"),el("span",{},"Put it on your home screen"),chev()),el("button",{type:"button",class:"x","aria-label":"Hide this",onclick(){ S.phoneNo=true; savePrefs(); renderWrite(); toast("It's in My file, under Settings"); }},"×"));
 }
 
 /* ---------- settings ---------- */
@@ -2646,6 +2688,7 @@ function paint(){
 function renderSettings(){
   const n=$("set-name"), names={Auto:"",Light:"light",Dark:"dark"}; if (document.activeElement!==n) n.value=S.name; $("set-look").hidden=!HOST.look;
   $("set-theme").replaceChildren(...segs("Colors",Object.keys(names),()=>Object.keys(names).find(k=>names[k]===S.theme),v=>{ S.theme=names[v]; paint(); savePrefs(); }).children);
+  $("set-menu").replaceChildren(menu([...(HOST.install&&!INSTALLED?[["phone","phone","Put it on your phone"]]:[]),["backup","save","Backup"],["about","info","About and sources"]].map(([id,i,t])=>({id:"f-"+id,ico:i,t,go(){ go(id); }}))));
   $("set-big").replaceChildren(...segs("Text size",["Regular","Large"],()=>S.big?"Large":"Regular",v=>{ S.big=v==="Large"; paint(); savePrefs(); }).children);
 }
 
@@ -2666,8 +2709,8 @@ function hello(){
 }
 
 /* ---------- screens ---------- */
-const UP = {write:"",note:"write",goal:"write",ideas:"",hands:"ideas",lookup:"",minutes:"",file:"",ask:"file",skills:"file",log:"file",due:"file",nj:"file",courses:"file",credits:"file",phone:"file",settings:"file",backup:"file",about:"file"};
-const NAME = {write:"Write",note:"Visit note",ideas:"Ideas",hands:"Handouts",lookup:"Look up",minutes:"Today",file:"My file",nj:"Checklist",courses:"Find courses"};
+const UP = {write:"",note:"write",goal:"write",ideas:"",hands:"ideas",lookup:"",minutes:"",file:"",ask:"file",skills:"file",log:"file",due:"file",nj:"file",courses:"file",credits:"file",phone:"settings",settings:"file",backup:"settings",about:"settings"};
+const NAME = {write:"Write",note:"Visit note",ideas:"Ideas",hands:"Handouts",lookup:"Look up",minutes:"Today",file:"My file",nj:"Checklist",courses:"Find courses",settings:"Settings"};
 const TABS = [["write","Write","pen"],["ideas","Ideas","bulb"],["lookup","Look up","find"],["minutes","Today","clock"],["file","My file","folder"]];
 /* Screens that can be opened from more than one place go back to the one you came from */
 const VIA = {phone:["write"],courses:["nj"],credits:["nj","courses"],due:["nj"],about:["lookup"],goal:["note"],idea:["lookup"],hand:["lookup"]};
@@ -2680,7 +2723,7 @@ function find(r){
   if (m&&m[1]==="idea"){ const pop=a==="saved"?S.pop:["adult","kids"].find(p=>GOALS[p].some(g=>g[0]===a)); if (pop) return {r,scr:"idea",tab:"ideas",up:"ideas",pop,set(){ if (S.goal!==a) S.pick=""; S.goal=a; }}; }
   if (m&&m[1]==="hand"){ const h=HANDS.find(x=>x.id===a); if (h) return {r,scr:"hand",tab:"ideas",up:"hands",pop:h.pop,set(){ S.hand=a; }}; }
   if (m&&m[1]==="look"&&LOOK.some(g=>g.id===a)) return {r,scr:"topic",tab:"lookup",up:"lookup",set(){ S.topic=a; savePrefs(); }};
-  if (!(r in UP)) r="write"; return {r,scr:r,tab:UP[r]||r,up:UP[r],set(){}};
+  if (!(r in UP)) r="write"; return {r,scr:r,tab:UP[UP[r]]||UP[r]||r,up:UP[r],set(){}};
 }
 function show(raw,dir){
   const p=find(raw), was=here; let how="land";
@@ -2690,7 +2733,7 @@ function show(raw,dir){
   const from=trail[trail.length-2]; if (VIA[p.scr]&&VIA[p.scr].includes(from)) p.up=from;
   if (how!=="pop") for (const k of [...OPEN.keys()]) if (k.startsWith(p.scr+"--")&&!(p.scr==="due"&&S.edit)) OPEN.delete(k);
   if (was&&was.scr==="due"&&p.scr!=="due") S.edit=""; if (p.scr==="nj"&&how!=="pop") S.njOpen=null;
-  here=p; S.route=p.r; if (p.pop&&p.pop!==S.pop){ S.pop=p.pop; pressPop(); } p.set(); if (p.scr==="idea"&&how==="push") S.pick="";
+  here=p; S.route=p.r; if (p.pop&&p.pop!==S.pop){ S.pop=p.pop; pressPop(); } p.set(); if (p.scr==="idea"&&how==="push") S.pick=""; if (p.scr==="topic"&&how==="push") S.need="";
   RENDER[p.scr]();
   document.querySelectorAll(".screen").forEach(s=>{ const on=s.id==="s-"+p.scr; s.hidden=!on; s.classList.remove("push","pop","land"); if (on&&(was||!calm())){ void s.offsetWidth; s.classList.add(how); } });
   TABS.forEach(([t],i)=>{ if (t===p.tab){ $("tab-"+t).setAttribute("aria-current","page"); document.querySelector(".tabs").style.setProperty("--i",i); } else $("tab-"+t).removeAttribute("aria-current"); });
@@ -2715,7 +2758,7 @@ function start(saved){
   document.querySelectorAll(".fold>summary").forEach(s=>s.append(chev())); if (wide()) $("note-ex").firstElementChild.open=$("goal-ex").firstElementChild.open=true;
   $("ex-soap").replaceChildren(...soapRows(buildNote(EXAMPLE,"adult"))); $("ex-goal").textContent=buildGoal(G_EXAMPLE,"adult","Pt");
   $("src-list").replaceChildren(...SOURCES.map(([t,u])=>el("li",{},el("a",{href:u,target:"_blank",rel:"noopener"},t))));
-  $("hd-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}); $("hd-gear").append(ico("sliders")); $("hd-gear").addEventListener("click",()=>go("settings"));
+  $("hd-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
   $("set-name").addEventListener("input",()=>{ S.name=$("set-name").value.trim(); savePrefs(); });
   Day.load(); pressPop(); $("back").addEventListener("click",back);
   $("pop-adult").addEventListener("click",()=>{ setPop("adult"); savePrefs(); }); $("pop-kids").addEventListener("click",()=>{ setPop("kids"); savePrefs(); });
