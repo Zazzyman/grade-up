@@ -1679,8 +1679,17 @@ const STATUS={device:"Saved in this browser only. Save a backup now and then.",n
 /* ---------- saved items: kept in this browser, never sent anywhere ---------- */
 const Store = {
   items:new Map(), mode:"device", KEY:"gradeup:items",
-  init(){ try { for (const x of JSON.parse(localStorage.getItem(this.KEY)||"[]")) if (x&&x.id) this.items.set(x.id,x); } catch(e){ this.mode="none"; } renderSaved(); },
-  save(){ try { localStorage.setItem(this.KEY,JSON.stringify([...this.items.values()])); this.mode="device"; } catch(e){ this.mode="none"; } renderSaved(); },
+  seen:null, // the saved text this copy last read or wrote
+  init(){ try { this.seen=localStorage.getItem(this.KEY); for (const x of JSON.parse(this.seen||"[]")) if (x&&x.id) this.items.set(x.id,x); } catch(e){ this.mode="none"; } renderSaved(); },
+  /* If the app is open in another tab or from the home screen too, take in what was added, changed or deleted there */
+  takeIn(){
+    let now=null; try { now=localStorage.getItem(this.KEY); } catch(e){} if (now===null||now===this.seen) return false;
+    const list=t=>{ try { return new Map(JSON.parse(t||"[]").filter(x=>x&&x.id).map(x=>[x.id,x])); } catch(e){ return null; } }, was=list(this.seen)||new Map(), its=list(now); this.seen=now; if (!its) return false;
+    for (const [id,x] of [...this.items]) if (was.has(id)&&!its.has(id)&&(was.get(id).at||0)===(x.at||0)) this.items.delete(id);
+    for (const [id,x] of its){ const m=this.items.get(id); if (m?(x.at||0)>(m.at||0):!was.has(id)) this.items.set(id,x); }
+    return true;
+  },
+  save(){ this.takeIn(); try { const t=JSON.stringify([...this.items.values()]); localStorage.setItem(this.KEY,t); this.seen=t; this.mode="device"; } catch(e){ this.mode="none"; } renderSaved(); },
   put(x){ this.items.set(x.id,{...x,at:Date.now()}); this.save(); },
   del(id){ this.items.delete(id); this.save(); },
   of(k){ return [...this.items.values()].filter(x=>x.k===k).sort((a,b)=>(b.made||0)-(a.made||0)); }
@@ -1960,7 +1969,15 @@ let S = {route:"",pop:"adult",started:false,n:blank(),gStarted:false,g:gBlank(),
   m:{hours:"8",target:"85",pts:"9"},look:"",topic:"move",need:"",ready:[],sc:{},sw:{at:0,ms:0,w:""},name:"",theme:"",big:false,phoneNo:false,lastRun:0,
   joint:"shf",rom:{side:"R",how:"AROM",finger:"index",start:"",end:"",last:""},edit:"",credit:{for:["r-nbcot","r-state"],date:""},njOpen:null,dq:"",dw:""};
 try { const p = JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (p.pop==="kids") S.pop="kids"; if (p.hours) S.m.hours=p.hours; if (p.target) S.m.target=p.target; if (p.pts) S.m.pts=p.pts; if (p.who) S.n.who=p.who; if (p.rule==="alone") S.rule="alone"; if (LOOK.some(g=>g.id===p.topic)) S.topic=p.topic; S.name=p.name||""; S.theme=p.theme||""; S.big=!!p.big; S.phoneNo=!!p.phoneNo; } catch(e){}
-function savePrefs(){ try { localStorage.setItem("gradeup:prefs",JSON.stringify({pop:S.pop,hours:S.m.hours,target:S.m.target,pts:S.m.pts,topic:S.topic,who:S.n.who,rule:S.rule,name:S.name,theme:S.theme,big:S.big,phoneNo:S.phoneNo})); } catch(e){} }
+const prefs = () => ({pop:S.pop,hours:S.m.hours,target:S.m.target,pts:S.m.pts,topic:S.topic,who:S.n.who,rule:S.rule,name:S.name,theme:S.theme,big:S.big,phoneNo:S.phoneNo});
+let prefWas = prefs();
+/* A setting changed in another open copy of the app is taken over, unless it was changed here too */
+function takePrefs(){
+  let t=null; try { t=JSON.parse(localStorage.getItem("gradeup:prefs")||"null"); } catch(e){} if (!t) return false; const m=prefs(); let hit=false;
+  for (const k of ["name","theme","big","phoneNo","hours","target","pts"]) if (k in t&&t[k]!==prefWas[k]&&m[k]===prefWas[k]){ (k in S.m?S.m:S)[k]=t[k]; hit=true; }
+  prefWas={...prefWas,...t}; return hit;
+}
+function savePrefs(){ takePrefs(); const p=prefs(); try { localStorage.setItem("gradeup:prefs",JSON.stringify(p)); prefWas=p; } catch(e){} }
 
 /* ---------- small parts ---------- */
 const ICO = {
@@ -2503,7 +2520,8 @@ function wireDay(){
   $("form-visit").addEventListener("submit",e=>{ e.preventDefault(); const m=Math.floor(Number($("visit-min").value)||0); if (m<1||m>480) return toast("Type the minutes you treated"); addVisit(m,null); $("visit-min").value=""; });
   for (const r of ["pool","alone"]) $("rule-"+r).addEventListener("click",()=>{ S.rule=r; renderUnits(); savePrefs(); });
   for (const [id,k] of [["m-hours","hours"],["m-target","target"],["m-pts","pts"]]){ $(id).value=S.m[k]; $(id).addEventListener("input",()=>{ S.m[k]=$(id).value; renderDay(); savePrefs(); }); }
-  const wake=()=>{ Day.load(); renderCodes(); renderDay(); if (here&&here.scr==="write") renderWrite(); newDay(); };
+  const wake=()=>{ Day.load(); renderCodes(); if (takePrefs()){ paint(); for (const [id,k] of [["m-hours","hours"],["m-target","target"],["m-pts","pts"]]) $(id).value=S.m[k]; } renderDay(); if (Store.takeIn&&Store.takeIn()) renderSaved(); if (here&&here.scr==="write") renderWrite(); newDay(); };
+  addEventListener("storage",e=>{ if (!document.hidden&&String(e.key).startsWith("gradeup:")) wake(); });
   setInterval(()=>{ if (D().run) tickRun(); if (dayShown&&dayShown!==isoD(today0())&&!document.hidden) wake(); },1000);
   document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible") wake(); }); showDay();
 }
