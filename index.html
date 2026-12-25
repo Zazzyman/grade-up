@@ -647,7 +647,7 @@ input[type=checkbox]:checked::before{transform:none}
   <div class="mo-buckle" id="hello-b"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 48V14M14.500 28.500 30 13l15.500 15.500"/></svg></div>
   <h2 id="hello-t" tabindex="-1"></h2><p id="hello-s"></p><div id="hello-body"></div></div></div>
 <script>
-/* Her colors and text size go on before anything is drawn. */
+/* The chosen colors and text size go on before anything is drawn. */
 function barColor(t){ document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.content=(t||(m.media.indexOf("dark")>0?"dark":"light"))==="dark"?"#1B1322":"#ECE6F0"; }); }
 try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.theme){ document.documentElement.setAttribute("data-theme",gp.theme); barColor(gp.theme); } if (gp.big) document.documentElement.classList.add("big"); } catch(e){}
 /* The opening plays on the first open of the day. Any tap skips it, and it never plays for people who ask for less motion.
@@ -1030,7 +1030,7 @@ const LIMITS = {
 };
 const CUES = ["verbal","visual","tactile","written"];
 const CUEAMT = [O("few","A few steps","for a few steps"),O("q","About a quarter","for about a quarter of steps"),O("h","About half","for about half of steps"),O("m","Most steps","for most steps")];
-/* "by raising the seat" only reads right with an -ing word, so anything else she types goes in after it as written */
+/* "by raising the seat" only reads right with an -ing word, so anything else typed goes in after it as written */
 const byWay = d => /^by /i.test(d)||/^(with|using|to|from) /i.test(d)?" "+d:/^[a-z]+ing\b/i.test(d)?" by "+d:` (${d})`;
 const ACTIONS = [
   {id:"grade",l:"Graded the task",ph:"raising the seat, cutting 6 steps to 3",f:d=>`graded the task${byWay(d)}`,e:()=>"graded the task"},
@@ -2230,7 +2230,7 @@ function setPeek(){
   $("peek-ring").replaceChildren(); if (k==="msg") $("peek-text").textContent="Ready to read"; else { const ck=k==="goal"?goalChecks(S.g):noteChecks(S.n), n=ck.filter(c=>c[0]).length; ring($("peek-ring"),n/5,n); $("peek-text").textContent=n===5?"All 5 parts are in":n?`${n} of 5 parts are in`:`Your ${k} is started`; if (!n) $("peek-ring").replaceChildren(); }
   $("peek-go").textContent={note:"See note",goal:"See goal",msg:"See message"}[k];
 }
-/* The first screen says hello, then shows one line only if something needs her */
+/* The first screen says hello, then shows one line only if something needs doing */
 function greet(){ const h=new Date().getHours(); return `Good ${h>=4&&h<12?"morning":h>=12&&h<17?"afternoon":"evening"}${S.name?", "+S.name:""}`; }
 function headsUp(){
   const D=Day.d, owe=D.visits.filter(v=>!v.note).length+D.late.length, next=creds().filter(c=>c.set).map(c=>({c,m:credMath(c,[])})).filter(x=>x.m).sort((a,b)=>a.m.days-b.m.days)[0], days=next?next.m.days:999;
@@ -2343,7 +2343,7 @@ function numFolds(){
   ];
 }
 
-/* A stopwatch for the things she times: standing, sitting without support, how long a task takes */
+/* A stopwatch for things that get timed: standing, sitting without support, how long a task takes */
 let swT;
 function timeFold(open){
   const w=S.sw, face=el("p",{class:"sw num",role:"timer"}), run=btn("",()=>{ buzz(); if (w.at){ w.ms+=Date.now()-w.at; w.at=0; } else w.at=Date.now(); upd(); },{id:"sw-run"}), zero=btn("Reset",()=>{ w.at=w.ms=0; upd(); run.focus(); });
@@ -2618,8 +2618,8 @@ function credFold(c,credits){
         el("p",{class:"hint"},`Counts credits dated after ${showD(isoD(m.from))}.`)); }
     if (m.noProof) k.push(el("div",{class:"nudge"},`${m.noProof} ${m.noProof===1?"credit has":"credits have"} no proof saved yet.`));
     k.push(el("div",{class:"row"},
-      btn("Add to calendar",()=>saveFile("renewal-reminder.ics",icsFor(c),"text/calendar"),{class:"btn"}),
-      btn("I renewed it",()=>{ const old=kept||{id:c.id,k:"r",name:c.name,due:c.due,years:c.years,need:c.need,made:Date.now()}, due=isoD(addYears(m.due,Number(c.years)||1)); if (nj) S.njOpen=null; Store.put({...old,due}); toast(`Next date set to ${showD(due)}`,()=>kept?Store.put(kept):Store.del(c.id)); moment("Renewed",`Next date: ${showD(due)}`); }),
+      late?null:btn("Add to calendar",()=>saveFile("renewal-reminder.ics",icsFor(c),"text/calendar"),{class:"btn"}),
+      btn("I renewed it",()=>{ const old=kept||{id:c.id,k:"r",name:c.name,due:c.due,years:c.years,need:c.need,made:Date.now()}, due=isoD(addYears(m.due,Number(c.years)||1)); if (nj) S.njOpen=null; Store.put({...old,due}); toast(`Next date set to ${showD(due)}`,()=>kept?Store.put(kept):Store.del(c.id)); moment("Renewed",`Next date: ${showD(due)}`); },late?{class:"btn"}:{}),
       el("span",{class:"br"}),btn("Edit",()=>{ S.edit=c.id; renderDue(); },{class:"btn plain"}),
       kept?btn(nj?"Reset":"Remove",()=>{ Store.del(c.id); toast(nj?"Back to the state's date":"Removed",()=>Store.put(kept)); },{class:"btn plain"}):null));
     if (nj) k.push(el("p",{class:"hint"},c.due<"2028"?"The fee is $100, and the state sends a notice at least 60 days before. You'll need continuing education if the state receives your renewal on or after September 1, 2027. The New Jersey checklist has the steps.":"New Jersey asks for continuing education with each renewal. The New Jersey checklist has the steps."));
@@ -2670,7 +2670,7 @@ function wireRenew(){
       ok.forEach(x=>Store.put(x)); toast(`Loaded ${few(ok.length,"item")}`); } catch(_){ toast("That file couldn't be read"); } });
 }
 
-/* ---------- on her phone ---------- */
+/* ---------- on the phone ---------- */
 const UA=navigator.userAgent, IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1), DROID=/Android/.test(UA);
 const INSTALLED=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 let ASK=null;
