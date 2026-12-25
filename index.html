@@ -2486,6 +2486,15 @@ function renderDay(){
     d.pts?el("p",{},`Across ${d.pts} people, that's about ${d.each} minutes each for everything but treatment. `,d.each<10?"There's no room to save notes for the end of the day, so start each one before you leave the patient.":"Write each note before you move on and you keep that time."):"",
     el("p",{class:"hint"},"Record only the minutes you really treated. If a target only works when you chart off the clock, show your manager these numbers."));
 }
+/* The app can sit open overnight: the date at the top, the days left and the empty forms move on to the new day */
+let dayShown="";
+function showDay(){ dayShown=isoD(today0()); $("hd-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}); }
+function newDay(){
+  const was=dayShown; if (was===isoD(today0())) return; showDay();
+  if (!S.credId&&!$("cr-title").value&&$("cr-date").value===was) $("cr-date").value=dayShown;
+  if (!S.logId&&!$("lg-text").value&&!$("lg-min").value&&$("lg-date").value===was) $("lg-date").value=dayShown;
+  if (here&&["file","log","nj","credits","courses","due"].includes(here.scr)&&!S.edit) RENDER[here.scr]();
+}
 function wireDay(){
   const D=()=>Day.d;
   $("add-code").addEventListener("click",()=>{ D().rows.push({c:(CODES.find(c=>!D().rows.some(r=>r.c===c[0]))||CODES[0])[0],s:0}); Day.save(); renderCodes(); $("run-"+(D().rows.length-1)).focus(); });
@@ -2494,8 +2503,9 @@ function wireDay(){
   $("form-visit").addEventListener("submit",e=>{ e.preventDefault(); const m=Math.floor(Number($("visit-min").value)||0); if (m<1||m>480) return toast("Type the minutes you treated"); addVisit(m,null); $("visit-min").value=""; });
   for (const r of ["pool","alone"]) $("rule-"+r).addEventListener("click",()=>{ S.rule=r; renderUnits(); savePrefs(); });
   for (const [id,k] of [["m-hours","hours"],["m-target","target"],["m-pts","pts"]]){ $(id).value=S.m[k]; $(id).addEventListener("input",()=>{ S.m[k]=$(id).value; renderDay(); savePrefs(); }); }
-  setInterval(()=>{ if (D().run) tickRun(); },1000);
-  document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible"){ Day.load(); renderCodes(); renderDay(); if (here&&here.scr==="write") renderWrite(); } });
+  const wake=()=>{ Day.load(); renderCodes(); renderDay(); if (here&&here.scr==="write") renderWrite(); newDay(); };
+  setInterval(()=>{ if (D().run) tickRun(); if (dayShown&&dayShown!==isoD(today0())&&!document.hidden) wake(); },1000);
+  document.addEventListener("visibilitychange",()=>{ if (document.visibilityState==="visible") wake(); }); showDay();
 }
 
 /* ---------- my file ---------- */
@@ -2773,7 +2783,6 @@ function start(saved){
   document.querySelectorAll(".fold>summary").forEach(s=>s.append(chev())); if (wide()) $("note-ex").firstElementChild.open=$("goal-ex").firstElementChild.open=true;
   $("ex-soap").replaceChildren(...soapRows(buildNote(EXAMPLE,"adult"))); $("ex-goal").textContent=buildGoal(G_EXAMPLE,"adult","Pt");
   $("src-list").replaceChildren(...SOURCES.map(([t,u])=>el("li",{},el("a",{href:u,target:"_blank",rel:"noopener"},t))));
-  $("hd-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
   $("set-name").addEventListener("input",()=>{ S.name=$("set-name").value.trim(); savePrefs(); });
   Day.load(); pressPop(); $("back").addEventListener("click",back);
   $("pop-adult").addEventListener("click",()=>{ setPop("adult"); savePrefs(); }); $("pop-kids").addEventListener("click",()=>{ setPop("kids"); savePrefs(); });
