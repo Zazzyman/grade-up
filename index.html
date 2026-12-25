@@ -122,6 +122,8 @@ main.wrap{padding-top:14px;padding-bottom:70px}
 button.hero:active{transform:scale(.985)}
 .hero b{display:block;font:900 27px/1.1 var(--display);letter-spacing:-.02em}
 .hero span.h-s{display:block;max-width:250px;margin-top:6px;color:rgba(255,255,255,.86);font-size:16.5px;line-height:1.4}
+html.big .hero:not(:has(.ring)) span.h-s{max-width:205px}
+.heads span{text-wrap:balance}
 .hero .cta{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#5B1534;border-radius:13px;padding:0 18px;min-height:46px;font:800 17px/1 var(--display)}
 .btn.ghost{background:rgba(255,255,255,.15);color:#fff}
 .cf-acts{grid-column:1/-1}
@@ -269,7 +271,7 @@ input[type=checkbox]:checked::before{transform:none}
 .mark svg{position:absolute;inset:0;width:26px;height:26px;fill:none;stroke:var(--surface);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18;stroke-dashoffset:18}
 .mark.ok{background:var(--good);box-shadow:none}
 .mark.ok svg{stroke-dashoffset:0;transition:stroke-dashoffset .3s .1s ease-out}
-.step-h{scroll-margin-top:58px}
+.step-h,#log-form,#credit-form{scroll-margin-top:58px}
 .step .ans{width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .step-b{padding:2px 16px 20px;display:grid;gap:16px;animation:drop .3s var(--ease)}
 .step.on .step-h b{color:var(--accent)}
@@ -627,7 +629,7 @@ input[type=checkbox]:checked::before{transform:none}
   .hand-grid{grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start}
   .hand-side{order:2;position:sticky;top:100px}
   .joint{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:30px;align-items:start}
-  .step-h,.sheet{scroll-margin-top:100px}
+  .step-h,.sheet,#log-form,#credit-form{scroll-margin-top:100px}
   .peek{display:none}
   .toast{bottom:32px}
 }
@@ -922,7 +924,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
 
   <section class="screen" id="s-credits" hidden>
     <h2 tabindex="-1">My credits</h2>
-    <div class="folds"><details class="fold" id="credit-form"><summary><span class="f-t"><b>Log a credit</b></span></summary><div class="fold-in">
+    <div class="folds"><details class="fold" id="credit-form"><summary><span class="f-t"><b id="cr-head">Log a credit</b></span></summary><div class="fold-in">
       <form id="form-c" class="form" autocomplete="off">
         <div><label class="lab" for="cr-title">What was it?</label><input class="text" id="cr-title" maxlength="140" placeholder="Course, webinar or workshop"></div>
         <div class="fields"><div><label class="lab" for="cr-date">Date finished</label><input class="text" id="cr-date" type="date"></div><div><label class="lab" for="cr-units">Credits</label><input class="text num" id="cr-units" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="1.5"></div></div>
@@ -932,7 +934,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
           <div id="cr-nj-box"><label class="lab" for="cr-nj">New Jersey hours, if different</label><input class="text num short" id="cr-nj" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="Same"></div></div></details>
         <label class="tickline" for="cr-proof"><input type="checkbox" id="cr-proof"><span>I saved the certificate</span></label>
         <div class="nudge stop" id="err-c" role="alert" hidden></div>
-        <div><button type="submit" class="btn">Log it</button></div>
+        <div class="row"><button type="submit" class="btn" id="cr-save">Log it</button><button type="button" class="btn quiet" id="cr-cancel" hidden>Cancel</button></div>
       </form></div></details>
       <details class="fold"><summary><span class="f-t"><b>How credits are counted</b></span></summary><div class="fold-in"><ul class="bul">
         <li>NBCOT counts 1 contact hour as 1 unit, or 1.25 if the course has a scored part at the end</li><li>0.1 CEU is 1 contact hour</li><li>New Jersey counts hours only</li><li>New-hire orientation and yearly mandatory training don't count</li><li>Keep your proof for a full year after you renew, in case you're audited</li></ul></div></details></div>
@@ -1028,13 +1030,15 @@ const LIMITS = {
 };
 const CUES = ["verbal","visual","tactile","written"];
 const CUEAMT = [O("few","A few steps","for a few steps"),O("q","About a quarter","for about a quarter of steps"),O("h","About half","for about half of steps"),O("m","Most steps","for most steps")];
+/* "by raising the seat" only reads right with an -ing word, so anything else she types goes in after it as written */
+const byWay = d => /^by /i.test(d)||/^(with|using|to|from) /i.test(d)?" "+d:/^[a-z]+ing\b/i.test(d)?" by "+d:` (${d})`;
 const ACTIONS = [
-  {id:"grade",l:"Graded the task",ph:"raising the seat, cutting 6 steps to 3",f:d=>`graded the task by ${d}`,e:()=>"graded the task"},
+  {id:"grade",l:"Graded the task",ph:"raising the seat, cutting 6 steps to 3",f:d=>`graded the task${byWay(d)}`,e:()=>"graded the task"},
   {id:"teach",l:"Taught a technique",ph:"dressing the weaker arm first",f:(d,w)=>`instructed ${w} in ${d}`,e:w=>`instructed ${w} in technique`,ed:1},
   {id:"equip",l:"Trained with equipment",ph:"a reacher and sock aid",f:(d,w)=>`trained ${w} in use of ${d}`,e:w=>`trained ${w} in use of adaptive equipment`,ed:1},
   {id:"facil",l:"Facilitated movement",ph:"weight shift to the left",f:d=>`facilitated ${d}`,e:()=>"facilitated movement"},
   {id:"stab",l:"Stabilized or positioned",ph:"the wrist in neutral",f:d=>`stabilized ${d}`,e:()=>"provided positioning support"},
-  {id:"mod",l:"Changed the setup",ph:"moving clothes within reach on the left",f:d=>`modified the environment by ${d}`,e:()=>"modified the environment"},
+  {id:"mod",l:"Changed the setup",ph:"moving clothes within reach on the left",f:d=>`modified the environment${byWay(d)}`,e:()=>"modified the environment"},
   {id:"anal",l:"Spotted what broke down",ph:"lost balance when reaching below the knee",f:(d,w)=>`analyzed performance and identified that ${w} ${d}`,e:()=>"analyzed task performance"},
   {id:"educ",l:"Educated",ph:"posterior hip precautions",f:(d,w)=>`educated ${w} on ${d}`,e:w=>`educated ${w}`,ed:1},
   {id:"care",l:"Trained a caregiver",ph:"safe guarding during a tub transfer",f:d=>`trained caregiver in ${d}`,e:()=>"trained caregiver"},
@@ -1945,7 +1949,7 @@ const PHRASES = ["Left in chair with call light in reach and brakes on","Caregiv
 
 /* ---------- shell ---------- */
 let toastT;
-function toast(msg,undo){ clearTimeout(toastT); $("toast-t").textContent=msg; $("toast-b").hidden=!undo; $("toast-b").onclick=()=>{ $("toast").hidden=true; undo&&undo(); }; $("toast").hidden=false; toastT=setTimeout(()=>{ $("toast").hidden=true; },undo?7000:2600); }
+function toast(msg,undo,label){ clearTimeout(toastT); $("toast-t").textContent=msg; $("toast-b").textContent=label||"Undo"; $("toast-b").hidden=!undo; $("toast-b").onclick=()=>{ $("toast").hidden=true; undo&&undo(); }; $("toast").hidden=false; toastT=setTimeout(()=>{ $("toast").hidden=true; },undo?7000:2600); }
 async function copy(text,ok){ if (!text) return toast("Nothing to copy yet"); try { await navigator.clipboard.writeText(text); toast(ok); } catch(e){ toast("Copying is blocked here. Select the text and copy it by hand."); } }
 const blocked=l=>l.some(x=>x[0]==="stop")&&(toast("Take out the name, room number or date first"),true);
 
@@ -2051,6 +2055,8 @@ const plus = (id,t,open,...kids) => el("details",{class:"plus",id,open:OPEN.has(
 const menu = rows => el("ul",{class:"menu"},...rows.map(r=>el("li",{},el("button",{type:"button",id:r.id,onclick:r.go},r.ico?ico(r.ico):null,el("span",{class:"f-t"},el("b",{},r.t),r.s?el("small",{class:"num"},r.s):null),r.badge||null,chev()))));
 const tile = (id,t,i,go,x) => el("button",{type:"button",class:"tile"+(x&&x.cls?" "+x.cls:""),id,onclick:go},ico(i),el("span",{},t),x&&x.badge||null);
 const nudges = (box,list) => { const k=list.map(x=>x.join("|")).join("\n"); if (box.dataset.k===k) return; box.dataset.k=k; box.replaceChildren(...list.map(([c,m])=>el("div",{class:"nudge "+c},m))); };
+/* When only one visit today still needs its note, the copied note must be that one, so it can be ticked off right here */
+function offerTick(msg){ const vs=Day.d.visits, owe=vs.filter(v=>!v.note); if (owe.length!==1||Day.d.late.length) return; const v=owe[0], n=vs.indexOf(v)+1; toast(msg,()=>{ v.note=true; Day.save(); renderDay(); toast(`Visit ${n} ticked off`); },`Tick off visit ${n}`); }
 /* Copy buttons say so themselves */
 async function copyWith(b,text,ok){ await copy(text,ok); if ($("toast-t").textContent!==ok||b.dataset.was) return; buzz(); b.dataset.was=b.textContent; b.textContent="Copied"; b.classList.add("did"); setTimeout(()=>{ b.textContent=b.dataset.was; delete b.dataset.was; b.classList.remove("did"); },1700); }
 /* A two-second scene for two good moments: a renewed license, and every note done */
@@ -2066,8 +2072,9 @@ function pickChips(prefix,opts,isOn,toggle,cls,after=touch,limit=0,own=null){
     if (late.length){ if (own) own.hidden=!own.querySelector("input").value; box.append(el("button",{type:"button",class:"chip rest",id:prefix+"-more",onclick(e){ late.forEach(b=>{ b.hidden=false; }); if (own) own.hidden=false; e.currentTarget.remove(); late[0].focus(); }},"More choices")); } }
   return box;
 }
+/* Answers that land in the middle of a sentence tell the phone's keyboard not to start with a capital */
 function field(id,label,ph,get,set,max,after=touch){
-  const i = el("input",{class:"text",id,placeholder:ph,maxlength:max||160,oninput(){ set(i.value); after(); }}); i.value = get();
+  const i = el("input",{class:"text",id,placeholder:ph,maxlength:max||160,autocapitalize:/-d-|own$|^g-/.test(id)?"none":"sentences",oninput(){ set(i.value); after(); }}); i.value = get();
   return el("div",{},el("label",{class:"lab",for:id},label),i);
 }
 function detailGroup(key,list,limit){
@@ -2545,7 +2552,7 @@ function renderLog(){
   $("log-due").hidden=!over; $("log-due").textContent=over?`Your last in-person contact here is ${showD(over.face.date)}. ${over.lv[0]} supervision means ${over.lv[1]}, so ask your OT.`:"";
   $("log-list").replaceChildren(...all.map(x=>{ const gaps=logGaps(x);
     return fold("log--"+x.id,{t:showD(x.date),s:logLine(x),badge:gaps.length?badge("Not finished","soon"):null},logOT(x)?el("p",{class:"hint"},"OT: "+logOT(x)):null,x.text?el("p",{},x.text):null,gaps.length?el("p",{class:"gap"},"Missing: "+andList(gaps)):null,
-      el("div",{class:"row"},btn("Edit",()=>{ editLog(x); $("log-form").open=true; $("log-form").scrollIntoView({block:"center"}); $(gaps.length&&x.lvl&&!x.ot?"lg-ot":"lg-date").focus({preventScroll:true}); },{id:"ed-"+x.id,"aria-label":`Edit: ${showD(x.date)}`}),btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,class:"btn plain","aria-label":`Delete: ${showD(x.date)}`}))); }));
+      el("div",{class:"row"},btn("Edit",()=>{ editLog(x); $("log-form").open=true; $("log-form").scrollIntoView({block:"start"}); $(gaps.length&&x.lvl&&!x.ot?"lg-ot":"lg-date").focus({preventScroll:true}); },{id:"ed-"+x.id,"aria-label":`Edit: ${showD(x.date)}`}),btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,class:"btn plain","aria-label":`Delete: ${showD(x.date)}`}))); }));
   $("copy-log").hidden=!all.length;
 }
 function wireLog(){
@@ -2625,7 +2632,7 @@ function renderDue(keep){
   $("cred-list").replaceChildren(...creds().map(c=>credFold(c,credits)),...(S.edit==="new"?[fold("due--new",{t:"Something else to renew",open:true},credForm({id:newId("r"),years:2}))]:[])); $("add-cred").parentNode.hidden=S.edit==="new";
 }
 function renderCredits(){
-  const list=creds(), credits=Store.of("c").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.made||0)-(a.made||0)), f=S.credit; f.for=f.for.filter(id=>list.some(c=>c.id===id)); f.about=f.about||[];
+  const list=creds(), credits=Store.of("c").sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.made||0)-(a.made||0)), f=S.credit; f.for=f.for.filter(id=>list.some(c=>c.id===id)); f.about=f.about||[]; if (S.credId&&!Store.items.has(S.credId)) return editCredit();
   const tog=(k,id)=>{ f[k]=f[k].includes(id)?f[k].filter(x=>x!==id):[...f[k],id]; };
   $("credit-for").replaceChildren(...list.filter(c=>c.id!=="r-cpr").map(c=>el("button",{type:"button",class:"chip",id:"cfor-"+c.id,"aria-pressed":String(f.for.includes(c.id)),onclick(e){ tog("for",c.id); e.currentTarget.setAttribute("aria-pressed",String(f.for.includes(c.id))); $("cr-nj-box").hidden=!f.for.includes("r-state"); }},c.name)));
   $("cr-nj-box").hidden=!f.for.includes("r-state");
@@ -2635,7 +2642,14 @@ function renderCredits(){
   $("credit-list").replaceChildren(...credits.map(x=>{ const c=el("input",{type:"checkbox",id:"pf-"+x.id,onchange(){ Store.put({...x,proof:c.checked}); }}), to=(x.for||[]).map(nm).filter(Boolean); c.checked=!!x.proof;
     return fold("credits--"+x.id,{t:x.text,s:`${showD(x.date)}, ${tidyN(Number(x.units)||0)} ${Number(x.units)===1?"credit":"credits"}`,badge:x.proof?null:badge("No proof","soon")},
       el("p",{class:"hint num"},[Number(x.nj)>0&&(x.for||[]).includes("r-state")?`${tidyN(Number(x.nj))} for New Jersey.`:"",(x.about||[]).length?`On ${andList(ABOUT.filter(a=>x.about.includes(a[0])).map(a=>a[2]))}.`:"",to.length?`Counts for ${andList(to)}.`:"Not counted anywhere yet."].filter(Boolean).join(" ")),
-      el("label",{class:"tickline",for:"pf-"+x.id},c,el("span",{},"Proof saved")),el("div",{},btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,class:"btn plain","aria-label":"Delete: "+x.text}))); }));
+      el("label",{class:"tickline",for:"pf-"+x.id},c,el("span",{},"Proof saved")),el("div",{class:"row"},btn("Edit",()=>{ editCredit(x); $("credit-form").open=true; $("credit-form").scrollIntoView({block:"start"}); $("cr-title").focus({preventScroll:true}); },{id:"ed-"+x.id,"aria-label":"Edit: "+x.text}),btn("Delete",()=>{ Store.del(x.id); toast("Deleted",()=>Store.put(x)); },{id:"rm-"+x.id,class:"btn plain","aria-label":"Delete: "+x.text}))); }));
+}
+/* The one form logs a new credit or changes an old one */
+function editCredit(x){
+  const f=S.credit; if (x&&!S.credId) f.usual=[...f.for]; S.credId=x?x.id:""; f.about=x?[...(x.about||[])]:[];
+  if (x) f.for=[...(x.for||[])]; else if (f.usual){ f.for=f.usual; f.usual=null; }
+  $("cr-title").value=x?x.text:""; $("cr-date").value=x?x.date:isoD(today0()); $("cr-units").value=x?x.units:""; $("cr-nj").value=x&&Number(x.nj)>0?x.nj:""; $("cr-proof").checked=!!(x&&x.proof);
+  $("cr-more").open=!!(x&&(f.about.length||Number(x.nj)>0)); $("cr-head").textContent=x?"Change this credit":"Log a credit"; $("cr-save").textContent=x?"Save changes":"Log it"; $("cr-cancel").hidden=!x; $("err-c").hidden=true; renderCredits();
 }
 function renderBackup(){ const st=STATUS[Store.mode]; document.querySelectorAll(".save-status").forEach(e=>{ if (e.textContent!==st) e.textContent=st; }); }
 function wireRenew(){
@@ -2643,10 +2657,11 @@ function wireRenew(){
   $("form-c").addEventListener("submit",e=>{ e.preventDefault(); const t=$("cr-title").value.trim(), u=Number($("cr-units").value), d=$("cr-date").value, nj=f.for.includes("r-state")?Math.round(100*Number($("cr-nj").value))/100:0;
     const bad=!t?"Say what it was.":!parseD(d)?"Pick the date you finished it.":!(u>0&&u<=200)?"Enter how many credits it was worth.":!(nj>=0&&nj<=200)?"Check the New Jersey hours, or leave them blank.":"";
     $("err-c").textContent=bad; $("err-c").hidden=!bad; if (bad) return;
-    const about=[...f.about]; f.about=[];
-    Store.put({id:newId("c"),k:"c",text:t,date:d,units:Math.round(u*100)/100,for:[...f.for],about,nj:nj>0&&nj!==Math.round(u*100)/100?nj:0,proof:$("cr-proof").checked,made:Date.now()});
+    const about=[...f.about], old=Store.items.get(S.credId), {synced,...keep}=old||{}, x={...keep,id:old?old.id:newId("c"),k:"c",text:t,date:d,units:Math.round(u*100)/100,for:[...f.for],about,nj:nj>0&&nj!==Math.round(u*100)/100?nj:0,proof:$("cr-proof").checked,made:old&&old.made||Date.now()};
+    S.credId=""; Store.put(x);
     if (f.for.includes("r-state")&&about.length){ const m=credMath(njCred(),[]), at=parseD(d); if (at>m.from&&at<=m.due) njSet({done:{...njState().done,...Object.fromEntries(about.map(a=>[a,true]))}}); }
-    $("cr-nj").value=$("cr-title").value=$("cr-units").value=""; $("cr-proof").checked=false; $("cr-more").open=$("credit-form").open=false; toast("Credit logged"); });
+    editCredit(); $("credit-form").open=false; toast(old?"Saved":"Credit logged"); });
+  $("cr-cancel").addEventListener("click",()=>{ editCredit(); $("credit-form").open=false; });
   $("add-cred").addEventListener("click",()=>{ S.edit="new"; OPEN.set("due--new",true); renderDue(); const i=$("due--new").querySelector("input"); if (i) i.focus(); });
   $("copy-renew").addEventListener("click",e=>copyWith(e.currentTarget,renewText(),"Log copied"));
   $("save-backup").addEventListener("click",()=>saveFile("grade-up-backup.json",JSON.stringify({app:"grade-up",v:1,items:[...Store.items.values()].map(({synced,...x})=>x)},null,1),"application/json"));
@@ -2765,7 +2780,7 @@ function start(saved){
   $("look-q").value=S.look; $("look-q").addEventListener("input",()=>{ S.look=$("look-q").value; renderLook(); }); $("to-sources").addEventListener("click",()=>go("about"));
   $("in-q").value=S.dq; $("in-w").value=S.dw;
   for (const f of ["note-form","goal-form","msg-form"]) $(f).addEventListener("submit",e=>e.preventDefault());
-  $("copy-note").addEventListener("click",e=>{ if (!blocked(noteNudges(S.n))) copyWith(e.currentTarget,noteText(),"Note copied. Read it once more before you sign."); });
+  $("copy-note").addEventListener("click",e=>{ if (!blocked(noteNudges(S.n))) { const ok="Note copied. Read it once more before you sign."; copyWith(e.currentTarget,noteText(),ok).then(()=>{ if ($("toast-t").textContent===ok) offerTick("Note copied"); }); } });
   $("clear-note").addEventListener("click",()=>{ const old=S.n, st=S.step.note; S.n=blank(); S.n.who=old.who; S.started=false; S.step.note="task"; renderForm(); saveDraft(); scrollTo(0,0); toast("Note cleared",()=>{ S.n=old; S.started=true; S.step.note=st; renderForm(); saveDraft(); }); });
   $("copy-goal").addEventListener("click",e=>{ if (!blocked(goalNudges(S.g))) copyWith(e.currentTarget,buildGoal(S.g,S.pop,S.n.who),"Goal copied. Go over it with your OT."); });
   $("goal-to-note").addEventListener("click",()=>{ if (blocked(goalNudges(S.g))) return; const t=buildGoal({...S.g,now:""},S.pop,S.n.who); if (!t) return toast("Nothing to use yet"); S.n.goal=tidy(t.replace(/^[SL]TG: /,"")); if (!S.n.task&&!S.n.own){ S.n.task=S.g.task; S.n.own=S.g.own; } S.started=true; S.step.note="help"; saveDraft(); go("note"); toast("Goal added to your note"); });
