@@ -764,7 +764,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
     <div class="folds"><details class="fold" id="own-idea"><summary><span class="f-t"><b>Add my own idea</b></span></summary><div class="fold-in">
       <form id="form-i" class="form" autocomplete="off">
         <div><label class="lab" for="oi-t">What's the task?</label><input class="text" id="oi-t" maxlength="80" placeholder="Water the plants"></div>
-        <div><label class="lab" for="oi-need">What you need</label><input class="text" id="oi-need" maxlength="160" placeholder="Small watering can, two plants"></div>
+        <div><label class="lab" for="oi-need">What you need</label><input class="text" id="oi-need" maxlength="160" placeholder="Watering can, two plants"></div>
         <details class="plus"><summary>Easier, harder and what to watch for</summary><div class="plus-in">
           <div><label class="lab" for="oi-down">Make it easier</label><input class="text" id="oi-down" maxlength="200"></div>
           <div><label class="lab" for="oi-up">Make it harder</label><input class="text" id="oi-up" maxlength="200"></div>
@@ -795,7 +795,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
   <!-- Look up -->
   <section class="screen" id="s-lookup" hidden>
     <h2 tabindex="-1">Look something up</h2>
-    <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.300"/><path d="M15.200 15.200 20.500 20.500"/></svg><input class="text" id="look-q" type="search" aria-label="Search everything" placeholder="Try stroke, sock, grip or dizzy"></div>
+    <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.300"/><path d="M15.200 15.200 20.500 20.500"/></svg><input class="text" id="look-q" type="search" aria-label="Search everything" placeholder="Try stroke or grip"></div>
     <div id="look-tiles"></div>
     <p id="look-none" class="hint" hidden></p>
     <div id="look-out"></div>
@@ -863,7 +863,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
       </div>
       <div>
         <h3>Wins</h3>
-        <form class="add" id="form-w"><input class="text" id="in-w" maxlength="300" placeholder="What went better this week?" aria-label="New win"><button class="btn" type="submit">Add</button></form>
+        <form class="add" id="form-w"><input class="text" id="in-w" maxlength="300" placeholder="What went better?" aria-label="New win"><button class="btn" type="submit">Add</button></form>
         <div class="nudge stop" id="err-w" role="alert" hidden></div>
         <ul class="list" id="list-w"></ul>
       </div>
@@ -889,7 +889,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
         <div><span class="lab" id="lg-lvl-l">Type of supervision</span><div class="chips" id="log-lvl" role="group" aria-labelledby="lg-lvl-l"></div><p class="hint" id="lvl-hint" aria-live="polite"></p></div>
         <div><span class="lab" id="lg-how-l">How</span><div class="chips grid" id="log-how" role="group" aria-labelledby="lg-how-l"></div></div>
         <details class="plus" id="lg-ot-box"><summary><span id="lg-ot-sum">Supervising OT</span></summary><div class="plus-in"><div><label class="lab" for="lg-ot">Supervising OT's name</label><input class="text" id="lg-ot" maxlength="80" placeholder="Their full name"></div><div><label class="lab" for="lg-lic">Their license number</label><input class="text" id="lg-lic" maxlength="30" placeholder="From their license"></div></div></details>
-        <details class="plus" id="lg-opt"><summary>Minutes and what you covered</summary><div class="plus-in"><div><label class="lab" for="lg-min">Minutes</label><input class="text num" id="lg-min" type="number" inputmode="numeric" min="1" max="600" placeholder="30"></div><div><label class="lab" for="lg-text">What you covered</label><input class="text" id="lg-text" maxlength="300" placeholder="Watched a tub transfer, reviewed two goals"></div></div></details>
+        <details class="plus" id="lg-opt"><summary>Minutes and what you covered</summary><div class="plus-in"><div><label class="lab" for="lg-min">Minutes</label><input class="text num" id="lg-min" type="number" inputmode="numeric" min="1" max="600" placeholder="30"></div><div><label class="lab" for="lg-text">What you covered</label><input class="text" id="lg-text" maxlength="300" placeholder="Reviewed two goals"></div></div></details>
         <div class="nudge stop" id="err-v" role="alert" hidden></div>
         <div class="row"><button type="submit" class="btn" id="lg-save">Log it</button><button type="button" class="btn quiet" id="lg-cancel" hidden>Cancel</button></div>
       </form></div></details></div>
@@ -926,7 +926,7 @@ try { var gp=JSON.parse(localStorage.getItem("gradeup:prefs")||"{}"); if (gp.the
     <h2 tabindex="-1">My credits</h2>
     <div class="folds"><details class="fold" id="credit-form"><summary><span class="f-t"><b id="cr-head">Log a credit</b></span></summary><div class="fold-in">
       <form id="form-c" class="form" autocomplete="off">
-        <div><label class="lab" for="cr-title">What was it?</label><input class="text" id="cr-title" maxlength="140" placeholder="Course, webinar or workshop"></div>
+        <div><label class="lab" for="cr-title">What was it?</label><input class="text" id="cr-title" maxlength="140" placeholder="Course or workshop"></div>
         <div class="fields"><div><label class="lab" for="cr-date">Date finished</label><input class="text" id="cr-date" type="date"></div><div><label class="lab" for="cr-units">Credits</label><input class="text num" id="cr-units" type="number" inputmode="decimal" min="0" max="200" step="any" placeholder="1.5"></div></div>
         <div><span class="lab" id="cr-for-l">Counts for</span><div class="chips" id="credit-for" role="group" aria-labelledby="cr-for-l"></div></div>
         <details class="plus" id="cr-more"><summary>Topic or different hours</summary><div class="plus-in">
@@ -1645,7 +1645,7 @@ const HANDS = [
 const MSGS = {
   no:{l:"Missed visit",lede:"They said no, missed it or stopped early.",qs:[
     {k:"why",h:"What happened?",o:[O("pain","Pain","declined OT due to pain"),O("tired","Too tired","declined OT due to fatigue"),O("sick","Felt sick","declined OT due to feeling unwell"),O("plain","No reason given","declined OT and gave no reason"),O("cut","Stopped early","ended the session early"),O("sleepy","Too sleepy to take part","was too sleepy to take part safely"),O("proc","At a scan or procedure","was at a scan or procedure"),O("other","With someone else","was with another provider"),O("hold","Nurse said to wait","was on hold per nursing"),O("away","Not there","was not available at the visit time")],
-      f:["det","Any detail","after 10 minutes, during dressing"]},
+      f:["det","Any detail","after 10 min of dressing"]},
     {k:"try",h:"Which try was this?",o:[O("1","First","first attempt today"),O("2","Second","second attempt today"),O("3","Third","third attempt today")],f:["say","In their words (optional)","“I didn't sleep at all.”"]},
     {k:"off",h:"What did you offer?",many:1,o:[O("short","A shorter visit","a shorter visit"),O("bed","A visit in bed or in the chair","a visit in bed or in the chair"),O("time","Another time today","another time today"),O("act","A different activity","a different activity"),O("rest","Rest or a new position first","rest or a new position first"),O("why","Explained why OT helps")]},
     {k:"told",h:"Who did you tell?",many:1,o:[O("rn","Nurse","nurse"),O("ot","Supervising OT","supervising OT"),O("fam","Family or caregiver","family or caregiver"),O("off","Office or scheduler","office"),O("tch","Teacher","teacher")]},
@@ -1653,14 +1653,14 @@ const MSGS = {
   ]},
   nurse:{l:"To the nurse",lede:"For your secure chat, or to say in person.",qs:[
     {k:"saw",h:"What did you see?",many:1,o:[O("diz","Dizzy when standing"),O("pain","More pain than usual"),O("conf","New confusion"),O("sleep","Hard to keep awake"),O("sob","Short of breath"),O("swell","New swelling"),O("skin","Red or open skin"),O("fall","A fall"),O("cough","Coughing with food or drink"),O("weak","Weaker than last time")],
-      f:["num","Where, when and any numbers","BP 92/58 standing, 124/76 lying, at 10:15"]},
+      f:["num","Where, when and any numbers","BP 92/58 standing, 10:15"]},
     {k:"did",h:"What did you do?",many:1,o:[O("stop","Stopped the visit","stopped the visit"),O("sit","Sat them down","sat them down"),O("lie","Helped them lie down","helped them lie down"),O("vit","Rechecked vitals","rechecked vitals"),O("stay","Stayed with them","stayed with them"),O("bell","Left the call light in reach","left the call light in reach")]},
     {k:"now",h:"How are they now?",o:[O("better","Better","better"),O("same","About the same","about the same"),O("worse","Worse","worse")]},
     {k:"need",h:"What do you need?",o:[O("now","Please check on them now","please check on them now"),O("before","Check before the next visit","please check on them before the next visit"),O("lim","Tell me about new limits","please tell me if there are new limits"),O("call","Call me back","please call me back")]}
   ]},
   ot:{l:"To my OT",lede:"Short and easy to answer between patients.",qs:[
     {k:"what",h:"What changed?",o:[O("more","Needs more help than last time"),O("stuck","No progress lately"),O("met","A goal is met"),O("fall","New fall, illness or order"),O("want","They want a different goal"),O("fam","Family has a concern"),O("eq","Needs equipment"),O("skill","I haven't been checked off on something")],
-      f:["det","The facts","Min A to Mod A for toilet transfers over 2 visits"]},
+      f:["det","The facts","Min A to Mod A, 2 visits"]},
     {k:"idea",h:"What have you tried, and what do you suggest?",o:[],f:["tried","Tried so far","raised seat, more rests"],f2:["sug","My suggestion","drop to one transfer goal for now"]},
     {k:"ask",h:"What do you need from them?",o:[O("chg","Change the goal or plan?","Should we change the goal or the plan?"),O("see","See them with me?","Can you see them with me?"),O("hold","Keep going or hold?","Should I keep going or hold?"),O("show","Show me how?","Can you show me how?"),O("ok","OK my suggestion?","Are you OK with my suggestion?")]},
     {k:"by",h:"By when?",o:[O("now","Now, please","I need an answer before I go on."),O("next","Before the next visit","I need to know before the next visit."),O("chk","At our check-in","It can wait for our check-in.")]}
